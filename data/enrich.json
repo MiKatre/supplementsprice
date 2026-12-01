@@ -41,6 +41,11 @@
 "protein": null,
 "tested": false
 },
+"https://fr.myprotein.com/p/nutrition-sportive/clear-whey-electrolyte/12869895/": {
+"checked": "2026-12-01",
+"protein": 70.0,
+"tested": false
+},
 "https://fr.myprotein.com/p/nutrition-sportive/clear-whey-isolate/12081395/": {
 "checked": "2026-11-18",
 "protein": 79.0,
@@ -196,6 +201,12 @@
 "checked": "2026-11-28",
 "net": null,
 "protein": 73.0,
+"tested": false
+},
+"https://nutri9.es/products/animal-whey-universal-nutrition-2-3kg": {
+"checked": "2026-12-01",
+"net": null,
+"protein": 80.6,
 "tested": false
 },
 "https://nutri9.es/products/creatine-chews-lima-applied-nutrition-90-gomas": {
