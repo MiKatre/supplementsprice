@@ -121,6 +121,26 @@
 "protein": 76.0,
 "tested": false
 },
+"https://fr.myprotein.com/p/nutrition-sportive/myprotein-essential-whey-chocolate-smooth-15-servings-375g/17784494/": {
+"checked": "2026-12-04",
+"protein": 65.0,
+"tested": false
+},
+"https://fr.myprotein.com/p/nutrition-sportive/myprotein-essential-whey-chocolate-smooth-30-servings-750g/17784516/": {
+"checked": "2026-12-04",
+"protein": 65.0,
+"tested": false
+},
+"https://fr.myprotein.com/p/nutrition-sportive/myprotein-essential-whey-strawberry-cream-30-servings-750g/17784504/": {
+"checked": "2026-12-04",
+"protein": 70.0,
+"tested": false
+},
+"https://fr.myprotein.com/p/nutrition-sportive/myprotein-essential-whey-vanilla-30-servings-750g/17784508/": {
+"checked": "2026-12-04",
+"protein": 68.0,
+"tested": false
+},
 "https://fr.myprotein.com/p/nutrition-sportive/myprotein-impact-whey-isolate-chocolate-smooth-30-servings-900g/17716565/": {
 "checked": "2026-10-28",
 "protein": 83.0,
@@ -1871,6 +1891,26 @@
 "https://www.myprotein.es/p/nutricion-deportiva/myprotein-clear-whey-isolate/12608168/": {
 "checked": "2026-11-24",
 "protein": 76.0,
+"tested": true
+},
+"https://www.myprotein.es/p/nutricion-deportiva/myprotein-essential-whey-chocolate-smooth-15-servings-375g/17784494/": {
+"checked": "2026-12-04",
+"protein": 65.0,
+"tested": true
+},
+"https://www.myprotein.es/p/nutricion-deportiva/myprotein-essential-whey-chocolate-smooth-30-servings-750g/17784516/": {
+"checked": "2026-12-04",
+"protein": 65.0,
+"tested": true
+},
+"https://www.myprotein.es/p/nutricion-deportiva/myprotein-essential-whey-strawberry-cream-30-servings-750g/17784504/": {
+"checked": "2026-12-04",
+"protein": 70.0,
+"tested": true
+},
+"https://www.myprotein.es/p/nutricion-deportiva/myprotein-essential-whey-vanilla-30-servings-750g/17784508/": {
+"checked": "2026-12-04",
+"protein": 68.0,
 "tested": true
 },
 "https://www.myprotein.es/p/nutricion-deportiva/myprotein-impact-whey-isolate-americano-2.52kg-90-servings/17716589/": {
