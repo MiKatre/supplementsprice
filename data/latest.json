@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-07T17:19:35+00:00",
+ "generated_at": "2026-12-08T14:45:27+00:00",
  "sources": {
   "nutrimuscle": {
    "name": "Nutrimuscle",
@@ -10,8 +10,8 @@
    "error": "Blocked: HTTP 403 / 'Un momento…' for https://www.nutrimuscle.com/",
    "kept_offers": 27,
    "last_ok": "2026-11-03T11:05:01+00:00",
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 42.9
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 46.5
   },
   "toutelanutrition": {
    "name": "Toutelanutrition",
@@ -20,8 +20,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 42,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 3.5
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 3.3
   },
   "novoma": {
    "name": "Novoma",
@@ -30,8 +30,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 1,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 1.9
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 1.8
   },
   "inshape": {
    "name": "Inshape",
@@ -40,7 +40,7 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-07T13:53:02+00:00",
+   "checked_at": "2026-12-08T14:45:27+00:00",
    "seconds": 1.9
   },
   "fitnessboutique": {
@@ -48,11 +48,10 @@
    "market": "FR",
    "url": "https://www.fitnessboutique.fr",
    "adapter": "shopify",
-   "via": "browser",
    "status": "ok",
    "offers": 38,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 43.2
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 13.9
   },
   "eiyolab": {
    "name": "Eiyolab",
@@ -61,8 +60,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 9,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 2.4
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 2.3
   },
   "nutrimea": {
    "name": "Nutrimea",
@@ -71,8 +70,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 3.5
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 3.4
   },
   "crown": {
    "name": "Crown Sport Nutrition",
@@ -81,8 +80,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 2.0
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 1.9
   },
   "226ers": {
    "name": "226ERS",
@@ -91,7 +90,7 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 5,
-   "checked_at": "2026-12-07T13:53:02+00:00",
+   "checked_at": "2026-12-08T14:45:27+00:00",
    "seconds": 1.9
   },
   "nutri9": {
@@ -100,8 +99,8 @@
    "url": "https://nutri9.es",
    "adapter": "shopify",
    "status": "ok",
-   "offers": 57,
-   "checked_at": "2026-12-07T13:53:02+00:00",
+   "offers": 56,
+   "checked_at": "2026-12-08T14:45:27+00:00",
    "seconds": 3.3
   },
   "quamtrax": {
@@ -111,8 +110,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 15,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 2.0
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 1.9
   },
   "bodyandfit": {
    "name": "Body & Fit",
@@ -121,8 +120,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 55,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 4.9
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 4.8
   },
   "esn": {
    "name": "ESN",
@@ -131,8 +130,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 16,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 1.9
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 1.7
   },
   "hsn": {
    "name": "HSN",
@@ -176,9 +175,9 @@
    "url": "https://www.myprotein.es",
    "adapter": "jsonld",
    "status": "ok",
-   "offers": 104,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 40.0
+   "offers": 114,
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 38.0
   },
   "myprotein-fr": {
    "name": "Myprotein France",
@@ -186,9 +185,9 @@
    "url": "https://fr.myprotein.com",
    "adapter": "jsonld",
    "status": "ok",
-   "offers": 103,
-   "checked_at": "2026-12-07T13:53:02+00:00",
-   "seconds": 35.2
+   "offers": 111,
+   "checked_at": "2026-12-08T14:45:27+00:00",
+   "seconds": 34.9
   },
   "prozis-es": {
    "name": "Prozis",
@@ -268,6 +267,18 @@
    "checked_at": "2026-12-07T17:19:35+00:00",
    "seconds": 442.7
   },
+  "nutritienda": {
+   "name": "Nutritienda",
+   "market": "ES",
+   "url": "https://www.nutritienda.com/es/",
+   "adapter": "jsonld",
+   "status": "blocked",
+   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
+   "kept_offers": 21,
+   "last_ok": "2026-10-27T10:43:21+00:00",
+   "checked_at": "2026-12-07T17:19:35+00:00",
+   "seconds": 5.9
+  },
   "bulk-fr": {
    "name": "Bulk",
    "market": "FR",
@@ -289,18 +300,6 @@
    "last_ok": "2026-11-07T11:50:09+00:00",
    "checked_at": "2026-12-07T17:19:35+00:00",
    "seconds": 44.3
-  },
-  "nutritienda": {
-   "name": "Nutritienda",
-   "market": "ES",
-   "url": "https://www.nutritienda.com/es/",
-   "adapter": "jsonld",
-   "status": "blocked",
-   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
-   "kept_offers": 21,
-   "last_ok": "2026-10-27T10:43:21+00:00",
-   "checked_at": "2026-12-07T17:19:35+00:00",
-   "seconds": 5.9
   }
  },
  "offers": [
@@ -551,7 +550,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 21.9
   },
   {
@@ -826,7 +825,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 23.98
   },
   {
@@ -1001,7 +1000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 24.98
   },
   {
@@ -1351,7 +1350,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 29.99
   },
   {
@@ -1451,7 +1450,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1476,7 +1475,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1551,7 +1550,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 31.99
   },
   {
@@ -1626,7 +1625,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.0
   },
   {
@@ -1651,7 +1650,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.17
   },
   {
@@ -1726,7 +1725,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.98
   },
   {
@@ -1751,7 +1750,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.99
   },
   {
@@ -1801,7 +1800,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.9
   },
   {
@@ -1826,7 +1825,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.96
   },
   {
@@ -1851,7 +1850,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.98
   },
   {
@@ -1901,7 +1900,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.99
   },
   {
@@ -2101,7 +2100,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.67
   },
   {
@@ -2201,7 +2200,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.96
   },
   {
@@ -2601,7 +2600,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.96
   },
   {
@@ -2626,7 +2625,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2651,7 +2650,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2901,7 +2900,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2926,7 +2925,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2976,7 +2975,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.8
   },
   {
@@ -3001,7 +3000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.8
   },
   {
@@ -3051,7 +3050,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.9
   },
   {
@@ -3205,31 +3204,6 @@
    "eur_kg": 49.95
   },
   {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "creatine",
-   "product": "Creatina en polvo micronizada",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/creatina-en-polvo-micronizada/17902344/",
-   "grams": 250.0,
-   "price": 12.49,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": null,
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 49.96
-  },
-  {
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "creatine",
@@ -3251,7 +3225,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.96
   },
   {
@@ -3328,6 +3302,31 @@
    "note": "",
    "captured_at": "2026-11-28T13:18:51+00:00",
    "eur_kg": 51.8
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "creatine",
+   "product": "Creatina en polvo micronizada",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/creatina-en-polvo-micronizada/17902344/",
+   "grams": 250.0,
+   "price": 12.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 51.96
   },
   {
    "shop": "fitadium",
@@ -3651,7 +3650,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.83
   },
   {
@@ -3701,7 +3700,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.78
   },
   {
@@ -3751,7 +3750,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.98
   },
   {
@@ -3951,7 +3950,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.6
   },
   {
@@ -4001,7 +4000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.67
   },
   {
@@ -4301,7 +4300,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.9
   },
   {
@@ -4426,7 +4425,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.98
   },
   {
@@ -4551,7 +4550,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.36
   },
   {
@@ -4601,7 +4600,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.78
   },
   {
@@ -4776,7 +4775,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.6
   },
   {
@@ -4801,7 +4800,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.6
   },
   {
@@ -4826,7 +4825,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.8
   },
   {
@@ -5026,7 +5025,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.03
   },
   {
@@ -5101,7 +5100,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 66.33
   },
   {
@@ -5401,7 +5400,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 68.28
   },
   {
@@ -5901,7 +5900,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 72.83
   },
   {
@@ -5926,7 +5925,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 73.0
   },
   {
@@ -6051,7 +6050,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.3
   },
   {
@@ -6205,6 +6204,31 @@
    "eur_kg": 74.97
   },
   {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "creatine",
+   "product": "THE Creatine Creapure®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
+   "grams": 1000.0,
+   "price": 74.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": true,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 74.99
+  },
+  {
    "shop": "quamtrax",
    "market": "ES",
    "kind": "creatine",
@@ -6226,7 +6250,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 75.83
   },
   {
@@ -6251,7 +6275,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 76.33
   },
   {
@@ -6501,7 +6525,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 78.85
   },
   {
@@ -6551,7 +6575,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.33
   },
   {
@@ -6676,7 +6700,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.78
   },
   {
@@ -6701,7 +6725,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.8
   },
   {
@@ -6776,7 +6800,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 80.28
   },
   {
@@ -6801,7 +6825,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 80.53
   },
   {
@@ -6926,7 +6950,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 83.0
   },
   {
@@ -7430,6 +7454,31 @@
    "eur_kg": 85.0
   },
   {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "creatine",
+   "product": "THE Creatine Creapure®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
+   "grams": 500.0,
+   "price": 42.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": true,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 85.98
+  },
+  {
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "creatine",
@@ -7451,7 +7500,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 85.99
   },
   {
@@ -7751,7 +7800,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 89.67
   },
   {
@@ -7930,31 +7979,6 @@
    "eur_kg": 89.98
   },
   {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "creatine",
-   "product": "THE Creatine Creapure®",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
-   "grams": 1000.0,
-   "price": 89.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": true,
-   "whey_type": null,
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 89.99
-  },
-  {
    "shop": "decathlon-es",
    "market": "ES",
    "kind": "creatine",
@@ -8026,7 +8050,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 91.17
   },
   {
@@ -8076,7 +8100,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 91.45
   },
   {
@@ -8176,7 +8200,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 91.8
   },
   {
@@ -8376,7 +8400,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 93.0
   },
   {
@@ -8451,7 +8475,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 93.98
   },
   {
@@ -8501,7 +8525,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 96.67
   },
   {
@@ -8651,7 +8675,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8676,7 +8700,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8701,7 +8725,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8726,7 +8750,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8976,7 +9000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.8
   },
   {
@@ -9076,7 +9100,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.86
   },
   {
@@ -9126,7 +9150,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 99.93
   },
   {
@@ -9153,6 +9177,31 @@
    "note": "",
    "captured_at": "2026-11-03T11:05:01+00:00",
    "eur_kg": 99.95
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "creatine",
+   "product": "THE Creatine Creapure®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
+   "grams": 250.0,
+   "price": 24.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": true,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 99.96
   },
   {
    "shop": "decathlon-es",
@@ -9255,31 +9304,6 @@
    "eur_kg": 99.97
   },
   {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "creatine",
-   "product": "THE Creatine Creapure®",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
-   "grams": 500.0,
-   "price": 49.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": true,
-   "whey_type": null,
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 99.98
-  },
-  {
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "creatine",
@@ -9301,7 +9325,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 103.96
   },
   {
@@ -9326,7 +9350,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 104.38
   },
   {
@@ -9351,7 +9375,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 104.78
   },
   {
@@ -9576,7 +9600,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9601,7 +9625,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9751,7 +9775,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 109.67
   },
   {
@@ -9976,7 +10000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 114.26
   },
   {
@@ -10151,7 +10175,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 115.96
   },
   {
@@ -10176,7 +10200,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 116.33
   },
   {
@@ -10251,7 +10275,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 116.67
   },
   {
@@ -10276,33 +10300,8 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 119.8
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "creatine",
-   "product": "THE Creatine Creapure®",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-creatine-creapure/10529740/",
-   "grams": 250.0,
-   "price": 29.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": true,
-   "whey_type": null,
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 119.96
   },
   {
    "shop": "crown",
@@ -10326,7 +10325,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 119.97
   },
   {
@@ -10626,7 +10625,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 132.67
   },
   {
@@ -10701,7 +10700,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 138.84
   },
   {
@@ -10726,7 +10725,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 146.67
   },
   {
@@ -10776,7 +10775,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 149.5
   },
   {
@@ -10901,7 +10900,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 166.33
   },
   {
@@ -11004,32 +11003,6 @@
    "captured_at": "2026-11-07T11:50:09+00:00",
    "eur_kg": 17.45,
    "eur_kg_protein": 24.58
-  },
-  {
-   "shop": "nutri9",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Impact Whey Protein - MyProtein - 1 kg",
-   "url": "https://nutri9.es/products/impact-whey-protein-1-kg-myprotein",
-   "grams": 1000.0,
-   "price": 18.45,
-   "list_price": 36.9,
-   "available": true,
-   "flavours": 7,
-   "brand": "MyProtein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": 72.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 18.45,
-   "eur_kg_protein": 25.62
   },
   {
    "shop": "decathlon-fr",
@@ -11231,7 +11204,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11256,7 +11229,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11835,7 +11808,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 25.96
   },
   {
@@ -11860,7 +11833,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 26.4
   },
   {
@@ -11885,7 +11858,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 26.54
   },
   {
@@ -12310,7 +12283,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 27.42,
    "eur_kg_protein": 38.08
   },
@@ -12336,7 +12309,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 27.42,
    "eur_kg_protein": 38.08
   },
@@ -12362,7 +12335,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 27.49
   },
   {
@@ -12970,31 +12943,6 @@
    "eur_kg": 29.0
   },
   {
-   "shop": "goldnutricion",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
-   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
-   "grams": 1000.0,
-   "price": 29.95,
-   "list_price": null,
-   "available": false,
-   "flavours": 1,
-   "brand": "GOLD NUTRITION",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-11-07T11:50:09+00:00",
-   "eur_kg": 29.95
-  },
-  {
    "shop": "nutritienda",
    "market": "ES",
    "kind": "whey",
@@ -13020,6 +12968,31 @@
    "eur_kg": 29.95
   },
   {
+   "shop": "goldnutricion",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
+   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
+   "grams": 1000.0,
+   "price": 29.95,
+   "list_price": null,
+   "available": false,
+   "flavours": 1,
+   "brand": "GOLD NUTRITION",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-11-07T11:50:09+00:00",
+   "eur_kg": 29.95
+  },
+  {
    "shop": "bodyandfit",
    "market": "EU",
    "kind": "whey",
@@ -13041,7 +13014,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 29.99
   },
   {
@@ -13118,7 +13091,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 30.0
   },
   {
@@ -13297,7 +13270,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 30.83
   },
   {
@@ -13374,7 +13347,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 31.77,
    "eur_kg_protein": 43.52
   },
@@ -13552,7 +13525,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 32.49
   },
   {
@@ -13707,7 +13680,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 32.71
   },
   {
@@ -13732,7 +13705,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13757,7 +13730,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13782,7 +13755,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 32.9,
    "eur_kg_protein": 42.18
   },
@@ -14187,7 +14160,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.6,
    "eur_kg_protein": 49.41
   },
@@ -14213,7 +14186,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 33.87,
    "eur_kg_protein": 49.81
   },
@@ -14368,7 +14341,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.39,
    "eur_kg_protein": 50.57
   },
@@ -14420,7 +14393,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.48
   },
   {
@@ -14495,7 +14468,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 51.06
   },
@@ -14521,7 +14494,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 48.22
   },
@@ -14547,7 +14520,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.9,
    "eur_kg_protein": 49.86
   },
@@ -14573,7 +14546,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.95
   },
   {
@@ -14598,7 +14571,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 48.07
   },
@@ -14624,7 +14597,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 43.69
   },
@@ -14676,7 +14649,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 51.47
   },
@@ -14702,7 +14675,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 48.61
   },
@@ -14728,7 +14701,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.04
   },
   {
@@ -14753,7 +14726,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 51.74
   },
@@ -14779,7 +14752,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 48.86
   },
@@ -14805,7 +14778,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.2
   },
   {
@@ -14830,7 +14803,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.31,
    "eur_kg_protein": 59.24
   },
@@ -14856,7 +14829,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.35
   },
   {
@@ -14906,7 +14879,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.88,
    "eur_kg_protein": 47.21
   },
@@ -14932,7 +14905,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.9,
    "eur_kg_protein": 49.18
   },
@@ -14958,7 +14931,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -14972,7 +14945,7 @@
    "price": 124.99,
    "list_price": null,
    "available": true,
-   "flavours": 3,
+   "flavours": 4,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -14984,7 +14957,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -15010,7 +14983,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 49.89
   },
@@ -15024,7 +14997,7 @@
    "price": 124.99,
    "list_price": null,
    "available": true,
-   "flavours": 5,
+   "flavours": 6,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -15036,7 +15009,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 49.89
   },
@@ -15117,6 +15090,32 @@
    "captured_at": "2026-10-27T09:55:02+00:00",
    "eur_kg": 35.98,
    "eur_kg_protein": 48.62
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/essential-whey-protein/11052699/",
+   "grams": 750.0,
+   "price": 26.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 4,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 35.99,
+   "eur_kg_protein": 52.93
   },
   {
    "shop": "prozis-fr",
@@ -15231,7 +15230,7 @@
    "price": 125.99,
    "list_price": null,
    "available": true,
-   "flavours": 3,
+   "flavours": 4,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -15243,7 +15242,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 53.24
   },
@@ -15257,7 +15256,7 @@
    "price": 125.99,
    "list_price": null,
    "available": true,
-   "flavours": 5,
+   "flavours": 6,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -15269,7 +15268,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 50.28
   },
@@ -15420,7 +15419,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 53.51
   },
@@ -15446,7 +15445,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 50.54
   },
@@ -15472,7 +15471,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.42
   },
   {
@@ -15653,7 +15652,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 36.98
   },
   {
@@ -15779,7 +15778,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 54.65
   },
@@ -15805,9 +15804,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 51.61
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Whey protéine hydrolysée",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/whey-proteine-hydrolysee/10529805/",
+   "grams": 2500.0,
+   "price": 92.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "hydrolysed",
+   "native": false,
+   "protein_100g": 78.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 37.2,
+   "eur_kg_protein": 47.69
   },
   {
    "shop": "myprotein-fr",
@@ -15831,7 +15856,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.32,
    "eur_kg_protein": 49.11
   },
@@ -15857,7 +15882,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.45,
    "eur_kg_protein": 48.64
   },
@@ -16210,7 +16235,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.49,
    "eur_kg_protein": 52.07
   },
@@ -16236,7 +16261,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.51
   },
   {
@@ -16261,7 +16286,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.51
   },
   {
@@ -16286,7 +16311,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -16312,7 +16337,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 52.25
   },
@@ -16338,7 +16363,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -16364,7 +16389,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 52.25
   },
@@ -16416,7 +16441,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.9,
    "eur_kg_protein": 47.37
   },
@@ -16520,7 +16545,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 37.99,
    "eur_kg_protein": 52.76
   },
@@ -16623,7 +16648,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.09
   },
   {
@@ -16648,7 +16673,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.14,
    "eur_kg_protein": 50.18
   },
@@ -16674,7 +16699,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.17
   },
   {
@@ -16699,7 +16724,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.46,
    "eur_kg_protein": 53.42
   },
@@ -16826,7 +16851,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.83
   },
   {
@@ -16851,7 +16876,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -16877,7 +16902,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 54.0
   },
@@ -16903,7 +16928,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -16929,7 +16954,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 54.0
   },
@@ -17005,7 +17030,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.09,
    "eur_kg_protein": 48.5
   },
@@ -17031,7 +17056,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.31,
    "eur_kg_protein": 54.6
   },
@@ -17082,7 +17107,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.6,
    "eur_kg_protein": 52.11
   },
@@ -17108,7 +17133,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.87
   },
   {
@@ -17159,7 +17184,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.92,
    "eur_kg_protein": 48.68
   },
@@ -17185,7 +17210,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.95,
    "eur_kg_protein": 54.73
   },
@@ -17339,8 +17364,34 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 39.99
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/essential-whey-protein/11052699/",
+   "grams": 750.0,
+   "price": 29.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 4,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 39.99,
+   "eur_kg_protein": 58.81
   },
   {
    "shop": "myprotein-es",
@@ -17352,7 +17403,7 @@
    "price": 89.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 3,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -17364,7 +17415,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.0,
    "eur_kg_protein": 55.56
   },
@@ -17390,7 +17441,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -17416,7 +17467,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 55.86
   },
@@ -17442,7 +17493,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -17468,7 +17519,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 55.86
   },
@@ -17546,7 +17597,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.55,
    "eur_kg_protein": 56.32
   },
@@ -17572,7 +17623,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.84,
    "eur_kg_protein": 60.06
   },
@@ -17586,7 +17637,7 @@
    "price": 91.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 3,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -17598,7 +17649,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 40.88,
    "eur_kg_protein": 56.78
   },
@@ -17704,6 +17755,32 @@
    "eur_kg_protein": 47.07
   },
   {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Whey protéine hydrolysée",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/whey-proteine-hydrolysee/10529805/",
+   "grams": 1000.0,
+   "price": 40.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "hydrolysed",
+   "native": false,
+   "protein_100g": 78.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 40.99,
+   "eur_kg_protein": 52.55
+  },
+  {
    "shop": "decathlon-fr",
    "market": "FR",
    "kind": "whey",
@@ -17775,7 +17852,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 41.28
   },
   {
@@ -17951,7 +18028,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 41.54
   },
   {
@@ -17976,7 +18053,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18002,7 +18079,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18028,7 +18105,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18184,7 +18261,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 58.74
   },
@@ -18210,7 +18287,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 58.74
   },
@@ -18389,7 +18466,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.52,
    "eur_kg_protein": 61.62
   },
@@ -18415,7 +18492,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.53
   },
   {
@@ -18440,9 +18517,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.59,
    "eur_kg_protein": 59.15
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/essential-whey-protein/11052699/",
+   "grams": 375.0,
+   "price": 15.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 42.64,
+   "eur_kg_protein": 62.71
   },
   {
    "shop": "decathlon-fr",
@@ -18518,7 +18621,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 42.85,
    "eur_kg_protein": 59.51
   },
@@ -18822,7 +18925,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.15,
    "eur_kg_protein": 59.93
   },
@@ -18848,7 +18951,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.21,
    "eur_kg_protein": 60.01
   },
@@ -19003,7 +19106,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.47,
    "eur_kg_protein": 60.38
   },
@@ -19029,7 +19132,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.52,
    "eur_kg_protein": 59.86
   },
@@ -19055,7 +19158,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.65,
    "eur_kg_protein": 60.62
   },
@@ -19081,7 +19184,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.67,
    "eur_kg_protein": 63.29
   },
@@ -19121,7 +19224,7 @@
    "price": 34.99,
    "list_price": null,
    "available": true,
-   "flavours": 10,
+   "flavours": 9,
    "brand": "Body & Fit",
    "seller": null,
    "creapure": false,
@@ -19133,7 +19236,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.74
   },
   {
@@ -19283,7 +19386,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.95,
    "eur_kg_protein": 56.35
   },
@@ -19309,7 +19412,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.95
   },
   {
@@ -19386,7 +19489,33 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 43.98,
+   "eur_kg_protein": 55.67
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Clear Whey Isolate",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/clear-whey-isolate/12081395/",
+   "grams": 500.0,
+   "price": 21.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 22,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 79.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.98,
    "eur_kg_protein": 55.67
   },
@@ -19412,7 +19541,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.99
   },
   {
@@ -19437,7 +19566,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 61.1
   },
@@ -19463,7 +19592,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 61.1
   },
@@ -19489,7 +19618,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.05,
    "eur_kg_protein": 57.43
   },
@@ -19515,7 +19644,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 61.26
   },
@@ -19541,7 +19670,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 61.26
   },
@@ -19593,7 +19722,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.28,
    "eur_kg_protein": 60.66
   },
@@ -19619,7 +19748,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.33
   },
   {
@@ -19644,7 +19773,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.33,
    "eur_kg_protein": 60.73
   },
@@ -19670,7 +19799,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.38
   },
   {
@@ -19695,7 +19824,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.43
   },
   {
@@ -19720,7 +19849,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 61.72
   },
@@ -19746,7 +19875,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 61.72
   },
@@ -19772,7 +19901,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.45,
    "eur_kg_protein": 59.27
   },
@@ -19798,7 +19927,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.53
   },
   {
@@ -19823,7 +19952,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.64,
    "eur_kg_protein": 61.15
   },
@@ -19849,7 +19978,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.75,
    "eur_kg_protein": 62.15
   },
@@ -19904,31 +20033,6 @@
    "eur_kg": 44.83
   },
   {
-   "shop": "fitnessboutique",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Whey Protein",
-   "url": "https://www.fitnessboutique.fr/products/tibo-inshape-whey-protein-prod-tibwheyco1",
-   "grams": 1000.0,
-   "price": 44.9,
-   "list_price": null,
-   "available": true,
-   "flavours": 6,
-   "brand": "TIBO INSHAPE",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 44.9
-  },
-  {
    "shop": "esn",
    "market": "EU",
    "kind": "whey",
@@ -19950,7 +20054,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.9,
    "eur_kg_protein": 49.89
   },
@@ -20052,7 +20156,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 44.95,
    "eur_kg_protein": 64.21
   },
@@ -20371,7 +20475,7 @@
    "price": 20.99,
    "list_price": null,
    "available": true,
-   "flavours": 1,
+   "flavours": 2,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -20383,7 +20487,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.14,
    "eur_kg_protein": 62.69
   },
@@ -20484,7 +20588,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.26,
    "eur_kg_protein": 62.86
   },
@@ -20535,7 +20639,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.57
   },
   {
@@ -20560,7 +20664,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.6
   },
   {
@@ -20611,7 +20715,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 63.64
   },
@@ -20637,7 +20741,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 63.64
   },
@@ -20663,7 +20767,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 45.9,
    "eur_kg_protein": 62.88
   },
@@ -20947,7 +21051,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 46.53,
    "eur_kg_protein": 60.43
   },
@@ -21073,7 +21177,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 46.64,
    "eur_kg_protein": 68.59
   },
@@ -21099,7 +21203,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 46.64,
    "eur_kg_protein": 64.78
   },
@@ -21255,7 +21359,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 46.75,
    "eur_kg_protein": 58.44
   },
@@ -21307,7 +21411,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.0,
    "eur_kg_protein": 64.38
   },
@@ -21347,7 +21451,7 @@
    "price": 21.99,
    "list_price": null,
    "available": true,
-   "flavours": 1,
+   "flavours": 2,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -21359,7 +21463,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.29,
    "eur_kg_protein": 65.68
   },
@@ -21385,7 +21489,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.45,
    "eur_kg_protein": 54.54
   },
@@ -21487,7 +21591,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 66.07
   },
@@ -21513,7 +21617,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -21539,7 +21643,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 64.28
   },
@@ -21565,7 +21669,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -21591,7 +21695,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 64.28
   },
@@ -21617,7 +21721,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.61
   },
   {
@@ -21642,7 +21746,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.67,
    "eur_kg_protein": 63.56
   },
@@ -21824,7 +21928,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 66.4
   },
@@ -21850,7 +21954,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 66.4
   },
@@ -21905,6 +22009,32 @@
    "captured_at": "2026-12-07T17:19:35+00:00",
    "eur_kg": 47.9,
    "eur_kg_protein": 59.14
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/essential-whey-protein/11052699/",
+   "grams": 500.0,
+   "price": 23.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 47.98,
+   "eur_kg_protein": 70.56
   },
   {
    "shop": "prozis-es",
@@ -22030,7 +22160,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.14,
    "eur_kg_protein": 66.86
   },
@@ -22056,7 +22186,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.25,
    "eur_kg_protein": 70.96
   },
@@ -22082,7 +22212,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.3
   },
   {
@@ -22133,7 +22263,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.45,
    "eur_kg_protein": 63.17
   },
@@ -22235,7 +22365,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.66,
    "eur_kg_protein": 62.38
   },
@@ -22261,7 +22391,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.66,
    "eur_kg_protein": 51.22
   },
@@ -22312,7 +22442,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.83,
    "eur_kg_protein": 57.45
   },
@@ -22438,7 +22568,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.87,
    "eur_kg_protein": 71.87
   },
@@ -22464,7 +22594,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.87,
    "eur_kg_protein": 67.88
   },
@@ -22490,7 +22620,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 48.97
   },
   {
@@ -22590,7 +22720,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.01,
    "eur_kg_protein": 63.65
   },
@@ -22616,7 +22746,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -22642,7 +22772,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 66.35
   },
@@ -22668,7 +22798,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -22694,7 +22824,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 66.35
   },
@@ -22720,7 +22850,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.13
   },
   {
@@ -22770,7 +22900,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.37
   },
   {
@@ -22795,7 +22925,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.37,
    "eur_kg_protein": 68.57
   },
@@ -22825,6 +22955,58 @@
    "eur_kg": 49.42
   },
   {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-krispy-kreme/17765948/",
+   "grams": 465.0,
+   "price": 22.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 64.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 49.44,
+   "eur_kg_protein": 77.25
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-protein-milkshake-krispy-kreme/17765948/",
+   "grams": 465.0,
+   "price": 22.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 64.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 49.44,
+   "eur_kg_protein": 77.25
+  },
+  {
    "shop": "fitnessboutique",
    "market": "FR",
    "kind": "whey",
@@ -22846,7 +23028,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.46
   },
   {
@@ -22921,7 +23103,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -22947,7 +23129,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -23051,7 +23233,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 71.29
   },
@@ -23077,9 +23259,34 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 61.6
+  },
+  {
+   "shop": "fitnessboutique",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Whey Protein",
+   "url": "https://www.fitnessboutique.fr/products/tibo-inshape-whey-protein-prod-tibwheyco1",
+   "grams": 1000.0,
+   "price": 49.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 6,
+   "brand": "TIBO INSHAPE",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 49.9
   },
   {
    "shop": "decathlon-es",
@@ -23255,7 +23462,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.95
   },
   {
@@ -23280,7 +23487,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.95
   },
   {
@@ -23305,7 +23512,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 49.95
   },
   {
@@ -23510,9 +23717,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.0,
    "eur_kg_protein": 64.1
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/essential-whey-protein/11052699/",
+   "grams": 2250.0,
+   "price": 112.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 4,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 50.22,
+   "eur_kg_protein": 73.85
   },
   {
    "shop": "myprotein-es",
@@ -23536,7 +23769,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -23562,7 +23795,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 68.23
   },
@@ -23588,7 +23821,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -23614,9 +23847,35 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 68.23
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "THE Whey",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-whey/11353515/",
+   "grams": 1980.0,
+   "price": 99.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 77.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 50.5,
+   "eur_kg_protein": 65.58
   },
   {
    "shop": "fitadium",
@@ -23666,7 +23925,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.53,
    "eur_kg_protein": 59.45
   },
@@ -23744,7 +24003,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.55,
    "eur_kg_protein": 74.34
   },
@@ -23772,6 +24031,32 @@
    "note": "",
    "captured_at": "2026-11-28T13:18:51+00:00",
    "eur_kg": 50.59
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/essential-whey-protein/11052699/",
+   "grams": 375.0,
+   "price": 18.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 50.64,
+   "eur_kg_protein": 74.47
   },
   {
    "shop": "prozis-es",
@@ -23859,7 +24144,7 @@
    "price": 136.99,
    "list_price": null,
    "available": true,
-   "flavours": 7,
+   "flavours": 8,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -23871,7 +24156,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 61.88
   },
@@ -23897,7 +24182,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 68.57
   },
@@ -23911,7 +24196,7 @@
    "price": 136.99,
    "list_price": null,
    "available": true,
-   "flavours": 7,
+   "flavours": 8,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -23923,7 +24208,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 61.88
   },
@@ -23949,7 +24234,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 68.57
   },
@@ -24027,7 +24312,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.0,
    "eur_kg_protein": 67.11
   },
@@ -24078,7 +24363,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.09
   },
   {
@@ -24238,6 +24523,32 @@
    "eur_kg_protein": 74.04
   },
   {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/essential-whey-protein/11052699/",
+   "grams": 2250.0,
+   "price": 114.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 4,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 51.11,
+   "eur_kg_protein": 75.16
+  },
+  {
    "shop": "esn",
    "market": "EU",
    "kind": "whey",
@@ -24259,7 +24570,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 53.96
   },
@@ -24285,7 +24596,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 71.19
   },
@@ -24311,7 +24622,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 71.19
   },
@@ -24337,7 +24648,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.8,
    "eur_kg_protein": 69.07
   },
@@ -24389,7 +24700,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.9,
    "eur_kg_protein": 58.18
   },
@@ -24415,7 +24726,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 51.94
   },
   {
@@ -24473,6 +24784,32 @@
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
+   "grams": 480.0,
+   "price": 24.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 52.06,
+   "eur_kg_protein": 63.49
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate-milkshake/17816822/",
    "grams": 960.0,
@@ -24491,7 +24828,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 70.36
   },
@@ -24517,9 +24854,35 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 70.36
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "THE Whey",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-whey/11353515/",
+   "grams": 1920.0,
+   "price": 99.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 77.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 52.08,
+   "eur_kg_protein": 67.64
   },
   {
    "shop": "prozis-es",
@@ -24594,7 +24957,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.32
   },
   {
@@ -24745,7 +25108,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.69
   },
   {
@@ -24770,7 +25133,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.8,
    "eur_kg_protein": 68.84
   },
@@ -24796,7 +25159,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -24822,7 +25185,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -24848,7 +25211,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.9,
    "eur_kg_protein": 68.97
   },
@@ -24900,7 +25263,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 52.97,
    "eur_kg_protein": 73.57
   },
@@ -25003,7 +25366,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.2,
    "eur_kg_protein": 68.21
   },
@@ -25029,7 +25392,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.2
   },
   {
@@ -25054,7 +25417,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.2
   },
   {
@@ -25092,7 +25455,7 @@
    "price": 19.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 3,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -25104,7 +25467,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 74.04
   },
@@ -25118,7 +25481,7 @@
    "price": 19.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 3,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -25130,7 +25493,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 74.04
   },
@@ -25182,7 +25545,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.33
   },
   {
@@ -25283,7 +25646,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.75
   },
   {
@@ -25308,7 +25671,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -25334,7 +25697,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 72.64
   },
@@ -25360,7 +25723,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -25386,7 +25749,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 72.64
   },
@@ -25587,7 +25950,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.83,
    "eur_kg_protein": 60.35
   },
@@ -25638,7 +26001,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 53.98
   },
   {
@@ -25789,7 +26152,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.1
   },
   {
@@ -25814,7 +26177,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.39,
    "eur_kg_protein": 64.75
   },
@@ -25992,7 +26355,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.9,
    "eur_kg_protein": 72.24
   },
@@ -26018,7 +26381,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.9
   },
   {
@@ -26069,7 +26432,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.95,
    "eur_kg_protein": 63.16
   },
@@ -26095,7 +26458,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.96
   },
   {
@@ -26146,7 +26509,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 54.99,
    "eur_kg_protein": 69.61
   },
@@ -26351,7 +26714,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.0
   },
   {
@@ -26376,7 +26739,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.0
   },
   {
@@ -26401,7 +26764,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.09,
    "eur_kg_protein": 67.18
   },
@@ -26427,7 +26790,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.33,
    "eur_kg_protein": 72.8
   },
@@ -26530,7 +26893,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 77.12
   },
@@ -26556,7 +26919,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 77.12
   },
@@ -26582,7 +26945,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.54
   },
   {
@@ -26607,7 +26970,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -26633,7 +26996,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 75.05
   },
@@ -26659,7 +27022,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -26685,7 +27048,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 75.05
   },
@@ -26737,7 +27100,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 55.55,
    "eur_kg_protein": 67.74
   },
@@ -26965,9 +27328,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 56.03,
    "eur_kg_protein": 70.92
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "THE Whey",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-whey/11353515/",
+   "grams": 1050.0,
+   "price": 58.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 77.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 56.18,
+   "eur_kg_protein": 72.96
   },
   {
    "shop": "bodyandfit",
@@ -26991,8 +27380,34 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 56.23
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
+   "grams": 480.0,
+   "price": 26.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 56.23,
+   "eur_kg_protein": 68.57
   },
   {
    "shop": "bodyandfit",
@@ -27016,7 +27431,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 56.24
   },
   {
@@ -27093,7 +27508,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 56.4
   },
   {
@@ -27118,7 +27533,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 56.45,
    "eur_kg_protein": 59.42
   },
@@ -27296,7 +27711,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 79.33
   },
@@ -27322,7 +27737,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 79.33
   },
@@ -27400,7 +27815,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.13
   },
   {
@@ -27450,7 +27865,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.14,
    "eur_kg_protein": 69.68
   },
@@ -27476,7 +27891,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.2,
    "eur_kg_protein": 65.75
   },
@@ -27502,7 +27917,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.28,
    "eur_kg_protein": 72.51
   },
@@ -27553,7 +27968,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.56
   },
   {
@@ -27629,7 +28044,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.76,
    "eur_kg_protein": 68.76
   },
@@ -27783,7 +28198,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.83,
    "eur_kg_protein": 75.1
   },
@@ -27809,7 +28224,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 80.47
   },
@@ -27835,7 +28250,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 80.47
   },
@@ -27861,35 +28276,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.96,
    "eur_kg_protein": 80.5
-  },
-  {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Clear Whey Isolate",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/clear-whey-isolate/12081395/",
-   "grams": 500.0,
-   "price": 28.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 22,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 79.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 57.98,
-   "eur_kg_protein": 73.39
   },
   {
    "shop": "bulk-es",
@@ -27964,7 +28353,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 57.99,
    "eur_kg_protein": 74.35
   },
@@ -27990,7 +28379,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 58.04
   },
   {
@@ -28040,7 +28429,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 58.12
   },
   {
@@ -28242,7 +28631,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 58.95,
    "eur_kg_protein": 71.89
   },
@@ -28345,7 +28734,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.23,
    "eur_kg_protein": 82.26
   },
@@ -28371,7 +28760,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.23,
    "eur_kg_protein": 82.26
   },
@@ -28397,7 +28786,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.26,
    "eur_kg_protein": 72.27
   },
@@ -28448,7 +28837,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.52,
    "eur_kg_protein": 72.59
   },
@@ -28825,7 +29214,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.82,
    "eur_kg_protein": 72.95
   },
@@ -28876,7 +29265,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.94,
    "eur_kg_protein": 79.92
   },
@@ -29179,7 +29568,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 59.99,
    "eur_kg_protein": 75.94
   },
@@ -29291,39 +29680,13 @@
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
-   "grams": 480.0,
-   "price": 28.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 60.4,
-   "eur_kg_protein": 73.66
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate-milkshake/17816822/",
    "grams": 480.0,
    "price": 28.99,
    "list_price": null,
    "available": true,
-   "flavours": 1,
+   "flavours": 2,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -29335,7 +29698,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 81.62
   },
@@ -29361,7 +29724,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 76.46
   },
@@ -29489,7 +29852,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.06,
    "eur_kg_protein": 68.45
   },
@@ -29515,7 +29878,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.29
   },
   {
@@ -29540,7 +29903,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.29,
    "eur_kg_protein": 69.65
   },
@@ -29566,8 +29929,34 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.29
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "THE Whey",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/the-whey/11353515/",
+   "grams": 960.0,
+   "price": 58.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 77.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 61.45,
+   "eur_kg_protein": 79.81
   },
   {
    "shop": "masmusculo",
@@ -29616,7 +30005,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.56,
    "eur_kg_protein": 73.29
   },
@@ -29693,7 +30082,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.86,
    "eur_kg_protein": 78.3
   },
@@ -29719,7 +30108,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 61.9,
    "eur_kg_protein": 75.49
   },
@@ -29732,7 +30121,7 @@
    "grams": 450.0,
    "price": 27.9,
    "list_price": null,
-   "available": true,
+   "available": false,
    "flavours": 1,
    "brand": "ATLET",
    "seller": null,
@@ -29745,7 +30134,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.0
   },
   {
@@ -29770,7 +30159,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 76.02
   },
@@ -29796,7 +30185,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 84.24
   },
@@ -29822,7 +30211,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.45,
    "eur_kg_protein": 75.24
   },
@@ -29956,39 +30345,13 @@
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
-   "grams": 480.0,
-   "price": 29.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 62.48,
-   "eur_kg_protein": 76.2
-  },
-  {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate-milkshake/17816822/",
    "grams": 480.0,
    "price": 29.99,
    "list_price": null,
    "available": true,
-   "flavours": 1,
+   "flavours": 2,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -30000,7 +30363,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.48,
    "eur_kg_protein": 84.43
   },
@@ -30026,7 +30389,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.49,
    "eur_kg_protein": 79.1
   },
@@ -30180,7 +30543,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.69
   },
   {
@@ -30205,7 +30568,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.72,
    "eur_kg_protein": 75.57
   },
@@ -30383,7 +30746,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 62.85,
    "eur_kg_protein": 79.56
   },
@@ -30434,7 +30797,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.1
   },
   {
@@ -30509,7 +30872,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.22,
    "eur_kg_protein": 76.17
   },
@@ -30561,7 +30924,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.27,
    "eur_kg_protein": 70.3
   },
@@ -30587,7 +30950,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.3
   },
   {
@@ -30612,7 +30975,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.44,
    "eur_kg_protein": 80.3
   },
@@ -30638,7 +31001,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.67
   },
   {
@@ -30663,7 +31026,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 63.77
   },
   {
@@ -30822,6 +31185,58 @@
    "eur_kg_protein": 78.99
   },
   {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
+   "grams": 390.0,
+   "price": 24.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 64.08,
+   "eur_kg_protein": 78.15
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
+   "grams": 390.0,
+   "price": 24.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 64.08,
+   "eur_kg_protein": 78.15
+  },
+  {
    "shop": "decathlon-es",
    "market": "ES",
    "kind": "whey",
@@ -30918,7 +31333,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.1,
    "eur_kg_protein": 78.17
   },
@@ -30944,7 +31359,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.2,
    "eur_kg_protein": 78.29
   },
@@ -30995,7 +31410,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.42,
    "eur_kg_protein": 78.56
   },
@@ -31021,7 +31436,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.42,
    "eur_kg_protein": 87.05
   },
@@ -31047,7 +31462,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 78.65
   },
@@ -31073,7 +31488,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 87.15
   },
@@ -31124,7 +31539,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.98,
    "eur_kg_protein": 79.24
   },
@@ -31150,7 +31565,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 64.98
   },
   {
@@ -31200,7 +31615,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.31,
    "eur_kg_protein": 75.07
   },
@@ -31276,7 +31691,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.44,
    "eur_kg_protein": 68.88
   },
@@ -31302,7 +31717,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -31328,7 +31743,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -31508,7 +31923,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 65.97,
    "eur_kg_protein": 69.44
   },
@@ -31611,7 +32026,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 66.53,
    "eur_kg_protein": 76.47
   },
@@ -31764,7 +32179,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 84.35
   },
@@ -31790,7 +32205,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 81.27
   },
@@ -31816,9 +32231,35 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 90.05
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Impact Whey Isolate Milkshake – Krispy Kreme®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate-milkshake-krispy-kreme/17765947/",
+   "grams": 480.0,
+   "price": 31.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 70.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 66.65,
+   "eur_kg_protein": 95.21
   },
   {
    "shop": "masmusculo",
@@ -32195,7 +32636,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -32221,7 +32662,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -32329,6 +32770,32 @@
    "eur_kg": 68.44
   },
   {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Isolate Milkshake – Krispy Kreme®",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate-milkshake-krispy-kreme/17765947/",
+   "grams": 480.0,
+   "price": 32.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 70.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 68.73,
+   "eur_kg_protein": 98.19
+  },
+  {
    "shop": "fitnessboutique",
    "market": "FR",
    "kind": "whey",
@@ -32350,7 +32817,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 68.84
   },
   {
@@ -32375,7 +32842,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 69.11,
    "eur_kg_protein": 87.48
   },
@@ -32427,7 +32894,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 69.8
   },
   {
@@ -32452,7 +32919,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 69.8
   },
   {
@@ -32503,9 +32970,35 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 69.86,
    "eur_kg_protein": 84.17
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Essential Whey Protein",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/essential-whey-protein/11052699/",
+   "grams": 500.0,
+   "price": 34.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 68.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-08T14:45:27+00:00",
+   "eur_kg": 69.98,
+   "eur_kg_protein": 102.91
   },
   {
    "shop": "bulk-es",
@@ -32581,7 +33074,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 70.0
   },
   {
@@ -32707,7 +33200,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -32733,7 +33226,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -32759,7 +33252,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 70.54,
    "eur_kg_protein": 96.63
   },
@@ -32785,7 +33278,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 70.81,
    "eur_kg_protein": 89.63
   },
@@ -33014,7 +33507,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 71.4,
    "eur_kg_protein": 87.07
   },
@@ -33040,7 +33533,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 71.42,
    "eur_kg_protein": 90.41
   },
@@ -33092,7 +33585,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 90.85
   },
@@ -33118,7 +33611,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 95.69
   },
@@ -33370,7 +33863,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 72.47,
    "eur_kg_protein": 86.27
   },
@@ -33471,7 +33964,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 72.71,
    "eur_kg_protein": 76.54
   },
@@ -33497,7 +33990,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 72.9
   },
   {
@@ -33522,7 +34015,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 73.1,
    "eur_kg_protein": 92.53
   },
@@ -33652,7 +34145,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 73.32,
    "eur_kg_protein": 89.41
   },
@@ -33754,7 +34247,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.05,
    "eur_kg_protein": 90.3
   },
@@ -33780,7 +34273,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.27,
    "eur_kg_protein": 94.01
   },
@@ -33881,7 +34374,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.98
   },
   {
@@ -33906,7 +34399,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 91.45
   },
@@ -33932,7 +34425,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 94.92
   },
@@ -33958,7 +34451,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 91.45
   },
@@ -33984,7 +34477,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 94.92
   },
@@ -34010,7 +34503,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 75.0,
    "eur_kg_protein": 94.94
   },
@@ -34036,7 +34529,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 75.16
   },
   {
@@ -34540,35 +35033,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 76.9,
    "eur_kg_protein": 97.34
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
-   "grams": 390.0,
-   "price": 29.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 76.9,
-   "eur_kg_protein": 93.78
   },
   {
    "shop": "toutelanutrition",
@@ -34592,7 +35059,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 76.98,
    "eur_kg_protein": 91.64
   },
@@ -34872,7 +35339,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 77.99
   },
   {
@@ -34948,7 +35415,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 78.55,
    "eur_kg_protein": 99.43
   },
@@ -34974,7 +35441,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 88.67
   },
@@ -35000,7 +35467,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 101.01
   },
@@ -35026,7 +35493,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 79.8
   },
   {
@@ -35178,7 +35645,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 81.39,
    "eur_kg_protein": 90.43
   },
@@ -35230,7 +35697,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 81.46,
    "eur_kg_protein": 103.11
   },
@@ -35256,7 +35723,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 81.97,
    "eur_kg_protein": 103.76
   },
@@ -35308,7 +35775,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 83.12
   },
   {
@@ -35358,7 +35825,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 83.31,
    "eur_kg_protein": 101.6
   },
@@ -35459,7 +35926,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 107.08
   },
@@ -35485,7 +35952,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 112.79
   },
@@ -35511,7 +35978,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 85.39,
    "eur_kg_protein": 92.82
   },
@@ -35562,7 +36029,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 85.76,
    "eur_kg_protein": 102.1
   },
@@ -35640,7 +36107,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 86.4,
    "eur_kg_protein": 105.37
   },
@@ -35716,7 +36183,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 87.38
   },
   {
@@ -35798,32 +36265,6 @@
    "eur_kg_protein": 122.33
   },
   {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
-   "grams": 390.0,
-   "price": 34.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
-   "eur_kg": 89.72,
-   "eur_kg_protein": 109.41
-  },
-  {
    "shop": "fitnessboutique",
    "market": "FR",
    "kind": "whey",
@@ -35845,7 +36286,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 89.8
   },
   {
@@ -36071,7 +36512,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 91.29,
    "eur_kg_protein": 109.99
   },
@@ -36123,7 +36564,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 91.5
   },
   {
@@ -36248,7 +36689,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 92.71,
    "eur_kg_protein": 111.7
   },
@@ -36300,7 +36741,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 95.79
   },
   {
@@ -36554,7 +36995,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 117.82
   },
   {
@@ -36579,7 +37020,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-07T13:53:02+00:00",
+   "captured_at": "2026-12-08T14:45:27+00:00",
    "eur_kg": 117.82
   },
   {
