@@ -2300,6 +2300,11 @@
 "protein": null,
 "tested": false
 },
+"https://www.prozis.com/fr/fr/prozis/100-real-whey-isolate-400g": {
+"checked": "2026-12-09",
+"protein": null,
+"tested": false
+},
 "https://www.prozis.com/fr/fr/prozis/100-real-whey-isolate-907g": {
 "checked": "2026-11-21",
 "protein": null,
@@ -2322,6 +2327,11 @@
 },
 "https://www.prozis.com/fr/fr/prozis/100-whey-hydro-isolate-900g": {
 "checked": "2026-10-18",
+"protein": null,
+"tested": false
+},
+"https://www.prozis.com/fr/fr/prozis/100-whey-hydro-isolate-pro-ultimate-series-1814g": {
+"checked": "2026-12-09",
 "protein": null,
 "tested": false
 },
