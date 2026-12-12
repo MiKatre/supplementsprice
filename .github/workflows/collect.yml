@@ -58,6 +58,7 @@ jobs:
             dist/
           retention-days: 14
       - name: Commit data
+        id: commit
         env:
           GROUP: ${{ inputs.group }}
         run: |
@@ -68,6 +69,16 @@ jobs:
           git commit -q -m "chore(data): refresh prices${GROUP:+ (group $GROUP)}"
           git pull -q --rebase --autostash origin "$GITHUB_REF_NAME"
           git push -q origin "HEAD:$GITHUB_REF_NAME"
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Deploy NutriGram
+        if: steps.commit.outputs.pushed == 'true'
+        env:
+          NUTRIGRAM_BUILD_HOOK: ${{ secrets.NUTRIGRAM_BUILD_HOOK }}
+        run: |
+          if [ -n "$NUTRIGRAM_BUILD_HOOK" ]; then
+            sha=$(git rev-parse HEAD)
+            curl -fsS -X POST -H 'Content-Type: application/json' -d "{\"supps_data_commit\":\"$sha\"}" "$NUTRIGRAM_BUILD_HOOK"
+          fi
       - name: Summary
         run: |
           uv run python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
