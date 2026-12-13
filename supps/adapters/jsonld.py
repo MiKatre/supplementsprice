@@ -220,6 +220,19 @@ def _brand(html: str) -> str | None:
     return None
 
 
+def _description(html: str) -> str:
+    """Product description from JSON-LD or meta tags, excluding site navigation and footer HTML."""
+    for n in _nodes(html):
+        if _types(n) & {"Product", "ProductGroup"}:
+            desc = n.get("description")
+            if isinstance(desc, str) and desc.strip():
+                return clean(desc)
+    meta = {}
+    for k, v in META.findall(html):
+        meta.setdefault(k.lower(), v)
+    return clean(meta.get("og:description") or meta.get("description") or "")
+
+
 def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
     name, variants = variants_from(html, re.compile(src["sku_grams"]) if src.get("sku_grams") else None)
     name = re.split(r"\s+[|→]\s+|\s+-\s+(?:Nutritienda|Fitadium|Prozis)\b", name)[0]
@@ -230,10 +243,12 @@ def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
         return []
     variants = [v for v in variants if not is_sample(v.label.replace(name, ""))]
     text = clean(html)
+    description = _description(html)
     protein = None
     if kind == "whey":
-        facts = ENRICH.get(url) or ENRICH.put(url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
+        facts = ENRICH.get(url) or ENRICH.put(url, protein=protein_per_100g(text))
         protein = facts.get("protein")
+    tested_claim = tested_cat or bool(TESTED.search(f"{name} {description}"))
     out = []
     for grams, s in group_variants(variants).items():
         out.append(
@@ -255,7 +270,7 @@ def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
                 protein_100g=protein,
                 unflavoured=any(FLAVOURLESS.search(lbl) for lbl in s["labels"]),
                 sweetener_free=bool(SWEETENER_FREE.search(name)),
-                tested=tested_cat or bool(TESTED.search(text)),
+                tested=tested_claim,
                 method="page",
                 captured_at=now,
             )

@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 KEEP = (
     "shop market kind product url grams price list_price available flavours brand seller creapure whey_type "
-    "native protein_100g unflavoured sweetener_free tested method note captured_at eur_kg eur_kg_protein"
+    "native protein_100g unflavoured sweetener_free tested lab method note captured_at eur_kg eur_kg_protein"
 ).split()
 
 

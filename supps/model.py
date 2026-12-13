@@ -35,6 +35,7 @@ class Offer:
     unflavoured: bool = False
     sweetener_free: bool = False
     tested: bool = False  # Informed Sport/Choice, Kölner Liste
+    lab: dict | None = None  # {status, program, matched_name, registry_url, lot, checked_at}
     method: str = "feed"  # feed / page / browser / reviewed
     note: str = ""
     captured_at: str = ""
@@ -51,6 +52,8 @@ class Offer:
             d["eur_kg_protein"] = round(d["eur_kg"] / (self.protein_100g / 100), 2)
         if not d["extra"]:
             d.pop("extra")
+        if d["lab"] is None:
+            d.pop("lab")
         return d
 
 

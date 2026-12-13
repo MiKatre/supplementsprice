@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .cache import ENRICH
 from .http import Blocked, Fetcher
+from .registry import enrich_offers, sync_registry
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.json"
@@ -188,6 +189,8 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                 offers.append(r)
 
     offers = dedupe(offers)
+    registry = sync_registry()
+    enrich_offers(offers, registry)
     offers.sort(key=lambda o: (o["kind"], o["eur_kg"]))
     data = {"generated_at": now, "sources": statuses, "offers": offers}
     LATEST.parent.mkdir(parents=True, exist_ok=True)

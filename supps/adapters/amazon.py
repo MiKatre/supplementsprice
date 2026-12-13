@@ -5,7 +5,7 @@ import re
 from urllib.parse import quote
 
 from ..model import Offer
-from ..normalize import FLAVOURLESS, classify, is_creapure, is_native, parse_grams, whey_type
+from ..normalize import FLAVOURLESS, TESTED, classify, is_creapure, is_native, parse_grams, whey_type
 
 CARDS_JS = r"""() => [...document.querySelectorAll('[data-component-type="s-search-result"]')].map(r => ({
   asin: r.dataset.asin,
@@ -77,6 +77,7 @@ def _card(src, c, now) -> Offer | None:
         whey_type=whey_type(title) if kind == "whey" else None,
         native=kind == "whey" and is_native(title),
         unflavoured=bool(FLAVOURLESS.search(title)),
+        tested=bool(TESTED.search(title)),
         method="browser",
         note="sponsored result" if c.get("sponsored") else "",
         captured_at=now,
