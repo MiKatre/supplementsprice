@@ -75,19 +75,16 @@ def _product(src: dict, base: str, p: dict, now: str, fetch=None) -> list[Offer]
     url = f"{src.get('product_base', base)}/products/{p['handle']}"
     needs_size = any(v.grams is None for v in variants) and len(variants) <= 3
     protein = protein_per_100g(body) if kind == "whey" else None
-    tested = bool(TESTED.search(body))
+    tested = bool(TESTED.search(f"{title} {body}"))
     net = net_weight(body) if needs_size else None
     wanted = (kind == "whey" and protein is None) or (needs_size and not net)
     if fetch is not None and src.get("pages", True) and wanted:
         facts = ENRICH.get(url)
         if facts is None:
             page = _page_text(fetch, url)
-            facts = ENRICH.put(
-                url, protein=protein_per_100g(page), net=net_weight(page), tested=bool(TESTED.search(page))
-            )
+            facts = ENRICH.put(url, protein=protein_per_100g(page), net=net_weight(page))
         protein = protein or facts.get("protein")
         net = net or facts.get("net")
-        tested = tested or facts.get("tested", False)
     if needs_size and net:
         for v in variants:
             v.grams = v.grams or net
