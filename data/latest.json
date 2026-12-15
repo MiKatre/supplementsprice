@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-14T23:00:16+00:00",
+ "generated_at": "2026-12-15T23:30:10+00:00",
  "sources": {
   "nutrimuscle": {
    "name": "Nutrimuscle",
@@ -10,8 +10,8 @@
    "error": "Blocked: HTTP 403 / 'Un momento…' for https://www.nutrimuscle.com/",
    "kept_offers": 27,
    "last_ok": "2026-11-03T11:05:01+00:00",
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 45.6
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 44.0
   },
   "toutelanutrition": {
    "name": "Toutelanutrition",
@@ -20,8 +20,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 42,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 3.4
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 3.7
   },
   "novoma": {
    "name": "Novoma",
@@ -30,18 +30,19 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 1,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 1.8
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 1.9
   },
   "inshape": {
    "name": "Inshape",
    "market": "FR",
    "url": "https://www.inshape-nutrition.com",
    "adapter": "shopify",
+   "via": "browser",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 1.9
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 7.0
   },
   "fitnessboutique": {
    "name": "Fitnessboutique",
@@ -51,18 +52,19 @@
    "via": "browser",
    "status": "ok",
    "offers": 38,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 39.9
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 43.1
   },
   "eiyolab": {
    "name": "Eiyolab",
    "market": "FR",
    "url": "https://eiyolab.com",
    "adapter": "shopify",
+   "via": "browser",
    "status": "ok",
    "offers": 9,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 2.8
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 9.5
   },
   "nutrimea": {
    "name": "Nutrimea",
@@ -71,7 +73,7 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-14T19:43:53+00:00",
+   "checked_at": "2026-12-15T23:30:10+00:00",
    "seconds": 3.5
   },
   "crown": {
@@ -81,7 +83,7 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-14T19:43:53+00:00",
+   "checked_at": "2026-12-15T23:30:10+00:00",
    "seconds": 2.1
   },
   "226ers": {
@@ -91,8 +93,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 5,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 2.0
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 1.9
   },
   "nutri9": {
    "name": "Nutri9",
@@ -101,7 +103,7 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 57,
-   "checked_at": "2026-12-14T19:43:53+00:00",
+   "checked_at": "2026-12-15T23:30:10+00:00",
    "seconds": 3.4
   },
   "quamtrax": {
@@ -111,8 +113,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 15,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 1.9
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 2.0
   },
   "bodyandfit": {
    "name": "Body & Fit",
@@ -121,8 +123,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 55,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 4.8
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 4.9
   },
   "esn": {
    "name": "ESN",
@@ -131,8 +133,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 16,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 1.8
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 1.9
   },
   "hsn": {
    "name": "HSN",
@@ -176,8 +178,8 @@
    "url": "https://www.myprotein.es",
    "adapter": "jsonld",
    "status": "ok",
-   "offers": 118,
-   "checked_at": "2026-12-14T19:43:53+00:00",
+   "offers": 117,
+   "checked_at": "2026-12-15T23:30:10+00:00",
    "seconds": 38.3
   },
   "myprotein-fr": {
@@ -186,9 +188,9 @@
    "url": "https://fr.myprotein.com",
    "adapter": "jsonld",
    "status": "ok",
-   "offers": 113,
-   "checked_at": "2026-12-14T19:43:53+00:00",
-   "seconds": 33.8
+   "offers": 112,
+   "checked_at": "2026-12-15T23:30:10+00:00",
+   "seconds": 33.7
   },
   "prozis-es": {
    "name": "Prozis",
@@ -266,6 +268,18 @@
    "checked_at": "2026-12-14T23:00:16+00:00",
    "seconds": 397.7
   },
+  "nutritienda": {
+   "name": "Nutritienda",
+   "market": "ES",
+   "url": "https://www.nutritienda.com/es/",
+   "adapter": "jsonld",
+   "status": "blocked",
+   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
+   "kept_offers": 21,
+   "last_ok": "2026-10-27T10:43:21+00:00",
+   "checked_at": "2026-12-14T23:00:16+00:00",
+   "seconds": 5.5
+  },
   "bulk-fr": {
    "name": "Bulk",
    "market": "FR",
@@ -287,18 +301,6 @@
    "last_ok": "2026-11-07T11:50:09+00:00",
    "checked_at": "2026-12-14T23:00:16+00:00",
    "seconds": 44.3
-  },
-  "nutritienda": {
-   "name": "Nutritienda",
-   "market": "ES",
-   "url": "https://www.nutritienda.com/es/",
-   "adapter": "jsonld",
-   "status": "blocked",
-   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
-   "kept_offers": 21,
-   "last_ok": "2026-10-27T10:43:21+00:00",
-   "checked_at": "2026-12-14T23:00:16+00:00",
-   "seconds": 5.5
   }
  },
  "offers": [
@@ -549,7 +551,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 21.9
   },
   {
@@ -824,7 +826,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 23.98
   },
   {
@@ -951,31 +953,6 @@
    "note": "",
    "captured_at": "2026-11-28T13:18:51+00:00",
    "eur_kg": 24.95
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "creatine",
-   "product": "Fit & Co Creatine Monohydraat",
-   "url": "https://www.bodyandfit.com/products/fit-co-creatine-monohydraat",
-   "grams": 400.0,
-   "price": 9.99,
-   "list_price": 19.99,
-   "available": true,
-   "flavours": 1,
-   "brand": "Fit & co",
-   "seller": null,
-   "creapure": false,
-   "whey_type": null,
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 24.98
   },
   {
    "shop": "decathlon-es",
@@ -1224,7 +1201,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 26.49
   },
   {
@@ -1274,7 +1251,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 29.98
   },
   {
@@ -1399,7 +1376,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1424,7 +1401,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1499,7 +1476,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 31.99
   },
   {
@@ -1574,7 +1551,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 33.0
   },
   {
@@ -1599,7 +1576,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 33.17
   },
   {
@@ -1674,7 +1651,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 33.99
   },
   {
@@ -1699,7 +1676,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.9
   },
   {
@@ -1724,7 +1701,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.96
   },
   {
@@ -1749,7 +1726,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.96
   },
   {
@@ -1774,7 +1751,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.98
   },
   {
@@ -1824,7 +1801,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.99
   },
   {
@@ -2099,7 +2076,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.67
   },
   {
@@ -2174,7 +2151,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.84
   },
   {
@@ -2599,7 +2576,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.96
   },
   {
@@ -2624,7 +2601,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2649,7 +2626,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2749,7 +2726,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.9
   },
   {
@@ -2924,7 +2901,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2949,7 +2926,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2999,7 +2976,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.8
   },
   {
@@ -3024,7 +3001,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.8
   },
   {
@@ -3249,8 +3226,33 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.96
+  },
+  {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "creatine",
+   "product": "Fit & Co Creatine Monohydraat",
+   "url": "https://www.bodyandfit.com/products/fit-co-creatine-monohydraat",
+   "grams": 400.0,
+   "price": 19.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Fit & co",
+   "seller": null,
+   "creapure": false,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 49.98
   },
   {
    "shop": "fitadium",
@@ -3349,7 +3351,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.96
   },
   {
@@ -3624,7 +3626,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.83
   },
   {
@@ -3724,7 +3726,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.98
   },
   {
@@ -3924,7 +3926,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.6
   },
   {
@@ -3974,7 +3976,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.67
   },
   {
@@ -4299,7 +4301,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.9
   },
   {
@@ -4424,7 +4426,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.98
   },
   {
@@ -4549,7 +4551,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.36
   },
   {
@@ -4599,7 +4601,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.78
   },
   {
@@ -4749,7 +4751,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.6
   },
   {
@@ -4774,7 +4776,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.6
   },
   {
@@ -4799,7 +4801,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.8
   },
   {
@@ -4999,7 +5001,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.03
   },
   {
@@ -5074,7 +5076,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.33
   },
   {
@@ -5374,7 +5376,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 68.28
   },
   {
@@ -5674,7 +5676,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.99
   },
   {
@@ -5924,7 +5926,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 72.83
   },
   {
@@ -5949,7 +5951,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 73.0
   },
   {
@@ -6074,7 +6076,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.3
   },
   {
@@ -6249,7 +6251,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 75.83
   },
   {
@@ -6274,7 +6276,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 76.33
   },
   {
@@ -6499,7 +6501,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 78.85
   },
   {
@@ -6549,7 +6551,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.33
   },
   {
@@ -6674,7 +6676,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.78
   },
   {
@@ -6699,7 +6701,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.8
   },
   {
@@ -6774,7 +6776,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.98
   },
   {
@@ -6799,7 +6801,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 80.28
   },
   {
@@ -6824,7 +6826,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 80.53
   },
   {
@@ -6974,7 +6976,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 83.0
   },
   {
@@ -7403,6 +7405,31 @@
    "eur_kg": 85.0
   },
   {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "creatine",
+   "product": "Creatine (Micronized)",
+   "url": "https://www.bodyandfit.com/products/micronised-creatine-powder",
+   "grams": 187.0,
+   "price": 15.99,
+   "list_price": null,
+   "available": false,
+   "flavours": 1,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": null,
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 85.51
+  },
+  {
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "creatine",
@@ -7424,7 +7451,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 85.99
   },
   {
@@ -7749,7 +7776,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 89.67
   },
   {
@@ -8024,7 +8051,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.17
   },
   {
@@ -8074,7 +8101,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.45
   },
   {
@@ -8174,7 +8201,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.8
   },
   {
@@ -8349,7 +8376,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 93.0
   },
   {
@@ -8424,7 +8451,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 93.96
   },
   {
@@ -8449,7 +8476,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 93.98
   },
   {
@@ -8499,7 +8526,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 96.67
   },
   {
@@ -8674,7 +8701,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8699,7 +8726,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8724,7 +8751,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8749,7 +8776,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.67
   },
   {
@@ -9049,7 +9076,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.86
   },
   {
@@ -9099,7 +9126,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 99.93
   },
   {
@@ -9249,7 +9276,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 103.96
   },
   {
@@ -9274,7 +9301,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 104.38
   },
   {
@@ -9299,7 +9326,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 104.78
   },
   {
@@ -9549,7 +9576,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9574,7 +9601,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9699,7 +9726,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 109.67
   },
   {
@@ -9949,7 +9976,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 114.26
   },
   {
@@ -10124,7 +10151,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 115.96
   },
   {
@@ -10149,7 +10176,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 116.33
   },
   {
@@ -10224,7 +10251,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 116.67
   },
   {
@@ -10249,7 +10276,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 119.8
   },
   {
@@ -10274,7 +10301,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 119.8
   },
   {
@@ -10299,7 +10326,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 119.97
   },
   {
@@ -10624,7 +10651,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 132.67
   },
   {
@@ -10674,7 +10701,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 138.84
   },
   {
@@ -10699,7 +10726,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 146.67
   },
   {
@@ -10749,7 +10776,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 149.5
   },
   {
@@ -10874,7 +10901,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 166.33
   },
   {
@@ -11178,7 +11205,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11203,7 +11230,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11228,7 +11255,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 24.05
   },
   {
@@ -11819,7 +11846,7 @@
    "grams": 250.0,
    "price": 6.49,
    "list_price": null,
-   "available": true,
+   "available": false,
    "flavours": 2,
    "brand": "Body & Fit",
    "seller": null,
@@ -11832,7 +11859,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 25.96
   },
   {
@@ -11857,7 +11884,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 26.4
   },
   {
@@ -11882,7 +11909,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 26.54
   },
   {
@@ -12911,7 +12938,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 29.6,
    "eur_kg_protein": 41.11
   },
@@ -12937,34 +12964,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 29.6,
    "eur_kg_protein": 41.11
-  },
-  {
-   "shop": "goldnutricion",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
-   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
-   "grams": 1000.0,
-   "price": 29.95,
-   "list_price": null,
-   "available": false,
-   "flavours": 1,
-   "brand": "GOLD NUTRITION",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-11-07T11:50:09+00:00",
-   "eur_kg": 29.95
   },
   {
    "shop": "nutritienda",
@@ -12992,6 +12994,31 @@
    "eur_kg": 29.95
   },
   {
+   "shop": "goldnutricion",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
+   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
+   "grams": 1000.0,
+   "price": 29.95,
+   "list_price": null,
+   "available": false,
+   "flavours": 1,
+   "brand": "GOLD NUTRITION",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-11-07T11:50:09+00:00",
+   "eur_kg": 29.95
+  },
+  {
    "shop": "bodyandfit",
    "market": "EU",
    "kind": "whey",
@@ -13013,7 +13040,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 29.99
   },
   {
@@ -13090,7 +13117,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 30.0
   },
   {
@@ -13167,7 +13194,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 30.0,
    "eur_kg_protein": 37.97
   },
@@ -13243,7 +13270,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 30.83
   },
   {
@@ -13372,7 +13399,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 31.77,
    "eur_kg_protein": 43.52
   },
@@ -13512,7 +13539,7 @@
    "grams": 2000.0,
    "price": 64.99,
    "list_price": null,
-   "available": false,
+   "available": true,
    "flavours": 5,
    "brand": "Fit & co",
    "seller": null,
@@ -13525,7 +13552,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 32.49
   },
   {
@@ -13628,7 +13655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 32.71
   },
   {
@@ -13653,7 +13680,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13678,7 +13705,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13690,7 +13717,7 @@
    "grams": 1000.0,
    "price": 32.9,
    "list_price": null,
-   "available": true,
+   "available": false,
    "flavours": 7,
    "brand": "QUAMTRAX",
    "seller": null,
@@ -13703,7 +13730,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 32.9,
    "eur_kg_protein": 42.18
   },
@@ -14185,7 +14212,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 33.6,
    "eur_kg_protein": 49.41
   },
@@ -14211,7 +14238,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 33.87,
    "eur_kg_protein": 49.81
   },
@@ -14314,7 +14341,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.39,
    "eur_kg_protein": 50.57
   },
@@ -14366,7 +14393,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.48
   },
   {
@@ -14391,7 +14418,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.54,
    "eur_kg_protein": 42.12
   },
@@ -14417,7 +14444,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 48.22
   },
@@ -14443,7 +14470,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 51.06
   },
@@ -14469,7 +14496,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.9,
    "eur_kg_protein": 49.86
   },
@@ -14495,7 +14522,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.93,
    "eur_kg_protein": 42.6
   },
@@ -14521,7 +14548,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.95
   },
   {
@@ -14546,7 +14573,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 48.07
   },
@@ -14572,7 +14599,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 43.69
   },
@@ -14624,7 +14651,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 51.47
   },
@@ -14650,7 +14677,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 48.61
   },
@@ -14728,7 +14755,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.04
   },
   {
@@ -14753,7 +14780,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 51.74
   },
@@ -14779,7 +14806,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 48.86
   },
@@ -14805,7 +14832,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.2
   },
   {
@@ -14830,7 +14857,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.31,
    "eur_kg_protein": 59.24
   },
@@ -14843,7 +14870,7 @@
    "grams": 2260.0,
    "price": 79.9,
    "list_price": null,
-   "available": false,
+   "available": true,
    "flavours": 1,
    "brand": "OPTIMUM NUTRITION",
    "seller": null,
@@ -14856,7 +14883,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.35
   },
   {
@@ -14906,7 +14933,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.88,
    "eur_kg_protein": 47.21
   },
@@ -14932,7 +14959,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.9,
    "eur_kg_protein": 49.18
   },
@@ -14958,7 +14985,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 49.89
   },
@@ -14984,7 +15011,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 49.89
   },
@@ -15010,7 +15037,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -15036,7 +15063,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -15190,7 +15217,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 35.99,
    "eur_kg_protein": 52.93
   },
@@ -15267,7 +15294,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 53.24
   },
@@ -15293,7 +15320,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 50.28
   },
@@ -15444,7 +15471,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 53.51
   },
@@ -15470,34 +15497,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 50.54
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 4530.0,
-   "price": 164.99,
-   "list_price": null,
-   "available": false,
-   "flavours": 3,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 36.42
   },
   {
    "shop": "quamtrax",
@@ -15521,7 +15523,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.45,
    "eur_kg_protein": 48.6
   },
@@ -15651,7 +15653,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.55,
    "eur_kg_protein": 47.65
   },
@@ -15781,7 +15783,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.9,
    "eur_kg_protein": 51.25
   },
@@ -15807,7 +15809,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 36.98
   },
   {
@@ -15933,7 +15935,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 51.61
   },
@@ -15959,7 +15961,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 54.65
   },
@@ -15985,7 +15987,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.32,
    "eur_kg_protein": 49.11
   },
@@ -16011,7 +16013,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.33,
    "eur_kg_protein": 54.9
   },
@@ -16037,7 +16039,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.45,
    "eur_kg_protein": 48.64
   },
@@ -16273,31 +16275,6 @@
    "market": "FR",
    "kind": "whey",
    "product": "Gold Standard 100% Whey",
-   "url": "https://www.fitnessboutique.fr/products/optimum-nutrition-gold-standard-100-whey-prod-optwheydrc1",
-   "grams": 4530.0,
-   "price": 169.9,
-   "list_price": null,
-   "available": false,
-   "flavours": 1,
-   "brand": "OPTIMUM NUTRITION",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 37.51
-  },
-  {
-   "shop": "fitnessboutique",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Gold Standard 100% Whey",
    "url": "https://www.fitnessboutique.fr/products/optimum-nutrition-gold-standard-100-whey-prod-optwheygd2lk",
    "grams": 4530.0,
    "price": 169.9,
@@ -16315,7 +16292,32 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 37.51
+  },
+  {
+   "shop": "fitnessboutique",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Gold Standard 100% Whey",
+   "url": "https://www.fitnessboutique.fr/products/optimum-nutrition-gold-standard-100-whey-prod-optwheydrc1",
+   "grams": 4530.0,
+   "price": 169.9,
+   "list_price": null,
+   "available": false,
+   "flavours": 1,
+   "brand": "OPTIMUM NUTRITION",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.51
   },
   {
@@ -16340,7 +16342,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -16354,7 +16356,7 @@
    "price": 34.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 1,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -16366,7 +16368,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 52.25
   },
@@ -16380,7 +16382,7 @@
    "price": 34.99,
    "list_price": null,
    "available": true,
-   "flavours": 2,
+   "flavours": 1,
    "brand": "Myprotein",
    "seller": null,
    "creapure": false,
@@ -16392,7 +16394,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 52.25
   },
@@ -16418,7 +16420,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -16470,7 +16472,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 37.9,
    "eur_kg_protein": 47.37
   },
@@ -16651,7 +16653,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.09
   },
   {
@@ -16676,7 +16678,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.14,
    "eur_kg_protein": 50.18
   },
@@ -16702,7 +16704,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.17
   },
   {
@@ -16727,7 +16729,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.46,
    "eur_kg_protein": 53.42
   },
@@ -16854,7 +16856,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.83
   },
   {
@@ -16879,7 +16881,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.87,
    "eur_kg_protein": 53.99
   },
@@ -16905,7 +16907,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.87,
    "eur_kg_protein": 53.99
   },
@@ -16931,7 +16933,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -16957,7 +16959,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 54.0
   },
@@ -16983,7 +16985,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 54.0
   },
@@ -17009,7 +17011,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -17085,7 +17087,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.09,
    "eur_kg_protein": 48.5
   },
@@ -17136,7 +17138,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.31,
    "eur_kg_protein": 54.6
   },
@@ -17187,35 +17189,9 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.6,
    "eur_kg_protein": 52.11
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-krispy-kreme/17765948/",
-   "grams": 930.0,
-   "price": 36.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": 64.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 39.77,
-   "eur_kg_protein": 62.14
   },
   {
    "shop": "eiyolab",
@@ -17239,7 +17215,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.87
   },
   {
@@ -17264,7 +17240,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.89,
    "eur_kg_protein": 53.19
   },
@@ -17316,7 +17292,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.95,
    "eur_kg_protein": 54.73
   },
@@ -17342,7 +17318,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.95,
    "eur_kg_protein": 52.09
   },
@@ -17446,7 +17422,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.99
   },
   {
@@ -17471,7 +17447,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 39.99,
    "eur_kg_protein": 58.81
   },
@@ -17497,7 +17473,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.0,
    "eur_kg_protein": 55.56
   },
@@ -17523,7 +17499,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -17549,7 +17525,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 55.86
   },
@@ -17575,7 +17551,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 55.86
   },
@@ -17601,7 +17577,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -17679,7 +17655,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.55,
    "eur_kg_protein": 56.32
   },
@@ -17705,35 +17681,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.84,
    "eur_kg_protein": 60.06
-  },
-  {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-protein-milkshake-krispy-kreme/17765948/",
-   "grams": 930.0,
-   "price": 37.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": 64.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 40.85,
-   "eur_kg_protein": 63.83
   },
   {
    "shop": "myprotein-fr",
@@ -17757,7 +17707,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 40.88,
    "eur_kg_protein": 56.78
   },
@@ -17960,7 +17910,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 41.28
   },
   {
@@ -18136,7 +18086,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 41.54
   },
   {
@@ -18161,7 +18111,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18187,7 +18137,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18213,7 +18163,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 57.86
   },
@@ -18394,7 +18344,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 58.74
   },
@@ -18420,7 +18370,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 58.74
   },
@@ -18548,7 +18498,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.52,
    "eur_kg_protein": 61.62
   },
@@ -18574,7 +18524,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.53
   },
   {
@@ -18599,7 +18549,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.59,
    "eur_kg_protein": 59.15
   },
@@ -18625,7 +18575,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.64,
    "eur_kg_protein": 62.71
   },
@@ -18703,7 +18653,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 42.85,
    "eur_kg_protein": 59.51
   },
@@ -19007,7 +18957,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.15,
    "eur_kg_protein": 59.93
   },
@@ -19033,7 +18983,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.19,
    "eur_kg_protein": 52.67
   },
@@ -19059,7 +19009,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.21,
    "eur_kg_protein": 60.01
   },
@@ -19214,7 +19164,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.47,
    "eur_kg_protein": 60.38
   },
@@ -19240,7 +19190,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.52,
    "eur_kg_protein": 59.86
   },
@@ -19266,7 +19216,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.65,
    "eur_kg_protein": 60.62
   },
@@ -19292,7 +19242,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.67,
    "eur_kg_protein": 63.29
   },
@@ -19344,7 +19294,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.74
   },
   {
@@ -19369,7 +19319,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.8,
    "eur_kg_protein": 58.4
   },
@@ -19495,7 +19445,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.95,
    "eur_kg_protein": 56.35
   },
@@ -19521,7 +19471,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.95
   },
   {
@@ -19598,34 +19548,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.98,
    "eur_kg_protein": 55.67
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 2000.0,
-   "price": 87.98,
-   "list_price": null,
-   "available": true,
-   "flavours": 11,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 43.99
   },
   {
    "shop": "myprotein-es",
@@ -19649,7 +19574,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 61.1
   },
@@ -19675,7 +19600,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 61.1
   },
@@ -19701,7 +19626,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 61.26
   },
@@ -19727,7 +19652,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 61.26
   },
@@ -19779,7 +19704,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.28,
    "eur_kg_protein": 60.66
   },
@@ -19805,7 +19730,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.33
   },
   {
@@ -19830,7 +19755,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.33,
    "eur_kg_protein": 60.73
   },
@@ -19856,7 +19781,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.38
   },
   {
@@ -19881,7 +19806,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.43
   },
   {
@@ -19906,7 +19831,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 61.72
   },
@@ -19932,7 +19857,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 61.72
   },
@@ -19945,7 +19870,7 @@
    "grams": 896.0,
    "price": 39.9,
    "list_price": null,
-   "available": true,
+   "available": false,
    "flavours": 1,
    "brand": "OPTIMUM NUTRITION",
    "seller": null,
@@ -19958,7 +19883,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.53
   },
   {
@@ -19983,7 +19908,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.64,
    "eur_kg_protein": 61.15
   },
@@ -20009,7 +19934,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.75,
    "eur_kg_protein": 62.15
   },
@@ -20110,7 +20035,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.9,
    "eur_kg_protein": 58.54
   },
@@ -20136,7 +20061,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.9,
    "eur_kg_protein": 49.89
   },
@@ -20238,7 +20163,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.95,
    "eur_kg_protein": 64.21
   },
@@ -20264,7 +20189,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 44.95
   },
   {
@@ -20619,7 +20544,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.14,
    "eur_kg_protein": 62.69
   },
@@ -20720,7 +20645,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.26,
    "eur_kg_protein": 62.86
   },
@@ -20796,7 +20721,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.57
   },
   {
@@ -20821,7 +20746,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.6
   },
   {
@@ -20872,7 +20797,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 63.64
   },
@@ -20898,7 +20823,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 63.64
   },
@@ -20924,7 +20849,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 45.9,
    "eur_kg_protein": 62.88
   },
@@ -21182,7 +21107,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 46.19,
    "eur_kg_protein": 60.22
   },
@@ -21208,7 +21133,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 46.42,
    "eur_kg_protein": 64.47
   },
@@ -21234,7 +21159,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 46.53,
    "eur_kg_protein": 60.43
   },
@@ -21360,7 +21285,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 46.64,
    "eur_kg_protein": 68.59
   },
@@ -21516,7 +21441,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 46.75,
    "eur_kg_protein": 58.44
   },
@@ -21568,7 +21493,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.0,
    "eur_kg_protein": 64.38
   },
@@ -21620,7 +21545,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.29,
    "eur_kg_protein": 65.68
   },
@@ -21646,7 +21571,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.45,
    "eur_kg_protein": 54.54
   },
@@ -21722,7 +21647,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 66.07
   },
@@ -21748,7 +21673,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -21774,7 +21699,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 64.28
   },
@@ -21800,7 +21725,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -21826,7 +21751,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 64.28
   },
@@ -21852,7 +21777,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.61
   },
   {
@@ -21877,7 +21802,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.61,
    "eur_kg_protein": 66.12
   },
@@ -22059,7 +21984,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 66.4
   },
@@ -22085,7 +22010,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 66.4
   },
@@ -22163,7 +22088,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 47.98,
    "eur_kg_protein": 70.56
   },
@@ -22291,7 +22216,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.14,
    "eur_kg_protein": 66.86
   },
@@ -22317,7 +22242,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.25,
    "eur_kg_protein": 70.96
   },
@@ -22343,7 +22268,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.3
   },
   {
@@ -22457,7 +22382,7 @@
    "price": 39.9,
    "list_price": null,
    "available": true,
-   "flavours": 4,
+   "flavours": 3,
    "brand": "XNOVA",
    "seller": null,
    "creapure": false,
@@ -22469,7 +22394,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.66,
    "eur_kg_protein": 62.38
   },
@@ -22495,7 +22420,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.66,
    "eur_kg_protein": 51.22
   },
@@ -22546,7 +22471,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.83,
    "eur_kg_protein": 57.45
   },
@@ -22697,7 +22622,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.87,
    "eur_kg_protein": 71.87
   },
@@ -22723,7 +22648,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 48.97
   },
   {
@@ -22823,7 +22748,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.01,
    "eur_kg_protein": 63.65
   },
@@ -22849,7 +22774,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -22875,7 +22800,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 66.35
   },
@@ -22901,7 +22826,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -22927,7 +22852,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 66.35
   },
@@ -22953,7 +22878,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.13
   },
   {
@@ -23003,7 +22928,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.37
   },
   {
@@ -23028,7 +22953,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.37,
    "eur_kg_protein": 68.57
   },
@@ -23061,32 +22986,6 @@
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
-   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-krispy-kreme/17765948/",
-   "grams": 465.0,
-   "price": 22.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 1,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": 64.0,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 49.44,
-   "eur_kg_protein": 77.25
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
    "product": "Impact Whey Isolate",
    "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
    "grams": 2700.0,
@@ -23105,9 +23004,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.44,
    "eur_kg_protein": 60.29
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Impact Whey Protein Milkshake - Krispy Kreme®",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-krispy-kreme/17765948/",
+   "grams": 465.0,
+   "price": 22.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 64.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 49.44,
+   "eur_kg_protein": 77.25
   },
   {
    "shop": "myprotein-fr",
@@ -23131,7 +23056,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.44,
    "eur_kg_protein": 77.25
   },
@@ -23157,7 +23082,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.46
   },
   {
@@ -23232,7 +23157,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -23258,7 +23183,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -23284,7 +23209,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.86
   },
   {
@@ -23387,7 +23312,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 71.29
   },
@@ -23413,7 +23338,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 61.6
   },
@@ -23439,7 +23364,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.9
   },
   {
@@ -23695,6 +23620,31 @@
    "eur_kg": 49.94
   },
   {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "GOLD STANDARD 100% WHEY PROTEIN",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
+   "grams": 2000.0,
+   "price": 99.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 11,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 49.95
+  },
+  {
    "shop": "esn",
    "market": "EU",
    "kind": "whey",
@@ -23716,7 +23666,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.95
   },
   {
@@ -23741,7 +23691,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 49.95
   },
   {
@@ -24071,7 +24021,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.0,
    "eur_kg_protein": 64.1
   },
@@ -24097,7 +24047,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.22,
    "eur_kg_protein": 73.85
   },
@@ -24123,7 +24073,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -24149,7 +24099,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 68.23
   },
@@ -24175,7 +24125,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -24201,7 +24151,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 68.23
   },
@@ -24227,7 +24177,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.5,
    "eur_kg_protein": 65.58
   },
@@ -24279,7 +24229,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.53,
    "eur_kg_protein": 59.45
   },
@@ -24357,7 +24307,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.55,
    "eur_kg_protein": 74.34
   },
@@ -24408,7 +24358,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.64,
    "eur_kg_protein": 74.47
   },
@@ -24510,7 +24460,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 68.57
   },
@@ -24536,7 +24486,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 61.88
   },
@@ -24562,7 +24512,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 68.57
   },
@@ -24640,7 +24590,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.0,
    "eur_kg_protein": 67.11
   },
@@ -24668,31 +24618,6 @@
    "note": "",
    "captured_at": "2026-10-18T11:28:06+00:00",
    "eur_kg": 51.0
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 450.0,
-   "price": 22.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 51.09
   },
   {
    "shop": "decathlon-es",
@@ -24872,7 +24797,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 53.96
   },
@@ -24898,7 +24823,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 71.19
   },
@@ -24924,7 +24849,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 71.19
   },
@@ -25001,7 +24926,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.9,
    "eur_kg_protein": 58.18
   },
@@ -25027,7 +24952,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 51.94
   },
   {
@@ -25085,32 +25010,6 @@
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
-   "grams": 480.0,
-   "price": 24.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 3,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 52.06,
-   "eur_kg_protein": 63.49
-  },
-  {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate-milkshake/17816822/",
    "grams": 960.0,
@@ -25129,7 +25028,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 70.36
   },
@@ -25155,7 +25054,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 70.36
   },
@@ -25181,7 +25080,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.08,
    "eur_kg_protein": 67.64
   },
@@ -25257,7 +25156,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.14,
    "eur_kg_protein": 63.59
   },
@@ -25309,7 +25208,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.32
   },
   {
@@ -25460,7 +25359,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.66,
    "eur_kg_protein": 66.66
   },
@@ -25486,7 +25385,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.69
   },
   {
@@ -25537,7 +25436,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -25563,7 +25462,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -25615,7 +25514,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.97,
    "eur_kg_protein": 73.57
   },
@@ -25641,7 +25540,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 52.97,
    "eur_kg_protein": 64.6
   },
@@ -25719,7 +25618,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.2,
    "eur_kg_protein": 68.21
   },
@@ -25745,7 +25644,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.2
   },
   {
@@ -25770,7 +25669,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.2
   },
   {
@@ -25820,7 +25719,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 74.04
   },
@@ -25846,7 +25745,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 74.04
   },
@@ -25898,7 +25797,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.33
   },
   {
@@ -25978,31 +25877,6 @@
    "eur_kg": 53.41
   },
   {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "Gold Standard 100% Isolate",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-isolate",
-   "grams": 930.0,
-   "price": 49.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 3,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 53.75
-  },
-  {
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
@@ -26024,7 +25898,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -26050,7 +25924,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 72.64
   },
@@ -26076,7 +25950,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -26102,7 +25976,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 72.64
   },
@@ -26328,7 +26202,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.83,
    "eur_kg_protein": 60.35
   },
@@ -26404,7 +26278,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 53.98
   },
   {
@@ -26505,7 +26379,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.07,
    "eur_kg_protein": 65.94
   },
@@ -26531,7 +26405,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.1
   },
   {
@@ -26556,7 +26430,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.39,
    "eur_kg_protein": 64.75
   },
@@ -26709,7 +26583,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.9,
    "eur_kg_protein": 72.24
   },
@@ -26735,7 +26609,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.9
   },
   {
@@ -26786,7 +26660,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.95,
    "eur_kg_protein": 63.16
   },
@@ -26812,7 +26686,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.96
   },
   {
@@ -26863,7 +26737,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 54.99,
    "eur_kg_protein": 69.61
   },
@@ -27068,7 +26942,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.0
   },
   {
@@ -27093,7 +26967,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.0
   },
   {
@@ -27118,7 +26992,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.09,
    "eur_kg_protein": 67.18
   },
@@ -27144,7 +27018,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 67.32
   },
@@ -27170,7 +27044,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 78.86
   },
@@ -27196,7 +27070,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 67.32
   },
@@ -27222,7 +27096,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 78.86
   },
@@ -27248,7 +27122,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.33,
    "eur_kg_protein": 72.8
   },
@@ -27325,7 +27199,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 77.12
   },
@@ -27351,7 +27225,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 77.12
   },
@@ -27377,7 +27251,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.54
   },
   {
@@ -27402,7 +27276,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -27428,7 +27302,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 75.05
   },
@@ -27454,7 +27328,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -27480,7 +27354,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 75.05
   },
@@ -27532,7 +27406,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 55.55,
    "eur_kg_protein": 67.74
   },
@@ -27735,7 +27609,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 56.03,
    "eur_kg_protein": 70.92
   },
@@ -27761,85 +27635,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 56.18,
    "eur_kg_protein": 72.96
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 480.0,
-   "price": 26.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 56.23
-  },
-  {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
-   "grams": 480.0,
-   "price": 26.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 3,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 56.23,
-   "eur_kg_protein": 68.57
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "Hydrowhey",
-   "url": "https://www.bodyandfit.com/products/hydrowhey",
-   "grams": 1600.0,
-   "price": 89.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 3,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "hydrolysed",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 56.24
   },
   {
    "shop": "bulk-es",
@@ -27894,31 +27692,6 @@
    "eur_kg_protein": 78.11
   },
   {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 780.0,
-   "price": 43.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 9,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 56.4
-  },
-  {
    "shop": "esn",
    "market": "EU",
    "kind": "whey",
@@ -27940,7 +27713,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 56.45,
    "eur_kg_protein": 59.42
   },
@@ -28118,7 +27891,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.05,
    "eur_kg_protein": 69.57
   },
@@ -28144,7 +27917,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 79.33
   },
@@ -28170,7 +27943,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 79.33
   },
@@ -28248,7 +28021,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.13
   },
   {
@@ -28273,7 +28046,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.2,
    "eur_kg_protein": 65.75
   },
@@ -28299,7 +28072,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.28,
    "eur_kg_protein": 72.51
   },
@@ -28375,7 +28148,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.56
   },
   {
@@ -28425,7 +28198,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.69,
    "eur_kg_protein": 73.03
   },
@@ -28477,7 +28250,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.76,
    "eur_kg_protein": 68.76
   },
@@ -28631,7 +28404,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.83,
    "eur_kg_protein": 75.1
   },
@@ -28657,7 +28430,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 80.47
   },
@@ -28683,7 +28456,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 80.47
   },
@@ -28709,7 +28482,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.96,
    "eur_kg_protein": 80.5
   },
@@ -28786,7 +28559,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.99,
    "eur_kg_protein": 73.41
   },
@@ -28812,34 +28585,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 57.99,
    "eur_kg_protein": 74.35
-  },
-  {
-   "shop": "bodyandfit",
-   "market": "EU",
-   "kind": "whey",
-   "product": "GOLD STANDARD 100% WHEY PROTEIN",
-   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
-   "grams": 465.0,
-   "price": 26.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 2,
-   "brand": "Optimum Nutrition",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "feed",
-   "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
-   "eur_kg": 58.04
   },
   {
    "shop": "masmusculo",
@@ -28867,6 +28615,31 @@
    "eur_kg": 58.05
   },
   {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "GOLD STANDARD 100% WHEY PROTEIN",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
+   "grams": 480.0,
+   "price": 27.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 58.12
+  },
+  {
    "shop": "esn",
    "market": "EU",
    "kind": "whey",
@@ -28888,7 +28661,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 58.12
   },
   {
@@ -29090,7 +28863,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 58.95,
    "eur_kg_protein": 71.89
   },
@@ -29594,7 +29367,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.82,
    "eur_kg_protein": 72.95
   },
@@ -29645,7 +29418,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.94,
    "eur_kg_protein": 79.92
   },
@@ -29748,7 +29521,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 59.99,
    "eur_kg_protein": 75.94
   },
@@ -29857,6 +29630,31 @@
    "eur_kg_protein": 74.06
   },
   {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "GOLD STANDARD 100% WHEY PROTEIN",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
+   "grams": 465.0,
+   "price": 27.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 60.0
+  },
+  {
    "shop": "decathlon-es",
    "market": "ES",
    "kind": "whey",
@@ -29885,6 +29683,32 @@
    "shop": "myprotein-es",
    "market": "ES",
    "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
+   "grams": 480.0,
+   "price": 28.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 60.4,
+   "eur_kg_protein": 73.66
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate-milkshake/17816822/",
    "grams": 480.0,
@@ -29903,7 +29727,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 81.62
   },
@@ -29929,7 +29753,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 76.46
   },
@@ -30057,7 +29881,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.06,
    "eur_kg_protein": 68.45
   },
@@ -30083,7 +29907,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.29
   },
   {
@@ -30108,7 +29932,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.29,
    "eur_kg_protein": 69.65
   },
@@ -30134,7 +29958,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.45,
    "eur_kg_protein": 79.81
   },
@@ -30185,7 +30009,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.56,
    "eur_kg_protein": 73.29
   },
@@ -30262,7 +30086,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.86,
    "eur_kg_protein": 78.3
   },
@@ -30288,7 +30112,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 61.9,
    "eur_kg_protein": 75.49
   },
@@ -30314,7 +30138,32 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 62.0
+  },
+  {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "GOLD STANDARD 100% WHEY PROTEIN",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
+   "grams": 450.0,
+   "price": 27.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.0
   },
   {
@@ -30365,7 +30214,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.2,
    "eur_kg_protein": 75.85
   },
@@ -30391,7 +30240,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 76.02
   },
@@ -30417,7 +30266,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 84.24
   },
@@ -30443,7 +30292,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.45,
    "eur_kg_protein": 75.24
   },
@@ -30577,6 +30426,32 @@
    "shop": "myprotein-fr",
    "market": "FR",
    "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
+   "grams": 480.0,
+   "price": 29.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 2,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 62.48,
+   "eur_kg_protein": 76.2
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
    "product": "Impact Whey Isolate Milkshake",
    "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate-milkshake/17816822/",
    "grams": 480.0,
@@ -30595,7 +30470,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.48,
    "eur_kg_protein": 84.43
   },
@@ -30621,7 +30496,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.49,
    "eur_kg_protein": 79.1
   },
@@ -30725,7 +30600,32 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 62.69
+  },
+  {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "GOLD STANDARD 100% WHEY PROTEIN",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-whey-protein",
+   "grams": 780.0,
+   "price": 48.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 9,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.69
   },
   {
@@ -30750,7 +30650,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.72,
    "eur_kg_protein": 75.57
   },
@@ -30953,7 +30853,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 62.85,
    "eur_kg_protein": 79.56
   },
@@ -30979,7 +30879,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.1
   },
   {
@@ -31054,7 +30954,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.22,
    "eur_kg_protein": 76.17
   },
@@ -31106,7 +31006,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.27,
    "eur_kg_protein": 70.3
   },
@@ -31132,7 +31032,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.3
   },
   {
@@ -31157,7 +31057,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.67
   },
   {
@@ -31182,7 +31082,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 63.77
   },
   {
@@ -31362,7 +31262,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.08,
    "eur_kg_protein": 78.15
   },
@@ -31388,7 +31288,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.08,
    "eur_kg_protein": 78.15
   },
@@ -31489,9 +31389,34 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.2,
    "eur_kg_protein": 78.29
+  },
+  {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "Gold Standard 100% Isolate",
+   "url": "https://www.bodyandfit.com/products/gold-standard-100-isolate",
+   "grams": 930.0,
+   "price": 59.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 64.41
   },
   {
    "shop": "myprotein-es",
@@ -31515,7 +31440,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.42,
    "eur_kg_protein": 87.05
   },
@@ -31541,7 +31466,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 78.65
   },
@@ -31567,7 +31492,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 87.15
   },
@@ -31618,7 +31543,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.98,
    "eur_kg_protein": 79.24
   },
@@ -31644,7 +31569,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 64.98
   },
   {
@@ -31694,7 +31619,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.31,
    "eur_kg_protein": 75.07
   },
@@ -31770,7 +31695,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.44,
    "eur_kg_protein": 68.88
   },
@@ -31796,7 +31721,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -31822,7 +31747,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -32002,7 +31927,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 65.97,
    "eur_kg_protein": 69.44
   },
@@ -32079,7 +32004,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.53,
    "eur_kg_protein": 76.47
   },
@@ -32232,7 +32157,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 81.27
   },
@@ -32258,7 +32183,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 84.35
   },
@@ -32284,7 +32209,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 81.27
   },
@@ -32310,7 +32235,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 90.05
   },
@@ -32336,7 +32261,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 66.65,
    "eur_kg_protein": 95.21
   },
@@ -32387,7 +32312,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 67.29,
    "eur_kg_protein": 85.18
   },
@@ -32413,7 +32338,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 67.3,
    "eur_kg_protein": 85.19
   },
@@ -32717,7 +32642,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -32743,7 +32668,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -32846,7 +32771,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 68.73,
    "eur_kg_protein": 98.19
   },
@@ -32872,7 +32797,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 68.84
   },
   {
@@ -32922,7 +32847,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.11,
    "eur_kg_protein": 87.48
   },
@@ -32974,7 +32899,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.8
   },
   {
@@ -32999,7 +32924,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.8
   },
   {
@@ -33050,7 +32975,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.86,
    "eur_kg_protein": 84.17
   },
@@ -33126,7 +33051,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 69.98,
    "eur_kg_protein": 102.91
   },
@@ -33178,7 +33103,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 70.0
   },
   {
@@ -33354,7 +33279,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -33380,7 +33305,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -33431,7 +33356,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 70.54,
    "eur_kg_protein": 96.63
   },
@@ -33457,7 +33382,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 70.81,
    "eur_kg_protein": 89.63
   },
@@ -33686,7 +33611,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 71.42,
    "eur_kg_protein": 90.41
   },
@@ -33738,7 +33663,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 90.85
   },
@@ -33764,7 +33689,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 95.69
   },
@@ -33870,6 +33795,31 @@
    "eur_kg_protein": 86.51
   },
   {
+   "shop": "bodyandfit",
+   "market": "EU",
+   "kind": "whey",
+   "product": "Hydrowhey",
+   "url": "https://www.bodyandfit.com/products/hydrowhey",
+   "grams": 1600.0,
+   "price": 114.9,
+   "list_price": null,
+   "available": true,
+   "flavours": 3,
+   "brand": "Optimum Nutrition",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "hydrolysed",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "feed",
+   "note": "",
+   "captured_at": "2026-12-15T23:30:10+00:00",
+   "eur_kg": 71.81
+  },
+  {
    "shop": "nutri9",
    "market": "ES",
    "kind": "whey",
@@ -33891,7 +33841,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 72.47,
    "eur_kg_protein": 86.27
   },
@@ -33942,7 +33892,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 72.71,
    "eur_kg_protein": 76.54
   },
@@ -33968,7 +33918,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 72.9
   },
   {
@@ -33993,7 +33943,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 73.1,
    "eur_kg_protein": 92.53
   },
@@ -34123,7 +34073,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 73.32,
    "eur_kg_protein": 89.41
   },
@@ -34225,7 +34175,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.27,
    "eur_kg_protein": 94.01
   },
@@ -34301,7 +34251,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.98
   },
   {
@@ -34326,7 +34276,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 91.45
   },
@@ -34352,7 +34302,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 94.92
   },
@@ -34378,7 +34328,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 91.45
   },
@@ -34404,7 +34354,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 94.92
   },
@@ -34430,7 +34380,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 75.0,
    "eur_kg_protein": 94.94
   },
@@ -34456,7 +34406,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 75.16
   },
   {
@@ -34885,7 +34835,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 76.98,
    "eur_kg_protein": 91.64
   },
@@ -35140,7 +35090,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 77.99
   },
   {
@@ -35216,7 +35166,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 78.55,
    "eur_kg_protein": 99.43
   },
@@ -35242,7 +35192,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 88.67
   },
@@ -35268,7 +35218,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 101.01
   },
@@ -35294,7 +35244,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 79.8
   },
   {
@@ -35471,7 +35421,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 80.75,
    "eur_kg_protein": 102.22
   },
@@ -35497,7 +35447,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 81.39,
    "eur_kg_protein": 90.43
   },
@@ -35549,7 +35499,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 81.46,
    "eur_kg_protein": 103.11
   },
@@ -35575,7 +35525,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 81.97,
    "eur_kg_protein": 103.76
   },
@@ -35627,7 +35577,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 83.12
   },
   {
@@ -35677,7 +35627,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 83.31,
    "eur_kg_protein": 101.6
   },
@@ -35803,7 +35753,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 107.08
   },
@@ -35829,7 +35779,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 112.79
   },
@@ -35880,7 +35830,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 85.76,
    "eur_kg_protein": 102.1
   },
@@ -35983,7 +35933,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 87.38
   },
   {
@@ -36136,7 +36086,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 89.8
   },
   {
@@ -36337,7 +36287,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.29,
    "eur_kg_protein": 109.99
   },
@@ -36389,7 +36339,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.5
   },
   {
@@ -36414,7 +36364,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 91.97,
    "eur_kg_protein": 99.97
   },
@@ -36540,7 +36490,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 92.71,
    "eur_kg_protein": 111.7
   },
@@ -36592,7 +36542,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 95.79
   },
   {
@@ -36821,7 +36771,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 117.82
   },
   {
@@ -36846,7 +36796,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-14T19:43:53+00:00",
+   "captured_at": "2026-12-15T23:30:10+00:00",
    "eur_kg": 117.82
   },
   {
