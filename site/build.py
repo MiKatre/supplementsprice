@@ -4,17 +4,29 @@
 """
 
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from supps.normalize import classify  # noqa: E402
+
 KEEP = (
     "shop market kind product url grams price list_price available flavours brand seller creapure whey_type "
     "native protein_100g unflavoured sweetener_free tested method note captured_at eur_kg eur_kg_protein"
 ).split()
 
 
+def valid_offer(o: dict) -> bool:
+    kind = o.get("kind")
+    return bool(kind) and classify(o.get("product", ""), extra=kind) == kind
+
+
 def build() -> Path:
     data = json.loads((ROOT / "data/latest.json").read_text())
+    offers = [o for o in data["offers"] if valid_offer(o)]
     sources = {s["id"]: s for s in json.loads((ROOT / "sources.json").read_text())["sources"]}
     shops = {}
     for sid, st in data["sources"].items():
@@ -27,7 +39,7 @@ def build() -> Path:
             "offers": st.get("offers"),
             "kept_offers": st.get("kept_offers"),
         }
-    for o in data["offers"]:  # hand-checked shops have no run status
+    for o in offers:  # hand-checked shops have no run status
         if o["shop"] not in shops:
             src = sources.get(o["shop"], {})
             shops[o["shop"]] = {"name": src.get("name", o["shop"]), "market": o["market"], "url": src.get("url", ""),
@@ -37,7 +49,7 @@ def build() -> Path:
         "shops": shops,
         "offers": [{k: o[k] for k in KEEP if k in o and (k in ("available", "flavours") or o[k] not in (None, "")
                                                           and o[k] is not False)}
-                   for o in data["offers"]],
+                   for o in offers],
     }
     compact = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
     (ROOT / "data/site.json").write_text(compact + "\n")  # what the live page fetches each visit
