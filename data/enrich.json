@@ -714,17 +714,17 @@
 "tested": true
 },
 "https://www.fitadium.com/1643-100-whey-proteine-advanced-2kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 73.3,
 "tested": false
 },
 "https://www.fitadium.com/1644-100-whey-proteine-advanced-900g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 73.3,
 "tested": false
 },
 "https://www.fitadium.com/2052-100-whey-proteine-advanced-4kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 73.3,
 "tested": false
 },
@@ -734,7 +734,7 @@
 "tested": false
 },
 "https://www.fitadium.com/2084-zero-isolate-advanced-18kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 83.3,
 "tested": false
 },
@@ -744,7 +744,7 @@
 "tested": false
 },
 "https://www.fitadium.com/2239-platinum-hydrowhey-1-6kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 75.0,
 "tested": false
 },
@@ -764,12 +764,12 @@
 "tested": false
 },
 "https://www.fitadium.com/2501-hydro-whey-zero-18kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
 "https://www.fitadium.com/2615-iso-whey-zero-908g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
@@ -809,7 +809,7 @@
 "tested": false
 },
 "https://www.fitadium.com/3462-iso-whey-clear-102-kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
@@ -819,18 +819,18 @@
 "tested": false
 },
 "https://www.fitadium.com/3562-juicy-isolate-500g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 76.0,
 "tested": false
 },
 "https://www.fitadium.com/3698-100-hydro-isolate-2kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 82.6,
 "tested": false
 },
 "https://www.fitadium.com/3720-whey-hardcore-2kg.html": {
-"checked": "2026-11-18",
-"protein": 78.0,
+"checked": "2026-12-19",
+"protein": null,
 "tested": false
 },
 "https://www.fitadium.com/3881-100-whey-gold-standard-300g.html": {
@@ -859,7 +859,7 @@
 "tested": false
 },
 "https://www.fitadium.com/4172-clear-protein-100-plant-protein-isolate-280g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 70.0,
 "tested": false
 },
@@ -899,7 +899,7 @@
 "tested": false
 },
 "https://www.fitadium.com/4432-clear-whey-isolate-488g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 82.0,
 "tested": true
 },
@@ -934,32 +934,32 @@
 "tested": false
 },
 "https://www.fitadium.com/4567-whey-native-isolate-low-lactose-15kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 90.0,
 "tested": false
 },
 "https://www.fitadium.com/4568-whey-native-isolate-1kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 81.2,
 "tested": false
 },
 "https://www.fitadium.com/4677-hydro-whey-zero-453g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
 "https://www.fitadium.com/4710-100-clear-whey-advanced-900g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
 "https://www.fitadium.com/4784-protimuscle-1kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 77.0,
 "tested": false
 },
 "https://www.fitadium.com/4790-clear-isolate-zero-800g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
@@ -984,12 +984,12 @@
 "tested": false
 },
 "https://www.fitadium.com/4931-whey-native-2-25kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 74.1,
 "tested": false
 },
 "https://www.fitadium.com/4934-whey-hardcore-4kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 78.0,
 "tested": false
 },
@@ -1004,13 +1004,13 @@
 "tested": false
 },
 "https://www.fitadium.com/5074-clear-whey-protein-875g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 85.0,
 "tested": false
 },
 "https://www.fitadium.com/5085-isolat-de-whey-900g.html": {
-"checked": "2026-11-18",
-"protein": 84.0,
+"checked": "2026-12-19",
+"protein": 83.3,
 "tested": false
 },
 "https://www.fitadium.com/5086-proteine-de-whey-900g.html": {
@@ -1019,22 +1019,22 @@
 "tested": false
 },
 "https://www.fitadium.com/5095-iso-whey-zero-1816g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
 "https://www.fitadium.com/5096-iso-whey-zero-black-1816g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 90.0,
 "tested": false
 },
 "https://www.fitadium.com/5104-iso-whey-zero-black-908g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 90.0,
 "tested": false
 },
 "https://www.fitadium.com/5108-whey-isolate-1816g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
@@ -1044,7 +1044,7 @@
 "tested": false
 },
 "https://www.fitadium.com/5132-iso-whey-zero-454g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
@@ -1064,12 +1064,12 @@
 "tested": false
 },
 "https://www.fitadium.com/5267-100-whey-proteine-advanced-300g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 73.3,
 "tested": false
 },
 "https://www.fitadium.com/5334-100-whey-gold-204kg.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 79.0,
 "tested": false
 },
@@ -1079,17 +1079,17 @@
 "tested": false
 },
 "https://www.fitadium.com/5360-iso-whey-platinum-1816g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 89.0,
 "tested": false
 },
 "https://www.fitadium.com/5361-iso-whey-platinum-908g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 87.0,
 "tested": false
 },
 "https://www.fitadium.com/5384-build-whey-protein-isolate-hydrolysate-550g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 82.0,
 "tested": true
 },
@@ -1124,12 +1124,12 @@
 "tested": false
 },
 "https://www.fitadium.com/5501-my-iso-whey-900g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
 "https://www.fitadium.com/5505-my-iso-whey-1800g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 80.0,
 "tested": false
 },
@@ -1159,7 +1159,7 @@
 "tested": false
 },
 "https://www.fitadium.com/5548-iso-whey-clear-400g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 84.0,
 "tested": false
 },
@@ -1189,7 +1189,7 @@
 "tested": false
 },
 "https://www.fitadium.com/5693-whey-hardcore-900g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 79.0,
 "tested": false
 },
@@ -1219,7 +1219,7 @@
 "tested": false
 },
 "https://www.fitadium.com/5872-native-whey-protimuscle-500g.html": {
-"checked": "2026-11-18",
+"checked": "2026-12-19",
 "protein": 74.3,
 "tested": false
 },
