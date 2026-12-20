@@ -17,12 +17,24 @@ CHALLENGE = re.compile(
     r"enter the characters you see|verify you are human|unusual traffic|pardon our interruption|"
     r"request unsuccessful|incapsula|perimeterx|px-captcha|datadome|waf\b|"
     r"continuer vos achats|continue shopping|seguir comprando|cliquez sur le bouton ci-dessous|"
-    r"click the button below to continue",
+    r"click the button below to continue|"
+    r"lo sentimos|toutes nos excuses|sorry! something went wrong",
     re.I,
 )
 
 
 INTERSTITIAL = re.compile(r"^(un momento|un instant|one moment|momentito|please wait|espere)", re.I)
+
+INIT_SCRIPT = """
+Object.defineProperty(navigator, 'webdriver', {get: () => undefined});
+Object.defineProperty(navigator, 'languages', {get: () => ['es-ES', 'es', 'fr', 'en']});
+Object.defineProperty(navigator, 'plugins', {get: () => [1, 2, 3, 4, 5]});
+window.chrome = window.chrome || {runtime: {}};
+"""
+USER_AGENT = (
+    "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) "
+    "Chrome/130.0.0.0 Safari/537.36"
+)
 
 
 class Browser:
@@ -30,14 +42,11 @@ class Browser:
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
-        self.browser = self._pw.chromium.launch(headless=os.environ.get("HEADED") != "1")
-        self.context = self.browser.new_context(
-            locale="es-ES",
-            timezone_id="Europe/Madrid",
-            viewport={"width": 1366, "height": 900},
+        self.browser = self._pw.chromium.launch(
+            headless=os.environ.get("HEADED") != "1",
+            args=["--disable-blink-features=AutomationControlled"],
         )
-        self.context.set_default_timeout(30000)
-        self.context.set_default_navigation_timeout(45000)
+        self.context = self._new_context()
         self.page = self.context.new_page()
         self.delay = delay
         self.max_pages = max_pages
@@ -48,14 +57,23 @@ class Browser:
         self._canonical: dict[str, str] = {}
         self.deadline = float("inf")  # set per source by the collector
 
+    def _new_context(self):
+        context = self.browser.new_context(
+            locale="es-ES",
+            timezone_id="Europe/Madrid",
+            viewport={"width": 1366, "height": 900},
+            user_agent=USER_AGENT,
+            extra_http_headers={"Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.7"},
+        )
+        context.add_init_script(INIT_SCRIPT)
+        context.set_default_timeout(30000)
+        context.set_default_navigation_timeout(45000)
+        return context
+
     def fresh(self):
         """New browser context (no cookies) for a second attempt at a source that challenged us."""
         self.context.close()
-        self.context = self.browser.new_context(
-            locale="es-ES", timezone_id="Europe/Madrid", viewport={"width": 1366, "height": 900}
-        )
-        self.context.set_default_timeout(30000)
-        self.context.set_default_navigation_timeout(45000)
+        self.context = self._new_context()
         self.page = self.context.new_page()
         self._origins.clear()
         self._canonical.clear()

@@ -4,7 +4,7 @@ version = "0.1.0"
 description = "Creatine and whey prices per kg in Spain and France, refreshed by a scheduled collector."
 requires-python = ">=3.12"
 dependencies = [
-  "httpx>=0.28,<0.29",
+  "curl-cffi>=0.11,<0.15",
   "protego>=0.4,<0.6",
   "playwright>=1.50,<2",
 ]
