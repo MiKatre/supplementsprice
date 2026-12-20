@@ -41,7 +41,7 @@ HEADED=1 uv run python -m supps.collect --only masmusculo,decathlon-es,decathlon
 git add data && git commit -m "chore(data): refresh blocked shops from home" && git push
 ```
 
-Not covered: Zumub and El Corte Inglés (Cloudflare challenge even for a normal browser), Nutripure,
+Not covered: Zumub and El Corte Inglés (Cloudflare challenge even for a normal browser),
 Foodspring, brand-only shops without prices (Weider, Optimum Nutrition).
 
 ## Collection manners
