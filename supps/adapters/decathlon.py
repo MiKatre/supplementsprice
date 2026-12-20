@@ -1,12 +1,15 @@
 """Decathlon (ES/FR): search result cards carry title, price, crossed-out price and marketplace seller.
-Decathlon-brand whey pages are opened for the protein figure; marketplace pages aren't (too many)."""
+Whey product pages are enriched incrementally via ENRICH (own-brand first, then marketplace)."""
 
 import re
 
+from ..cache import ENRICH
+from ..http import Blocked
 from ..model import Offer
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
+    TESTED,
     classify,
     is_creapure,
     is_native,
@@ -50,14 +53,28 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
                     offers.append(o)
             if len(cards) < 40:
                 break
-    # Protein for Decathlon's own whey (their pages state it; marketplace items would cost a page each).
-    own = [o for o in offers if o.kind == "whey" and not o.seller][: src.get("protein_pages", 20)]
-    for o in own:
-        try:
-            browser.goto(o.url, settle=1.0)
-            o.protein_100g = protein_per_100g(browser.page_text())
-        except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
-            continue
+    # Cached protein enrichment for all whey offers, prioritizing own-brand before marketplace.
+    whey = [o for o in offers if o.kind == "whey"]
+    whey.sort(key=lambda o: bool(o.seller))
+    budget = src.get("enrich_budget", src.get("protein_pages", 30))
+    fetched = 0
+    blocked = False
+    for o in whey:
+        facts = ENRICH.get(o.url)
+        if facts is None and not blocked and fetched < budget:
+            fetched += 1
+            try:
+                browser.goto(o.url, settle=1.0)
+                text = browser.page_text()
+            except Blocked:
+                blocked = True
+                continue
+            except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
+                continue
+            facts = ENRICH.put(o.url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
+        if facts is not None:
+            o.protein_100g = facts.get("protein")
+            o.tested = o.tested or facts.get("tested", False)
     return offers
 
 

@@ -37,12 +37,12 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
     return offers
 
 
-def _page_text(fetch, url: str) -> str:
+def _page_text(fetch, url: str) -> str | None:
     """Rendered product page as text; nutrition tables often live in theme blocks, not body_html."""
     try:
         return clean(fetch.text(url))
     except Exception:  # noqa: BLE001 - enrichment is best effort
-        return ""
+        return None
 
 
 def _product(src: dict, base: str, p: dict, now: str, fetch=None) -> list[Offer]:
@@ -82,12 +82,14 @@ def _product(src: dict, base: str, p: dict, now: str, fetch=None) -> list[Offer]
         facts = ENRICH.get(url)
         if facts is None:
             page = _page_text(fetch, url)
-            facts = ENRICH.put(
-                url, protein=protein_per_100g(page), net=net_weight(page), tested=bool(TESTED.search(page))
-            )
-        protein = protein or facts.get("protein")
-        net = net or facts.get("net")
-        tested = tested or facts.get("tested", False)
+            if page is not None:
+                facts = ENRICH.put(
+                    url, protein=protein_per_100g(page), net=net_weight(page), tested=bool(TESTED.search(page))
+                )
+        if facts is not None:
+            protein = protein or facts.get("protein")
+            net = net or facts.get("net")
+            tested = tested or facts.get("tested", False)
     if needs_size and net:
         for v in variants:
             v.grams = v.grams or net

@@ -4,8 +4,19 @@ only titles that state a size are kept; the product page link is the stable /dp/
 import re
 from urllib.parse import quote
 
+from ..cache import ENRICH
+from ..http import Blocked
 from ..model import Offer
-from ..normalize import FLAVOURLESS, classify, is_creapure, is_native, parse_grams, whey_type
+from ..normalize import (
+    FLAVOURLESS,
+    TESTED,
+    classify,
+    is_creapure,
+    is_native,
+    parse_grams,
+    protein_per_100g,
+    whey_type,
+)
 
 CARDS_JS = r"""() => [...document.querySelectorAll('[data-component-type="s-search-result"]')].map(r => ({
   asin: r.dataset.asin,
@@ -52,6 +63,27 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
                 o = _card(src, c, now)
                 if o:
                     offers.append(o)
+    budget = src.get("enrich_budget", 20)
+    fetched = 0
+    blocked = False
+    for o in offers:
+        if o.kind != "whey":
+            continue
+        facts = ENRICH.get(o.url)
+        if facts is None and not blocked and fetched < budget:
+            fetched += 1
+            try:
+                browser.goto(o.url, settle=1.0)
+                text = browser.page_text()
+            except Blocked:
+                blocked = True
+                continue
+            except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
+                continue
+            facts = ENRICH.put(o.url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
+        if facts is not None:
+            o.protein_100g = facts.get("protein")
+            o.tested = o.tested or facts.get("tested", False)
     return offers
 
 

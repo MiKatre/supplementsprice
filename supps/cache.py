@@ -7,6 +7,7 @@ from pathlib import Path
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "enrich.json"
 MAX_AGE = timedelta(days=30)
+NULL_MAX_AGE = timedelta(days=5)
 
 
 class Enrich:
@@ -16,7 +17,10 @@ class Enrich:
 
     def get(self, url: str) -> dict | None:
         facts = self.data.get(url)
-        if not facts or date.fromisoformat(facts["checked"]) < date.today() - MAX_AGE:
+        if not facts:
+            return None
+        max_age = MAX_AGE if facts.get("protein") is not None else NULL_MAX_AGE
+        if date.fromisoformat(facts["checked"]) < date.today() - max_age:
             return None
         return facts
 
