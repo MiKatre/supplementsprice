@@ -18,6 +18,8 @@ from ..normalize import (
     whey_type,
 )
 
+SORRY_TITLES = re.compile(r"lo sentimos|toutes nos excuses|sorry! something went wrong", re.I)
+
 CARDS_JS = r"""() => [...document.querySelectorAll('[data-component-type="s-search-result"]')].map(r => ({
   asin: r.dataset.asin,
   title: (r.querySelector('h2') || {}).innerText || '',
@@ -54,7 +56,10 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
             cards = browser.eval(CARDS_JS)
             if not cards:
                 if not offers and page == 1:  # say what Amazon showed instead of results
-                    raise RuntimeError(f"no results on '{browser.page.title()[:70]}' ({browser.page.url[:80]})")
+                    title = browser.page.title()[:70]
+                    if SORRY_TITLES.search(title):
+                        raise Blocked(f"Amazon bot wall '{title}' ({browser.page.url[:80]})")
+                    raise RuntimeError(f"no results on '{title}' ({browser.page.url[:80]})")
                 break
             for c in cards:
                 if not c["asin"] or c["asin"] in seen:

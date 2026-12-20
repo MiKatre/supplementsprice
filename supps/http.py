@@ -1,5 +1,6 @@
 """Polite HTTP: identified User-Agent, robots.txt, per-host spacing, stop on refusal."""
 
+import re
 import time
 from urllib.parse import urlsplit
 
@@ -8,6 +9,12 @@ from protego import Protego
 
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
+
+BLOCK_MARKERS = re.compile(
+    r"cf-chl-|challenge-platform|captcha-delivery|datadome|px-captcha|/distil/|"
+    r"Access Denied</title>|Attention Required|Just a moment\.\.\.|Pardon Our Interruption",
+    re.I,
+)
 
 
 class Blocked(Exception):
@@ -70,10 +77,12 @@ class Fetcher:
                 if attempt == 2:
                     raise
                 continue
-            if r.status_code in (401, 403, 429):
+            if r.status_code in (401, 403, 429) or (r.status_code == 202 and not r.text.strip()):
                 raise Blocked(f"HTTP {r.status_code} for {url}")
             if r.status_code >= 500 and attempt == 1:
                 continue
+            if r.status_code < 400 and len(r.text) < 30000 and BLOCK_MARKERS.search(r.text):
+                raise Blocked(f"challenge page for {url}")
             return r
         return r
 
