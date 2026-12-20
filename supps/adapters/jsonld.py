@@ -7,6 +7,7 @@ import re
 from urllib.parse import urljoin, urlsplit
 
 from ..cache import ENRICH
+from ..http import Blocked
 from ..model import Offer, Variant, group_variants
 from ..normalize import (
     FLAVOURLESS,
@@ -162,6 +163,7 @@ def variants_from(html: str, sku_rx: re.Pattern | None = None) -> tuple[str, lis
 def collect(src: dict, fetch, now: str) -> list[Offer]:
     link_rx = re.compile(src.get("link_pattern", r'href="([^"]*/p/[^"?#]+)'))
     links: dict[str, bool] = {}
+    last_err: Exception | None = None
     for cat in src["categories"]:
         try:
             if src.get("render") and hasattr(fetch, "goto"):
@@ -184,8 +186,9 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
                         break
                     hrefs += found
         except Exception as e:  # noqa: BLE001 - a moved category shouldn't drop the others
-            if type(e).__name__ == "Blocked":
+            if isinstance(e, Blocked):
                 raise
+            last_err = e
             print(f"  {src['id']}: category unavailable {cat}: {e}"[:160])
             continue
         tested_cat = bool(re.search(r"informed", cat))
@@ -203,10 +206,13 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
         try:
             html = fetch.text(url)
         except Exception as e:  # noqa: BLE001 - one broken page shouldn't drop the shop
-            if type(e).__name__ == "Blocked":
+            if isinstance(e, Blocked):
                 raise
+            last_err = e
             continue
         offers += _product(src, url, html, now, tested_cat)
+    if not offers and last_err is not None:
+        raise RuntimeError(f"{type(last_err).__name__}: {last_err}") from last_err
     return offers
 
 
