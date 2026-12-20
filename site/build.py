@@ -19,7 +19,7 @@ def build() -> Path:
     shops = {}
     for sid, st in data["sources"].items():
         src = sources.get(sid, {})
-        shops[sid] = {
+        shop = {
             "name": src.get("name", st.get("name", sid)),
             "market": src.get("market", st.get("market")),
             "url": src.get("url", st.get("url")),
@@ -27,6 +27,9 @@ def build() -> Path:
             "offers": st.get("offers"),
             "kept_offers": st.get("kept_offers"),
         }
+        if st.get("last_ok"):
+            shop["last_ok"] = st["last_ok"]
+        shops[sid] = shop
     for o in data["offers"]:  # hand-checked shops have no run status
         if o["shop"] not in shops:
             src = sources.get(o["shop"], {})

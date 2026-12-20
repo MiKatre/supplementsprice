@@ -29,6 +29,8 @@ REPORT = ROOT / "runs" / "report.json"
 
 # €/kg outside these ranges is a parsing error (sample sachet, bundle, wrong size), not a deal.
 SANE = {"creatine": (6, 300), "whey": (12, 160)}
+# Match omega3-data's 7-day carryover window so failed/blocked shops do not keep stale prices forever.
+MAX_CARRYOVER_DAYS = 7
 
 
 class Watchdog(Exception):
@@ -65,7 +67,46 @@ def dedupe(offers: list[dict]) -> list[dict]:
     return list(best.values())
 
 
-def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes: float = 40) -> dict:
+def _parse_iso(ts: str) -> datetime | None:
+    try:
+        dt = datetime.fromisoformat(ts)
+    except (TypeError, ValueError):
+        return None
+    if dt.tzinfo is None:
+        dt = dt.replace(tzinfo=timezone.utc)
+    return dt
+
+
+def filter_carried_offers(
+    offers: list[dict], now_iso: str, max_age_days: float = MAX_CARRYOVER_DAYS
+) -> list[dict]:
+    """Drop carried-over offers whose captured_at is missing or older than max_age_days."""
+    now_dt = _parse_iso(now_iso)
+    if now_dt is None:
+        return []
+    cutoff = now_dt.timestamp() - max_age_days * 86400
+    kept = []
+    for o in offers:
+        cap_dt = _parse_iso(o.get("captured_at"))
+        if cap_dt is None or cap_dt.timestamp() < cutoff:
+            continue
+        kept.append(o)
+    return kept
+
+
+def _prev_last_ok(previous: dict, sid: str) -> str | None:
+    prev_st = previous.get("sources", {}).get(sid, {})
+    if prev_st.get("status") == "ok":
+        return prev_st.get("checked_at")
+    return prev_st.get("last_ok")
+
+
+def run(
+    only: set[str] | None = None,
+    skip_browser: bool = False,
+    budget_minutes: float = 40,
+    max_age_days: float = MAX_CARRYOVER_DAYS,
+) -> dict:
     now = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     run_deadline = time.monotonic() + budget_minutes * 60
     previous = json.loads(LATEST.read_text()) if LATEST.exists() else {"offers": [], "sources": {}}
@@ -86,25 +127,46 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             i += 1
             sid = src["id"]
             if only and sid not in only:
+                kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
                 if sid in previous.get("sources", {}):
-                    statuses[sid] = previous["sources"][sid]
-                offers += prev_by_shop.get(sid, [])
+                    st = dict(previous["sources"][sid])
+                    if "kept_offers" in st:
+                        st["kept_offers"] = len(kept)
+                    statuses[sid] = st
+                offers += kept
                 continue
             meta = {k: src.get(k) for k in ("name", "market", "url", "adapter")}
             if src.get("paused"):
-                statuses[sid] = {**meta, "status": "paused", "reason": src["paused"]}
-                offers += prev_by_shop.get(sid, [])
+                kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
+                st = {**meta, "status": "paused", "reason": src["paused"], "kept_offers": len(kept)}
+                last_ok = _prev_last_ok(previous, sid)
+                if last_ok:
+                    st["last_ok"] = last_ok
+                statuses[sid] = st
+                offers += kept
                 continue
             if time.monotonic() > run_deadline:
-                statuses[sid] = {**meta, "status": "skipped", "reason": "run time budget used up",
-                                 "kept_offers": len(prev_by_shop.get(sid, []))}
-                offers += prev_by_shop.get(sid, [])
+                kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
+                st = {**meta, "status": "skipped", "reason": "run time budget used up", "kept_offers": len(kept)}
+                last_ok = _prev_last_ok(previous, sid)
+                if last_ok:
+                    st["last_ok"] = last_ok
+                statuses[sid] = st
+                offers += kept
                 continue
             if attempt == 2 and browser:
                 browser.fresh()
             if src.get("browser") and skip_browser:
-                statuses[sid] = previous.get("sources", {}).get(sid, {**meta, "status": "skipped"})
-                offers += prev_by_shop.get(sid, [])
+                kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
+                prev_st = previous.get("sources", {}).get(sid)
+                if prev_st:
+                    st = dict(prev_st)
+                    if st.get("status") != "ok":
+                        st["kept_offers"] = len(kept)
+                    statuses[sid] = st
+                else:
+                    statuses[sid] = {**meta, "status": "skipped", "kept_offers": len(kept)}
+                offers += kept
                 continue
             t0 = time.monotonic()
             source_deadline = min(run_deadline, t0 + src.get("max_minutes", 8) * 60)
@@ -154,16 +216,14 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                     print(f"{sid:24} blocked ({str(e)[:80]}); will retry at the end", flush=True)
                     signal.alarm(0)
                     continue
-                kept = prev_by_shop.get(sid, [])
+                kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
                 offers += kept
                 statuses[sid] = {
                     **meta,
                     "status": "blocked" if isinstance(e, Blocked) else "failed",
                     "error": f"{type(e).__name__}: {e}"[:300],
                     "kept_offers": len(kept),
-                    "last_ok": previous.get("sources", {}).get(sid, {}).get("checked_at")
-                    if previous.get("sources", {}).get(sid, {}).get("status") == "ok"
-                    else previous.get("sources", {}).get(sid, {}).get("last_ok"),
+                    "last_ok": _prev_last_ok(previous, sid),
                     "checked_at": now,
                     "seconds": round(time.monotonic() - t0, 1),
                 }
