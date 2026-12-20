@@ -1,0 +1,249 @@
+import importlib.util
+import json
+from pathlib import Path
+from types import SimpleNamespace
+
+from supps import collect
+from supps.model import Offer
+
+
+def _make_offer(shop: str, kind: str, idx: int, captured_at: str = "2026-12-13T10:00:00+00:00") -> Offer:
+    price = 20.0 if kind == "creatine" else 25.0
+    return Offer(
+        shop=shop,
+        market="ES",
+        kind=kind,
+        product=f"{kind.title()} Product {idx}",
+        url=f"https://{shop}.test/{kind}/{idx}",
+        grams=1000.0,
+        price=price,
+        captured_at=captured_at,
+    )
+
+
+def _make_rows(shop: str, creatine: int = 0, whey: int = 0, captured_at: str = "2026-12-13T10:00:00+00:00"):
+    rows = [_make_offer(shop, "creatine", i, captured_at).to_dict() for i in range(creatine)]
+    rows += [_make_offer(shop, "whey", i, captured_at).to_dict() for i in range(whey)]
+    return rows
+
+
+def test_partial_reason_drop_threshold_and_min_prev():
+    prev_10 = _make_rows("shop-a", whey=10)
+    # Exact 40% drop (10 -> 6) is allowed
+    assert collect.partial_reason(_make_rows("shop-a", whey=6), prev_10, {"id": "shop-a"}) is None
+    # Over 40% drop (10 -> 5, 50%) triggers guard
+    reason = collect.partial_reason(_make_rows("shop-a", whey=5), prev_10, {"id": "shop-a"})
+    assert reason is not None and "10->5" in reason
+    # Below 10 prior offers (9 -> 4, same kind) does not trigger drop guard
+    prev_9 = _make_rows("shop-a", whey=9)
+    assert collect.partial_reason(_make_rows("shop-a", whey=4), prev_9, {"id": "shop-a"}) is None
+
+
+def test_partial_reason_missing_kind_below_min_prev():
+    prev = _make_rows("shop-a", creatine=3, whey=3)
+    fresh = _make_rows("shop-a", whey=3)
+    reason = collect.partial_reason(fresh, prev, {"id": "shop-a"})
+    assert reason == "missing creatine"
+
+
+def test_partial_reason_allow_drop_override():
+    prev = _make_rows("amazon-es", creatine=64, whey=70)
+    fresh = _make_rows("amazon-es", whey=7)
+    assert collect.partial_reason(fresh, prev, {"id": "amazon-es", "allow_drop": True}) is None
+
+
+class _DummyFetcher:
+    def __init__(self):
+        self.deadline = float("inf")
+        self.requests = 0
+
+    def close(self):
+        pass
+
+
+def _setup_collect_paths(tmp_path, monkeypatch, sources, previous):
+    sources_path = tmp_path / "sources.json"
+    latest_path = tmp_path / "data" / "latest.json"
+    history_dir = tmp_path / "data" / "history"
+    reviewed_path = tmp_path / "reviewed" / "manual.json"
+    report_path = tmp_path / "runs" / "report.json"
+
+    sources_path.write_text(json.dumps({"sources": sources}))
+    latest_path.parent.mkdir(parents=True, exist_ok=True)
+    latest_path.write_text(json.dumps(previous))
+
+    monkeypatch.setattr(collect, "ROOT", tmp_path)
+    monkeypatch.setattr(collect, "SOURCES", sources_path)
+    monkeypatch.setattr(collect, "LATEST", latest_path)
+    monkeypatch.setattr(collect, "HISTORY", history_dir)
+    monkeypatch.setattr(collect, "REVIEWED", reviewed_path)
+    monkeypatch.setattr(collect, "REPORT", report_path)
+    monkeypatch.setattr(collect, "Fetcher", _DummyFetcher)
+    monkeypatch.setattr(collect.ENRICH, "save", lambda: None)
+    return latest_path, report_path
+
+
+def _patch_adapter(monkeypatch, fake_mod):
+    real_import = collect.importlib.import_module
+
+    def _import(name, package=None):
+        if name == ".adapters.fake_adapter":
+            return fake_mod
+        return real_import(name, package)
+
+    monkeypatch.setattr(collect.importlib, "import_module", _import)
+
+
+def test_amazon_es_partial_drop_retains_prior_and_survives_subsequent_failure(tmp_path, monkeypatch):
+    prior_ts = "2026-12-13T10:00:00+00:00"
+    src = {
+        "id": "amazon-es",
+        "name": "Amazon ES",
+        "market": "ES",
+        "url": "https://www.amazon.es",
+        "adapter": "fake_adapter",
+    }
+    previous = {
+        "generated_at": prior_ts,
+        "sources": {
+            "amazon-es": {
+                "name": "Amazon ES",
+                "market": "ES",
+                "url": "https://www.amazon.es",
+                "adapter": "fake_adapter",
+                "status": "ok",
+                "offers": 134,
+                "checked_at": prior_ts,
+                "seconds": 12.0,
+            }
+        },
+        "offers": _make_rows("amazon-es", creatine=64, whey=70, captured_at=prior_ts),
+    }
+    latest_path, _ = _setup_collect_paths(tmp_path, monkeypatch, [src], previous)
+
+    # Run 1: partial scrape returning only 7 whey offers (0 creatine)
+    fake_partial = SimpleNamespace(
+        collect=lambda s, f, now: [_make_offer("amazon-es", "whey", i, now) for i in range(7)]
+    )
+    _patch_adapter(monkeypatch, fake_partial)
+
+    rep1 = collect.run(only={"amazon-es"}, skip_browser=True)
+    data1 = json.loads(latest_path.read_text())
+    st1 = data1["sources"]["amazon-es"]
+    assert st1["status"] == "partial"
+    assert st1["partial_offers"] == 7
+    assert st1["kept_offers"] == 134
+    assert "offers" not in st1
+    assert "134->7" in st1["reason"]
+    assert "missing creatine" in st1["reason"]
+    assert st1["last_ok"] == prior_ts
+    assert len(data1["offers"]) == 134
+    assert sum(1 for o in data1["offers"] if o["kind"] == "creatine") == 64
+    assert rep1["partial"] == ["amazon-es"]
+
+    # Run 2: subsequent total failure still carries over all 134 healthy offers and preserves last_ok
+    def _fail(s, f, now):
+        raise RuntimeError("total failure")
+
+    fake_fail = SimpleNamespace(collect=_fail)
+    _patch_adapter(monkeypatch, fake_fail)
+
+    collect.run(only={"amazon-es"}, skip_browser=True)
+    data2 = json.loads(latest_path.read_text())
+    st2 = data2["sources"]["amazon-es"]
+    assert st2["status"] == "failed"
+    assert st2["kept_offers"] == 134
+    assert st2["last_ok"] == prior_ts
+    assert len(data2["offers"]) == 134
+    assert sum(1 for o in data2["offers"] if o["kind"] == "creatine") == 64
+
+
+def test_allow_drop_in_sources_json_permits_downsizing(tmp_path, monkeypatch):
+    prior_ts = "2026-12-13T10:00:00+00:00"
+    src = {
+        "id": "amazon-es",
+        "name": "Amazon ES",
+        "market": "ES",
+        "url": "https://www.amazon.es",
+        "adapter": "fake_adapter",
+        "allow_drop": True,
+    }
+    previous = {
+        "generated_at": prior_ts,
+        "sources": {
+            "amazon-es": {
+                "name": "Amazon ES",
+                "market": "ES",
+                "url": "https://www.amazon.es",
+                "adapter": "fake_adapter",
+                "status": "ok",
+                "offers": 134,
+                "checked_at": prior_ts,
+            }
+        },
+        "offers": _make_rows("amazon-es", creatine=64, whey=70, captured_at=prior_ts),
+    }
+    latest_path, _ = _setup_collect_paths(tmp_path, monkeypatch, [src], previous)
+    fake_downsize = SimpleNamespace(
+        collect=lambda s, f, now: [_make_offer("amazon-es", "whey", i, now) for i in range(7)]
+    )
+    _patch_adapter(monkeypatch, fake_downsize)
+
+    collect.run(only={"amazon-es"}, skip_browser=True)
+    data = json.loads(latest_path.read_text())
+    st = data["sources"]["amazon-es"]
+    assert st["status"] == "ok"
+    assert st["offers"] == 7
+    assert len(data["offers"]) == 7
+
+
+def test_site_build_emits_valid_snapshot_with_partial_source(tmp_path, monkeypatch):
+    build_path = Path(__file__).resolve().parent.parent / "site" / "build.py"
+    spec = importlib.util.spec_from_file_location("supps_site_build", build_path)
+    site_build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(site_build)
+
+    (tmp_path / "data").mkdir()
+    (tmp_path / "site").mkdir()
+    (tmp_path / "site" / "template.html").write_text('<div class="wrap">__DATA__</div>')
+    (tmp_path / "sources.json").write_text(
+        json.dumps(
+            {
+                "sources": [
+                    {
+                        "id": "amazon-es",
+                        "name": "Amazon ES",
+                        "market": "ES",
+                        "url": "https://www.amazon.es",
+                    }
+                ]
+            }
+        )
+    )
+    (tmp_path / "data" / "latest.json").write_text(
+        json.dumps(
+            {
+                "generated_at": "2026-12-14T10:00:00+00:00",
+                "sources": {
+                    "amazon-es": {
+                        "name": "Amazon ES",
+                        "market": "ES",
+                        "url": "https://www.amazon.es",
+                        "status": "partial",
+                        "partial_offers": 7,
+                        "kept_offers": 10,
+                        "reason": "offers dropped 10->7",
+                    }
+                },
+                "offers": _make_rows("amazon-es", creatine=5, whey=5),
+            }
+        )
+    )
+    monkeypatch.setattr(site_build, "ROOT", tmp_path)
+
+    site_build.build()
+    snapshot = json.loads((tmp_path / "data" / "site.json").read_text())
+    assert snapshot["generated_at"] == "2026-12-14T10:00:00+00:00"
+    assert snapshot["shops"]["amazon-es"]["status"] == "partial"
+    assert snapshot["shops"]["amazon-es"]["kept_offers"] == 10
+    assert len(snapshot["offers"]) == 10

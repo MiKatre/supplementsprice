@@ -29,6 +29,28 @@ REPORT = ROOT / "runs" / "report.json"
 
 # €/kg outside these ranges is a parsing error (sample sachet, bundle, wrong size), not a deal.
 SANE = {"creatine": (6, 300), "whey": (12, 160)}
+DROP_MIN_PREV = 10
+
+
+def _last_ok(previous: dict, sid: str) -> str | None:
+    prev_src = previous.get("sources", {}).get(sid, {})
+    return prev_src.get("checked_at") if prev_src.get("status") == "ok" else prev_src.get("last_ok")
+
+
+def partial_reason(rows: list[dict], prev: list[dict], src: dict) -> str | None:
+    """Return a short reason if fresh rows look like a partial scrape of prev, else None."""
+    if not prev or src.get("allow_drop"):
+        return None
+    reasons = []
+    if len(prev) >= DROP_MIN_PREV and len(rows) * 10 < len(prev) * 6:
+        pct = round((len(prev) - len(rows)) / len(prev) * 100, 1)
+        reasons.append(f"offers dropped {len(prev)}->{len(rows)} (-{pct}%)")
+    prev_kinds = {o["kind"] for o in prev if o.get("kind") in SANE}
+    fresh_kinds = {o["kind"] for o in rows if o.get("kind") in SANE}
+    missing = sorted(prev_kinds - fresh_kinds)
+    if missing:
+        reasons.append(f"missing {', '.join(missing)}")
+    return "; ".join(reasons) or None
 
 
 class Watchdog(Exception):
@@ -134,14 +156,29 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                 rows = [r for r in rows if sane(r)]
                 if not rows and src.get("expect_offers", True):
                     raise RuntimeError("returned no creatine or whey offers")
-                offers += rows
-                statuses[sid] = {
-                    **meta,
-                    "status": "ok",
-                    "offers": len(rows),
-                    "checked_at": now,
-                    "seconds": round(time.monotonic() - t0, 1),
-                }
+                kept = prev_by_shop.get(sid, [])
+                reason = partial_reason(rows, kept, src)
+                if reason:
+                    offers += kept
+                    statuses[sid] = {
+                        **meta,
+                        "status": "partial",
+                        "partial_offers": len(rows),
+                        "kept_offers": len(kept),
+                        "reason": reason,
+                        "last_ok": _last_ok(previous, sid),
+                        "checked_at": now,
+                        "seconds": round(time.monotonic() - t0, 1),
+                    }
+                else:
+                    offers += rows
+                    statuses[sid] = {
+                        **meta,
+                        "status": "ok",
+                        "offers": len(rows),
+                        "checked_at": now,
+                        "seconds": round(time.monotonic() - t0, 1),
+                    }
             except Exception as e:  # noqa: BLE001 - one source must never stop the others
                 if isinstance(e, Watchdog) and browser:
                     try:
@@ -161,9 +198,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                     "status": "blocked" if isinstance(e, Blocked) else "failed",
                     "error": f"{type(e).__name__}: {e}"[:300],
                     "kept_offers": len(kept),
-                    "last_ok": previous.get("sources", {}).get(sid, {}).get("checked_at")
-                    if previous.get("sources", {}).get(sid, {}).get("status") == "ok"
-                    else previous.get("sources", {}).get(sid, {}).get("last_ok"),
+                    "last_ok": _last_ok(previous, sid),
                     "checked_at": now,
                     "seconds": round(time.monotonic() - t0, 1),
                 }
@@ -171,7 +206,8 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                     traceback.print_exc()
             signal.alarm(0)
             s = statuses[sid]
-            print(f"{sid:24} {s['status']:8} {s.get('offers', s.get('kept_offers', 0)):4}  {s.get('error', '')[:120]}",
+            detail = s.get("error") or s.get("reason") or ""
+            print(f"{sid:24} {s['status']:8} {s.get('offers', s.get('kept_offers', 0)):4}  {detail[:120]}",
                   flush=True)
     finally:
         fetch.close()
@@ -206,6 +242,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
         "offers": len(offers),
         "by_kind": {k: sum(o["kind"] == k for o in offers) for k in SANE},
         "ok": sorted(s for s, v in statuses.items() if v["status"] == "ok"),
+        "partial": sorted(s for s, v in statuses.items() if v["status"] == "partial"),
         "failed": sorted(s for s, v in statuses.items() if v["status"] in ("failed", "blocked")),
         "requests": fetch.requests,
     }
