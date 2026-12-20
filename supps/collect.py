@@ -11,7 +11,9 @@ doesn't empty the table. Each source's status lands in data/latest.json for the 
 import argparse
 import importlib
 import json
+import os
 import signal
+import sys
 import time
 import traceback
 from datetime import datetime, timezone
@@ -215,18 +217,90 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
     return report
 
 
-def main():
+DEFAULT_MIN_OK_RATIO = 0.5
+DEFAULT_MIN_OK_OFFERS = 1
+
+
+def _env_int(name: str) -> int | None:
+    val = os.environ.get(name, "").strip()
+    return int(val) if val else None
+
+
+def _env_float(name: str) -> float | None:
+    val = os.environ.get(name, "").strip()
+    return float(val) if val else None
+
+
+def check_health(
+    report: dict,
+    *,
+    partial: bool = False,
+    min_sources: int | None = None,
+    min_ratio: float | None = None,
+    min_offers: int | None = None,
+) -> tuple[bool, str]:
+    """Evaluate collector run health against configured thresholds.
+
+    Partial runs (--only / --group) skip default full-catalog thresholds unless explicit
+    min_sources/min_ratio/min_offers thresholds are supplied.
+    """
+    ok_count = len(report.get("ok", []))
+    failed_count = len(report.get("failed", []))
+    skipped_count = len(report.get("skipped", []))
+    total = ok_count + failed_count + skipped_count
+    total_offers = int(report.get("offers", 0))
+    summary = f"{ok_count}/{total} sources ok, {total_offers} offers"
+
+    has_explicit = any(v is not None for v in (min_sources, min_ratio, min_offers))
+    if partial and not has_explicit:
+        return True, f"partial run ({summary})"
+
+    eff_ratio = DEFAULT_MIN_OK_RATIO if (min_ratio is None and not partial) else min_ratio
+    eff_offers = DEFAULT_MIN_OK_OFFERS if (min_offers is None and not partial) else min_offers
+
+    reasons = []
+    if total == 0:
+        reasons.append("0 active sources")
+    if ok_count == 0 and (min_sources is None or min_sources > 0) and (eff_ratio is None or eff_ratio > 0):
+        reasons.append("0 sources ok")
+    if min_sources is not None and ok_count < min_sources:
+        reasons.append(f"ok sources {ok_count} < min {min_sources}")
+    if eff_ratio is not None and total > 0 and (ok_count / total) < eff_ratio:
+        reasons.append(f"ok ratio {ok_count / total:.2f} < min {eff_ratio:.2f}")
+    if eff_offers is not None and total_offers < eff_offers:
+        reasons.append(f"offers {total_offers} < min {eff_offers}")
+
+    if reasons:
+        return False, f"health check failed ({'; '.join(reasons)}; {summary})"
+    return True, summary
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated source ids")
     ap.add_argument("--group", help="run the sources of one group from sources.json (a, b, c)")
     ap.add_argument("--skip-browser", action="store_true")
     ap.add_argument("--budget", type=float, default=40, help="minutes for the whole run")
-    a = ap.parse_args()
+    ap.add_argument("--min-ok-sources", type=int, default=_env_int("SUPPS_MIN_OK_SOURCES"))
+    ap.add_argument("--min-ok-ratio", type=float, default=_env_float("SUPPS_MIN_OK_RATIO"))
+    ap.add_argument("--min-ok-offers", type=int, default=_env_int("SUPPS_MIN_OK_OFFERS"))
+    a = ap.parse_args(argv)
     only = set(a.only.split(",")) if a.only else None
     if a.group:
         only = (only or set()) | {s["id"] for s in load_sources() if s.get("group") == a.group}
-    run(only, a.skip_browser, a.budget)
+    report = run(only, a.skip_browser, a.budget)
+    healthy, message = check_health(
+        report,
+        partial=bool(a.only or a.group),
+        min_sources=a.min_ok_sources,
+        min_ratio=a.min_ok_ratio,
+        min_offers=a.min_ok_offers,
+    )
+    if not healthy:
+        print(f"ERROR: {message}", file=sys.stderr, flush=True)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
