@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-19T10:54:34+00:00",
+ "generated_at": "2026-12-20T09:35:42+00:00",
  "sources": {
   "nutrimuscle": {
    "name": "Nutrimuscle",
@@ -7,22 +7,21 @@
    "url": "https://www.nutrimuscle.com",
    "adapter": "shopify",
    "status": "blocked",
-   "error": "Blocked: HTTP 403 / 'Un momento…' for https://www.nutrimuscle.com/",
+   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutrimuscle.com/products.json?limit=250&page=1",
    "kept_offers": 27,
    "last_ok": "2026-11-03T11:05:01+00:00",
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 50.0
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 7.2
   },
   "toutelanutrition": {
    "name": "Toutelanutrition",
    "market": "FR",
    "url": "https://www.toutelanutrition.com",
    "adapter": "shopify",
-   "via": "browser",
    "status": "ok",
    "offers": 42,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 39.9
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 3.4
   },
   "novoma": {
    "name": "Novoma",
@@ -31,8 +30,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 1,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 4.7
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 1.8
   },
   "inshape": {
    "name": "Inshape",
@@ -42,8 +41,8 @@
    "via": "browser",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 10.8
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 6.5
   },
   "fitnessboutique": {
    "name": "Fitnessboutique",
@@ -53,8 +52,8 @@
    "via": "browser",
    "status": "ok",
    "offers": 38,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 81.9
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 40.5
   },
   "eiyolab": {
    "name": "Eiyolab",
@@ -64,19 +63,18 @@
    "via": "browser",
    "status": "ok",
    "offers": 9,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 20.8
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 9.5
   },
   "nutrimea": {
    "name": "Nutrimea",
    "market": "FR",
    "url": "https://www.nutrimea.com",
    "adapter": "shopify",
-   "via": "browser",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 24.4
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 3.3
   },
   "crown": {
    "name": "Crown Sport Nutrition",
@@ -85,8 +83,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 3,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 3.3
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 1.9
   },
   "226ers": {
    "name": "226ERS",
@@ -95,19 +93,18 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 5,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 4.7
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 1.8
   },
   "nutri9": {
    "name": "Nutri9",
    "market": "ES",
    "url": "https://nutri9.es",
    "adapter": "shopify",
-   "via": "browser",
    "status": "ok",
    "offers": 57,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 44.6
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 3.3
   },
   "quamtrax": {
    "name": "Quamtrax",
@@ -116,19 +113,18 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 15,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 6.4
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 1.9
   },
   "bodyandfit": {
    "name": "Body & Fit",
    "market": "EU",
    "url": "https://www.bodyandfit.com",
    "adapter": "shopify",
-   "via": "browser",
    "status": "ok",
    "offers": 55,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 62.9
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 4.7
   },
   "esn": {
    "name": "ESN",
@@ -137,8 +133,8 @@
    "adapter": "shopify",
    "status": "ok",
    "offers": 15,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 10.8
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 1.7
   },
   "hsn": {
    "name": "HSN",
@@ -183,7 +179,7 @@
    "adapter": "jsonld",
    "status": "ok",
    "offers": 115,
-   "checked_at": "2026-12-19T09:27:54+00:00",
+   "checked_at": "2026-12-20T09:35:42+00:00",
    "seconds": 38.2
   },
   "myprotein-fr": {
@@ -192,9 +188,9 @@
    "url": "https://fr.myprotein.com",
    "adapter": "jsonld",
    "status": "ok",
-   "offers": 110,
-   "checked_at": "2026-12-19T09:27:54+00:00",
-   "seconds": 33.5
+   "offers": 111,
+   "checked_at": "2026-12-20T09:35:42+00:00",
+   "seconds": 33.7
   },
   "prozis-es": {
    "name": "Prozis",
@@ -276,6 +272,18 @@
    "checked_at": "2026-12-19T10:54:34+00:00",
    "seconds": 412.5
   },
+  "nutritienda": {
+   "name": "Nutritienda",
+   "market": "ES",
+   "url": "https://www.nutritienda.com/es/",
+   "adapter": "jsonld",
+   "status": "blocked",
+   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
+   "kept_offers": 21,
+   "last_ok": "2026-10-27T10:43:21+00:00",
+   "checked_at": "2026-12-19T10:54:34+00:00",
+   "seconds": 5.2
+  },
   "bulk-fr": {
    "name": "Bulk",
    "market": "FR",
@@ -297,18 +305,6 @@
    "last_ok": "2026-11-07T11:50:09+00:00",
    "checked_at": "2026-12-19T10:54:34+00:00",
    "seconds": 44.2
-  },
-  "nutritienda": {
-   "name": "Nutritienda",
-   "market": "ES",
-   "url": "https://www.nutritienda.com/es/",
-   "adapter": "jsonld",
-   "status": "blocked",
-   "error": "Blocked: HTTP 403 (in-browser) for https://www.nutritienda.com/es/creatina-monohidrato",
-   "kept_offers": 21,
-   "last_ok": "2026-10-27T10:43:21+00:00",
-   "checked_at": "2026-12-19T10:54:34+00:00",
-   "seconds": 5.2
   }
  },
  "offers": [
@@ -559,7 +555,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 21.9
   },
   {
@@ -659,7 +655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 23.98
   },
   {
@@ -909,7 +905,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 26.49
   },
   {
@@ -1209,7 +1205,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 29.98
   },
   {
@@ -1334,7 +1330,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1359,7 +1355,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 31.8
   },
   {
@@ -1434,7 +1430,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 31.99
   },
   {
@@ -1459,7 +1455,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 33.0
   },
   {
@@ -1484,7 +1480,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 33.17
   },
   {
@@ -1684,7 +1680,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 33.99
   },
   {
@@ -1709,7 +1705,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.9
   },
   {
@@ -1734,7 +1730,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.96
   },
   {
@@ -1759,7 +1755,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.96
   },
   {
@@ -1784,7 +1780,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.98
   },
   {
@@ -1834,7 +1830,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.99
   },
   {
@@ -2059,7 +2055,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.67
   },
   {
@@ -2134,7 +2130,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.84
   },
   {
@@ -2384,7 +2380,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.96
   },
   {
@@ -2409,7 +2405,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2434,7 +2430,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.98
   },
   {
@@ -2484,7 +2480,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.9
   },
   {
@@ -2609,7 +2605,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2634,7 +2630,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.67
   },
   {
@@ -2659,7 +2655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.8
   },
   {
@@ -2684,7 +2680,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.8
   },
   {
@@ -2909,7 +2905,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.96
   },
   {
@@ -2934,7 +2930,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.98
   },
   {
@@ -3109,7 +3105,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.96
   },
   {
@@ -3459,7 +3455,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.83
   },
   {
@@ -3559,7 +3555,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.98
   },
   {
@@ -3759,7 +3755,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.6
   },
   {
@@ -3809,7 +3805,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.67
   },
   {
@@ -4159,7 +4155,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.9
   },
   {
@@ -4234,7 +4230,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.98
   },
   {
@@ -4334,7 +4330,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.36
   },
   {
@@ -4384,7 +4380,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.78
   },
   {
@@ -4534,7 +4530,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.6
   },
   {
@@ -4559,14 +4555,14 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.6
   },
   {
    "shop": "nutri9",
    "market": "ES",
    "kind": "creatine",
-   "product": "Creatina Monohidratada 100% - Scitec Nutrition",
+   "product": "Creatina Monohidrato 100% - Scitec Nutrition",
    "url": "https://nutri9.es/products/creatina-monohidratada-scitec-nutrition",
    "grams": 500.0,
    "price": 31.9,
@@ -4584,7 +4580,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.8
   },
   {
@@ -4784,7 +4780,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.03
   },
   {
@@ -4859,7 +4855,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.33
   },
   {
@@ -5084,7 +5080,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 68.28
   },
   {
@@ -5309,7 +5305,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.99
   },
   {
@@ -5634,14 +5630,14 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 72.83
   },
   {
    "shop": "nutri9",
    "market": "ES",
    "kind": "creatine",
-   "product": "Creatina Monohidratada 100% - Scitec Nutrition",
+   "product": "Creatina Monohidrato 100% - Scitec Nutrition",
    "url": "https://nutri9.es/products/creatina-monohidratada-scitec-nutrition",
    "grams": 300.0,
    "price": 21.9,
@@ -5659,7 +5655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 73.0
   },
   {
@@ -5784,7 +5780,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 74.3
   },
   {
@@ -5859,7 +5855,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 75.83
   },
   {
@@ -5884,7 +5880,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 76.33
   },
   {
@@ -6059,7 +6055,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 78.85
   },
   {
@@ -6109,7 +6105,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.33
   },
   {
@@ -6234,7 +6230,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.78
   },
   {
@@ -6259,7 +6255,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.8
   },
   {
@@ -6384,7 +6380,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.98
   },
   {
@@ -6409,7 +6405,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 80.28
   },
   {
@@ -6434,7 +6430,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 80.53
   },
   {
@@ -6584,7 +6580,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 83.0
   },
   {
@@ -6984,7 +6980,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 85.51
   },
   {
@@ -7009,7 +7005,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 85.99
   },
   {
@@ -7309,7 +7305,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 89.67
   },
   {
@@ -7659,7 +7655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.17
   },
   {
@@ -7734,7 +7730,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.45
   },
   {
@@ -7859,7 +7855,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.8
   },
   {
@@ -8009,7 +8005,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 93.0
   },
   {
@@ -8159,7 +8155,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 93.96
   },
   {
@@ -8184,7 +8180,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 93.98
   },
   {
@@ -8234,7 +8230,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 96.67
   },
   {
@@ -8434,7 +8430,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8459,7 +8455,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8484,7 +8480,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8509,7 +8505,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.67
   },
   {
@@ -8909,7 +8905,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.86
   },
   {
@@ -8959,7 +8955,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 99.93
   },
   {
@@ -9234,7 +9230,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 103.96
   },
   {
@@ -9259,7 +9255,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 104.38
   },
   {
@@ -9284,7 +9280,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 104.78
   },
   {
@@ -9509,7 +9505,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9534,7 +9530,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 106.33
   },
   {
@@ -9734,7 +9730,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 109.67
   },
   {
@@ -9959,7 +9955,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 114.26
   },
   {
@@ -10109,7 +10105,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 115.96
   },
   {
@@ -10134,7 +10130,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 116.33
   },
   {
@@ -10209,7 +10205,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 116.67
   },
   {
@@ -10234,7 +10230,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 119.8
   },
   {
@@ -10259,7 +10255,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 119.8
   },
   {
@@ -10284,7 +10280,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 119.97
   },
   {
@@ -10659,7 +10655,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 132.67
   },
   {
@@ -10759,7 +10755,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 138.84
   },
   {
@@ -10784,7 +10780,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 146.67
   },
   {
@@ -10834,7 +10830,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 149.5
   },
   {
@@ -10959,7 +10955,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 166.33
   },
   {
@@ -11213,7 +11209,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11238,7 +11234,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 23.89
   },
   {
@@ -11263,7 +11259,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 24.05,
    "eur_kg_protein": 33.4
   },
@@ -11593,7 +11589,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 25.96
   },
   {
@@ -11618,7 +11614,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 26.4
   },
   {
@@ -11643,7 +11639,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 26.54
   },
   {
@@ -12347,7 +12343,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 29.6,
    "eur_kg_protein": 39.47
   },
@@ -12373,34 +12369,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 29.6,
    "eur_kg_protein": 39.47
-  },
-  {
-   "shop": "goldnutricion",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
-   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
-   "grams": 1000.0,
-   "price": 29.95,
-   "list_price": null,
-   "available": false,
-   "flavours": 1,
-   "brand": "GOLD NUTRITION",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "concentrate",
-   "native": false,
-   "protein_100g": null,
-   "unflavoured": false,
-   "sweetener_free": false,
-   "tested": false,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-11-07T11:50:09+00:00",
-   "eur_kg": 29.95
   },
   {
    "shop": "nutritienda",
@@ -12428,6 +12399,31 @@
    "eur_kg": 29.95
   },
   {
+   "shop": "goldnutricion",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Proteina Total Whey Gold Nutrition de la maxima calidad 1 kg",
+   "url": "https://www.goldnutricion.es/proteinas/total-whey-gold-nutrition/",
+   "grams": 1000.0,
+   "price": 29.95,
+   "list_price": null,
+   "available": false,
+   "flavours": 1,
+   "brand": "GOLD NUTRITION",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": null,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": false,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-11-07T11:50:09+00:00",
+   "eur_kg": 29.95
+  },
+  {
    "shop": "bodyandfit",
    "market": "EU",
    "kind": "whey",
@@ -12449,7 +12445,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 29.99
   },
   {
@@ -12526,7 +12522,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 30.0
   },
   {
@@ -12603,7 +12599,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 30.0,
    "eur_kg_protein": 37.5
   },
@@ -12679,7 +12675,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 30.83
   },
   {
@@ -12808,7 +12804,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 31.77,
    "eur_kg_protein": 43.52
   },
@@ -12911,7 +12907,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 32.49
   },
   {
@@ -13014,7 +13010,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 32.71
   },
   {
@@ -13039,7 +13035,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13064,7 +13060,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 32.75
   },
   {
@@ -13089,7 +13085,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 32.9,
    "eur_kg_protein": 42.18
   },
@@ -13546,7 +13542,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 33.6,
    "eur_kg_protein": 49.41
   },
@@ -13572,7 +13568,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 33.87,
    "eur_kg_protein": 49.81
   },
@@ -13650,7 +13646,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.39,
    "eur_kg_protein": 50.57
   },
@@ -13702,7 +13698,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.48
   },
   {
@@ -13727,7 +13723,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.54,
    "eur_kg_protein": 42.12
   },
@@ -13753,7 +13749,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 46.29
   },
@@ -13779,7 +13775,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.72,
    "eur_kg_protein": 51.06
   },
@@ -13805,7 +13801,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.9,
    "eur_kg_protein": 49.86
   },
@@ -13831,7 +13827,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.93,
    "eur_kg_protein": 42.6
   },
@@ -13857,7 +13853,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 44.81
   },
@@ -13883,7 +13879,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 48.07
   },
@@ -13909,7 +13905,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 34.95,
    "eur_kg_protein": 43.69
   },
@@ -13961,7 +13957,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 51.47
   },
@@ -13987,7 +13983,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.0,
    "eur_kg_protein": 46.67
   },
@@ -14065,7 +14061,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.04
   },
   {
@@ -14090,7 +14086,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 51.74
   },
@@ -14116,7 +14112,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.18,
    "eur_kg_protein": 46.91
   },
@@ -14142,7 +14138,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.2
   },
   {
@@ -14167,7 +14163,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.31
   },
   {
@@ -14192,7 +14188,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.35
   },
   {
@@ -14217,7 +14213,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.88,
    "eur_kg_protein": 47.21
   },
@@ -14243,7 +14239,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.9,
    "eur_kg_protein": 49.18
   },
@@ -14269,7 +14265,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 47.89
   },
@@ -14295,7 +14291,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 47.89
   },
@@ -14321,7 +14317,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -14347,7 +14343,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.92,
    "eur_kg_protein": 52.82
   },
@@ -14501,7 +14497,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 35.99,
    "eur_kg_protein": 55.37
   },
@@ -14578,7 +14574,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 53.24
   },
@@ -14604,7 +14600,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.2,
    "eur_kg_protein": 48.27
   },
@@ -14680,7 +14676,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 53.51
   },
@@ -14706,7 +14702,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.39,
    "eur_kg_protein": 48.52
   },
@@ -14732,7 +14728,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.45,
    "eur_kg_protein": 48.6
   },
@@ -14862,7 +14858,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.55,
    "eur_kg_protein": 47.65
   },
@@ -14992,7 +14988,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.9,
    "eur_kg_protein": 51.25
   },
@@ -15018,7 +15014,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 36.98
   },
   {
@@ -15069,7 +15065,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 49.55
   },
@@ -15095,7 +15091,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.16,
    "eur_kg_protein": 54.65
   },
@@ -15121,7 +15117,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.32,
    "eur_kg_protein": 49.11
   },
@@ -15147,7 +15143,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.33,
    "eur_kg_protein": 57.43
   },
@@ -15173,7 +15169,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.45,
    "eur_kg_protein": 48.64
   },
@@ -15376,7 +15372,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.51
   },
   {
@@ -15401,7 +15397,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.51
   },
   {
@@ -15476,7 +15472,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -15502,7 +15498,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 50.16
   },
@@ -15528,7 +15524,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 50.16
   },
@@ -15554,7 +15550,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.62,
    "eur_kg_protein": 55.32
   },
@@ -15631,7 +15627,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 37.9,
    "eur_kg_protein": 47.37
   },
@@ -15787,7 +15783,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.09
   },
   {
@@ -15812,7 +15808,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.14
   },
   {
@@ -15837,7 +15833,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.17
   },
   {
@@ -15862,7 +15858,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.46,
    "eur_kg_protein": 51.28
   },
@@ -15938,7 +15934,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.83,
    "eur_kg_protein": 45.68
   },
@@ -15964,7 +15960,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.87,
    "eur_kg_protein": 51.83
   },
@@ -15990,7 +15986,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.87,
    "eur_kg_protein": 51.83
   },
@@ -16016,7 +16012,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -16042,7 +16038,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 51.84
   },
@@ -16068,7 +16064,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 51.84
   },
@@ -16094,7 +16090,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 38.88,
    "eur_kg_protein": 57.18
   },
@@ -16145,7 +16141,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.09,
    "eur_kg_protein": 48.5
   },
@@ -16196,7 +16192,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.31,
    "eur_kg_protein": 52.41
   },
@@ -16247,7 +16243,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.6,
    "eur_kg_protein": 52.11
   },
@@ -16273,7 +16269,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.87,
    "eur_kg_protein": 46.91
   },
@@ -16299,7 +16295,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.89,
    "eur_kg_protein": 53.19
   },
@@ -16351,7 +16347,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.95,
    "eur_kg_protein": 54.73
   },
@@ -16377,7 +16373,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.95,
    "eur_kg_protein": 52.09
   },
@@ -16481,7 +16477,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.99
   },
   {
@@ -16506,7 +16502,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 39.99,
    "eur_kg_protein": 61.52
   },
@@ -16532,7 +16528,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.0,
    "eur_kg_protein": 53.33
   },
@@ -16558,7 +16554,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -16584,7 +16580,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 53.63
   },
@@ -16610,7 +16606,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 53.63
   },
@@ -16636,7 +16632,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.22,
    "eur_kg_protein": 59.15
   },
@@ -16739,7 +16735,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.55,
    "eur_kg_protein": 54.07
   },
@@ -16765,7 +16761,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.84,
    "eur_kg_protein": 60.06
   },
@@ -16791,7 +16787,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 40.88,
    "eur_kg_protein": 54.51
   },
@@ -16994,7 +16990,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 41.28
   },
   {
@@ -17145,7 +17141,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 41.54
   },
   {
@@ -17170,7 +17166,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 55.55
   },
@@ -17196,7 +17192,33 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
+   "eur_kg": 41.66,
+   "eur_kg_protein": 55.55
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Protein",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-protein/10530943/",
+   "grams": 3360.0,
+   "price": 139.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 1,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "concentrate",
+   "native": false,
+   "protein_100g": 75.0,
+   "unflavoured": false,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 41.66,
    "eur_kg_protein": 55.55
   },
@@ -17352,7 +17374,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 56.39
   },
@@ -17378,7 +17400,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.29,
    "eur_kg_protein": 56.39
   },
@@ -17482,7 +17504,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.52,
    "eur_kg_protein": 61.62
   },
@@ -17508,7 +17530,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.53,
    "eur_kg_protein": 54.53
   },
@@ -17534,7 +17556,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.59,
    "eur_kg_protein": 56.79
   },
@@ -17560,7 +17582,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.64,
    "eur_kg_protein": 65.6
   },
@@ -17638,7 +17660,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 42.85,
    "eur_kg_protein": 57.13
   },
@@ -17767,7 +17789,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.19,
    "eur_kg_protein": 52.67
   },
@@ -17793,7 +17815,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.21,
    "eur_kg_protein": 57.61
   },
@@ -17973,7 +17995,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.47,
    "eur_kg_protein": 57.96
   },
@@ -17999,7 +18021,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.52,
    "eur_kg_protein": 59.86
   },
@@ -18025,7 +18047,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.65,
    "eur_kg_protein": 58.2
   },
@@ -18051,7 +18073,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.67,
    "eur_kg_protein": 63.29
   },
@@ -18128,7 +18150,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.74
   },
   {
@@ -18153,7 +18175,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.8,
    "eur_kg_protein": 58.4
   },
@@ -18179,7 +18201,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.95,
    "eur_kg_protein": 56.35
   },
@@ -18257,7 +18279,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.98,
    "eur_kg_protein": 54.97
   },
@@ -18283,7 +18305,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 58.65
   },
@@ -18309,7 +18331,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 43.99,
    "eur_kg_protein": 58.65
   },
@@ -18335,7 +18357,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 58.81
   },
@@ -18361,7 +18383,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.11,
    "eur_kg_protein": 58.81
   },
@@ -18413,7 +18435,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.28,
    "eur_kg_protein": 60.66
   },
@@ -18439,7 +18461,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.33
   },
   {
@@ -18464,7 +18486,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.33,
    "eur_kg_protein": 60.73
   },
@@ -18490,7 +18512,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.38
   },
   {
@@ -18515,7 +18537,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.43
   },
   {
@@ -18540,7 +18562,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 59.25
   },
@@ -18566,7 +18588,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.44,
    "eur_kg_protein": 59.25
   },
@@ -18592,7 +18614,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.53
   },
   {
@@ -18617,7 +18639,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.64
   },
   {
@@ -18642,7 +18664,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.75,
    "eur_kg_protein": 59.67
   },
@@ -18693,7 +18715,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.9,
    "eur_kg_protein": 58.54
   },
@@ -18745,7 +18767,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.95,
    "eur_kg_protein": 64.21
   },
@@ -18771,7 +18793,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 44.95
   },
   {
@@ -19127,7 +19149,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.14,
    "eur_kg_protein": 60.19
   },
@@ -19228,7 +19250,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.26,
    "eur_kg_protein": 60.35
   },
@@ -19279,7 +19301,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.57
   },
   {
@@ -19304,7 +19326,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.6
   },
   {
@@ -19355,7 +19377,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 61.09
   },
@@ -19381,7 +19403,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.82,
    "eur_kg_protein": 61.09
   },
@@ -19407,7 +19429,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 45.9,
    "eur_kg_protein": 62.88
   },
@@ -19614,7 +19636,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 46.19,
    "eur_kg_protein": 60.22
   },
@@ -19640,7 +19662,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 46.42,
    "eur_kg_protein": 61.89
   },
@@ -19666,7 +19688,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 46.53,
    "eur_kg_protein": 60.43
   },
@@ -19692,7 +19714,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 46.64,
    "eur_kg_protein": 68.59
   },
@@ -19848,7 +19870,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 46.75,
    "eur_kg_protein": 58.44
   },
@@ -19900,7 +19922,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.0,
    "eur_kg_protein": 64.38
   },
@@ -19952,7 +19974,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.29,
    "eur_kg_protein": 63.05
   },
@@ -19978,7 +20000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.45,
    "eur_kg_protein": 54.54
   },
@@ -20105,7 +20127,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 66.07
   },
@@ -20131,7 +20153,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -20157,7 +20179,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 67.0
   },
@@ -20183,7 +20205,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 58.01
   },
@@ -20209,7 +20231,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.57,
    "eur_kg_protein": 67.0
   },
@@ -20235,7 +20257,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.61
   },
   {
@@ -20260,7 +20282,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.61,
    "eur_kg_protein": 63.48
   },
@@ -20442,7 +20464,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 63.75
   },
@@ -20468,7 +20490,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.81,
    "eur_kg_protein": 63.75
   },
@@ -20546,7 +20568,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 47.98,
    "eur_kg_protein": 73.82
   },
@@ -20699,7 +20721,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.14,
    "eur_kg_protein": 64.19
   },
@@ -20725,7 +20747,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.25,
    "eur_kg_protein": 70.96
   },
@@ -20751,7 +20773,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.3
   },
   {
@@ -20902,7 +20924,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.66,
    "eur_kg_protein": 62.38
   },
@@ -20928,7 +20950,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.66
   },
   {
@@ -20978,7 +21000,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.83,
    "eur_kg_protein": 58.62
   },
@@ -21129,7 +21151,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.87,
    "eur_kg_protein": 71.87
   },
@@ -21155,7 +21177,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 48.97
   },
   {
@@ -21255,7 +21277,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.01,
    "eur_kg_protein": 63.65
   },
@@ -21281,7 +21303,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -21307,7 +21329,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 69.15
   },
@@ -21333,7 +21355,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 59.88
   },
@@ -21359,7 +21381,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.1,
    "eur_kg_protein": 69.15
   },
@@ -21385,7 +21407,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.13
   },
   {
@@ -21410,7 +21432,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.37
   },
   {
@@ -21435,7 +21457,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.37,
    "eur_kg_protein": 65.83
   },
@@ -21511,7 +21533,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.44,
    "eur_kg_protein": 60.29
   },
@@ -21537,7 +21559,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.44,
    "eur_kg_protein": 77.25
   },
@@ -21563,7 +21585,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.44,
    "eur_kg_protein": 77.25
   },
@@ -21589,7 +21611,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.46
   },
   {
@@ -21664,7 +21686,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -21690,7 +21712,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.75,
    "eur_kg_protein": 68.15
   },
@@ -21716,7 +21738,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.86
   },
   {
@@ -21819,7 +21841,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 71.29
   },
@@ -21845,7 +21867,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.9,
    "eur_kg_protein": 61.6
   },
@@ -21871,7 +21893,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.9
   },
   {
@@ -22198,7 +22220,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.95
   },
   {
@@ -22223,7 +22245,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.95
   },
   {
@@ -22248,7 +22270,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 49.95
   },
   {
@@ -22602,7 +22624,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.0,
    "eur_kg_protein": 64.1
   },
@@ -22628,7 +22650,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.22,
    "eur_kg_protein": 77.26
   },
@@ -22654,7 +22676,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -22680,7 +22702,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 71.11
   },
@@ -22706,7 +22728,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 61.57
   },
@@ -22732,7 +22754,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.49,
    "eur_kg_protein": 71.11
   },
@@ -22758,7 +22780,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.5,
    "eur_kg_protein": 65.58
   },
@@ -22810,7 +22832,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.53,
    "eur_kg_protein": 60.66
   },
@@ -22888,7 +22910,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.55,
    "eur_kg_protein": 74.34
   },
@@ -22914,7 +22936,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.64,
    "eur_kg_protein": 77.91
   },
@@ -23041,7 +23063,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 71.46
   },
@@ -23067,7 +23089,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 61.88
   },
@@ -23093,7 +23115,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 50.74,
    "eur_kg_protein": 71.46
   },
@@ -23196,7 +23218,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.0
   },
   {
@@ -23402,7 +23424,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.26
   },
   {
@@ -23427,7 +23449,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 68.35
   },
@@ -23453,7 +23475,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.26,
    "eur_kg_protein": 68.35
   },
@@ -23505,7 +23527,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.9
   },
   {
@@ -23530,7 +23552,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 51.94
   },
   {
@@ -23606,7 +23628,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 73.34
   },
@@ -23632,7 +23654,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.07,
    "eur_kg_protein": 73.34
   },
@@ -23658,7 +23680,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.08,
    "eur_kg_protein": 67.64
   },
@@ -23760,7 +23782,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.32
   },
   {
@@ -23840,32 +23862,6 @@
    "eur_kg": 52.49
   },
   {
-   "shop": "myprotein-es",
-   "market": "ES",
-   "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
-   "grams": 1000.0,
-   "price": 52.49,
-   "list_price": null,
-   "available": true,
-   "flavours": 6,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
-   "eur_kg": 52.49,
-   "eur_kg_protein": 64.01
-  },
-  {
    "shop": "bulk-es",
    "market": "ES",
    "kind": "whey",
@@ -23938,7 +23934,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.66,
    "eur_kg_protein": 65.82
   },
@@ -23964,7 +23960,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.69
   },
   {
@@ -24015,7 +24011,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -24041,7 +24037,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.85,
    "eur_kg_protein": 76.59
   },
@@ -24193,7 +24189,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.97,
    "eur_kg_protein": 73.57
   },
@@ -24219,7 +24215,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 52.97,
    "eur_kg_protein": 64.6
   },
@@ -24297,7 +24293,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.2,
    "eur_kg_protein": 68.21
   },
@@ -24323,7 +24319,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.2
   },
   {
@@ -24398,7 +24394,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 71.08
   },
@@ -24424,7 +24420,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.31,
    "eur_kg_protein": 71.08
   },
@@ -24526,7 +24522,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.33
   },
   {
@@ -24577,7 +24573,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -24603,7 +24599,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 75.7
   },
@@ -24629,7 +24625,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 65.55
   },
@@ -24655,7 +24651,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.75,
    "eur_kg_protein": 75.7
   },
@@ -24856,7 +24852,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.83
   },
   {
@@ -24931,7 +24927,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 53.98
   },
   {
@@ -25032,7 +25028,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.07,
    "eur_kg_protein": 65.94
   },
@@ -25058,7 +25054,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.1
   },
   {
@@ -25083,7 +25079,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.39,
    "eur_kg_protein": 64.75
   },
@@ -25311,7 +25307,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.9,
    "eur_kg_protein": 72.24
   },
@@ -25337,7 +25333,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.9
   },
   {
@@ -25388,7 +25384,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.95,
    "eur_kg_protein": 63.16
   },
@@ -25414,7 +25410,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.95,
    "eur_kg_protein": 63.16
   },
@@ -25440,7 +25436,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.96
   },
   {
@@ -25491,35 +25487,9 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 54.99,
    "eur_kg_protein": 68.74
-  },
-  {
-   "shop": "myprotein-fr",
-   "market": "FR",
-   "kind": "whey",
-   "product": "Impact Whey Isolate",
-   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
-   "grams": 1000.0,
-   "price": 54.99,
-   "list_price": null,
-   "available": true,
-   "flavours": 6,
-   "brand": "Myprotein",
-   "seller": null,
-   "creapure": false,
-   "whey_type": "isolate",
-   "native": false,
-   "protein_100g": 82.0,
-   "unflavoured": true,
-   "sweetener_free": false,
-   "tested": true,
-   "method": "page",
-   "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
-   "eur_kg": 54.99,
-   "eur_kg_protein": 67.06
   },
   {
    "shop": "prozis-es",
@@ -25722,7 +25692,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.0
   },
   {
@@ -25747,7 +25717,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.0
   },
   {
@@ -25772,7 +25742,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.09,
    "eur_kg_protein": 67.18
   },
@@ -25798,7 +25768,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 67.32
   },
@@ -25824,7 +25794,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 78.86
   },
@@ -25850,7 +25820,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 67.32
   },
@@ -25876,7 +25846,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.2,
    "eur_kg_protein": 78.86
   },
@@ -25927,7 +25897,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.33
   },
   {
@@ -26029,7 +25999,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 74.04
   },
@@ -26055,7 +26025,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.53,
    "eur_kg_protein": 74.04
   },
@@ -26081,7 +26051,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.54
   },
   {
@@ -26106,7 +26076,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -26132,7 +26102,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 78.23
   },
@@ -26158,7 +26128,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 67.73
   },
@@ -26184,7 +26154,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.54,
    "eur_kg_protein": 78.23
   },
@@ -26236,7 +26206,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 55.55,
    "eur_kg_protein": 67.74
   },
@@ -26464,7 +26434,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 56.03,
    "eur_kg_protein": 70.04
   },
@@ -26490,7 +26460,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 56.18,
    "eur_kg_protein": 72.96
   },
@@ -26568,7 +26538,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 56.45
   },
   {
@@ -26770,7 +26740,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.05,
    "eur_kg_protein": 69.57
   },
@@ -26796,7 +26766,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 76.16
   },
@@ -26822,7 +26792,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.12,
    "eur_kg_protein": 76.16
   },
@@ -26900,7 +26870,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.13
   },
   {
@@ -26925,7 +26895,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.2,
    "eur_kg_protein": 65.75
   },
@@ -26951,7 +26921,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.28,
    "eur_kg_protein": 71.6
   },
@@ -27027,7 +26997,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.56
   },
   {
@@ -27077,7 +27047,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.69,
    "eur_kg_protein": 72.11
   },
@@ -27129,7 +27099,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.76,
    "eur_kg_protein": 68.76
   },
@@ -27283,7 +27253,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.83,
    "eur_kg_protein": 75.1
   },
@@ -27309,7 +27279,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 77.25
   },
@@ -27335,7 +27305,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.94,
    "eur_kg_protein": 77.25
   },
@@ -27361,7 +27331,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.96,
    "eur_kg_protein": 77.28
   },
@@ -27438,7 +27408,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.99,
    "eur_kg_protein": 72.49
   },
@@ -27464,7 +27434,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 57.99,
    "eur_kg_protein": 74.35
   },
@@ -27515,7 +27485,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 58.12
   },
   {
@@ -27540,7 +27510,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 58.12
   },
   {
@@ -27841,7 +27811,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 58.95,
    "eur_kg_protein": 71.89
   },
@@ -28269,7 +28239,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.82,
    "eur_kg_protein": 72.95
   },
@@ -28320,7 +28290,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.94,
    "eur_kg_protein": 79.92
   },
@@ -28523,7 +28493,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 59.99,
    "eur_kg_protein": 74.99
   },
@@ -28653,7 +28623,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 60.0
   },
   {
@@ -28703,7 +28673,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 73.66
   },
@@ -28729,7 +28699,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 85.07
   },
@@ -28755,7 +28725,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 60.4,
    "eur_kg_protein": 75.5
   },
@@ -28908,7 +28878,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.06
   },
   {
@@ -28933,7 +28903,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.29
   },
   {
@@ -28958,7 +28928,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.29,
    "eur_kg_protein": 69.65
   },
@@ -28984,7 +28954,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.45,
    "eur_kg_protein": 79.81
   },
@@ -29035,7 +29005,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.56,
    "eur_kg_protein": 73.29
   },
@@ -29112,7 +29082,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 61.86,
    "eur_kg_protein": 77.32
   },
@@ -29138,7 +29108,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.0
   },
   {
@@ -29163,7 +29133,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.0
   },
   {
@@ -29289,7 +29259,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.2,
    "eur_kg_protein": 75.85
   },
@@ -29315,7 +29285,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 76.02
   },
@@ -29341,7 +29311,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.34,
    "eur_kg_protein": 87.8
   },
@@ -29367,7 +29337,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.45,
    "eur_kg_protein": 75.24
   },
@@ -29594,7 +29564,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.48,
    "eur_kg_protein": 76.2
   },
@@ -29620,7 +29590,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.48,
    "eur_kg_protein": 88.0
   },
@@ -29646,7 +29616,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.49,
    "eur_kg_protein": 78.11
   },
@@ -29775,7 +29745,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.69
   },
   {
@@ -29800,7 +29770,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.69
   },
   {
@@ -29825,7 +29795,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.72
   },
   {
@@ -30002,7 +29972,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 62.85,
    "eur_kg_protein": 78.56
   },
@@ -30028,7 +29998,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.1
   },
   {
@@ -30078,7 +30048,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.22,
    "eur_kg_protein": 76.17
   },
@@ -30130,7 +30100,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.27,
    "eur_kg_protein": 70.3
   },
@@ -30156,7 +30126,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.3
   },
   {
@@ -30181,7 +30151,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.44,
    "eur_kg_protein": 79.3
   },
@@ -30207,7 +30177,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.67
   },
   {
@@ -30232,7 +30202,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 63.77
   },
   {
@@ -30412,7 +30382,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.08,
    "eur_kg_protein": 78.15
   },
@@ -30438,7 +30408,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.08,
    "eur_kg_protein": 78.15
   },
@@ -30539,7 +30509,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.2,
    "eur_kg_protein": 78.29
   },
@@ -30565,7 +30535,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.41
   },
   {
@@ -30590,7 +30560,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.42,
    "eur_kg_protein": 90.73
   },
@@ -30616,7 +30586,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 78.65
   },
@@ -30642,7 +30612,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.49,
    "eur_kg_protein": 90.83
   },
@@ -30718,7 +30688,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.98,
    "eur_kg_protein": 79.24
   },
@@ -30744,7 +30714,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 64.98
   },
   {
@@ -30794,7 +30764,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.31,
    "eur_kg_protein": 75.07
   },
@@ -30870,7 +30840,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.44
   },
   {
@@ -30895,7 +30865,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -30921,7 +30891,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.46,
    "eur_kg_protein": 79.83
   },
@@ -31101,7 +31071,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 65.97,
    "eur_kg_protein": 69.44
   },
@@ -31204,7 +31174,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.53,
    "eur_kg_protein": 76.47
   },
@@ -31230,7 +31200,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.53,
    "eur_kg_protein": 76.47
   },
@@ -31308,7 +31278,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 81.27
   },
@@ -31334,7 +31304,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 83.3
   },
@@ -31360,7 +31330,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 81.27
   },
@@ -31386,7 +31356,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.64,
    "eur_kg_protein": 93.86
   },
@@ -31412,7 +31382,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 66.65,
    "eur_kg_protein": 95.21
   },
@@ -31463,7 +31433,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 67.3,
    "eur_kg_protein": 84.12
   },
@@ -31817,7 +31787,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -31843,7 +31813,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 67.89,
    "eur_kg_protein": 82.79
   },
@@ -31972,7 +31942,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 68.73,
    "eur_kg_protein": 98.19
   },
@@ -31998,7 +31968,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 68.84
   },
   {
@@ -32048,7 +32018,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.11,
    "eur_kg_protein": 86.39
   },
@@ -32100,7 +32070,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.8
   },
   {
@@ -32125,7 +32095,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.8,
    "eur_kg_protein": 77.56
   },
@@ -32177,7 +32147,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.86,
    "eur_kg_protein": 84.17
   },
@@ -32228,7 +32198,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 69.98,
    "eur_kg_protein": 107.66
   },
@@ -32306,7 +32276,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 70.0
   },
   {
@@ -32382,7 +32352,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -32408,7 +32378,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 70.5,
    "eur_kg_protein": 85.98
   },
@@ -32434,7 +32404,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 70.54
   },
   {
@@ -32459,7 +32429,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 70.81,
    "eur_kg_protein": 88.51
   },
@@ -32713,7 +32683,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 71.42,
    "eur_kg_protein": 89.27
   },
@@ -32765,7 +32735,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 89.71
   },
@@ -32791,7 +32761,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 71.77,
    "eur_kg_protein": 102.53
   },
@@ -32868,7 +32838,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 71.81
   },
   {
@@ -32893,7 +32863,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 72.47,
    "eur_kg_protein": 86.27
   },
@@ -32969,7 +32939,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 72.71
   },
   {
@@ -32994,7 +32964,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 72.9
   },
   {
@@ -33019,7 +32989,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 73.1,
    "eur_kg_protein": 91.37
   },
@@ -33149,7 +33119,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 73.32,
    "eur_kg_protein": 89.41
   },
@@ -33301,7 +33271,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 74.27,
    "eur_kg_protein": 92.84
   },
@@ -33377,8 +33347,34 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 74.98
+  },
+  {
+   "shop": "myprotein-es",
+   "market": "ES",
+   "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-isolate/10530911/",
+   "grams": 1000.0,
+   "price": 74.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 5,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-20T09:35:42+00:00",
+   "eur_kg": 74.99,
+   "eur_kg_protein": 91.45
   },
   {
    "shop": "myprotein-es",
@@ -33402,9 +33398,35 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 92.58
+  },
+  {
+   "shop": "myprotein-fr",
+   "market": "FR",
+   "kind": "whey",
+   "product": "Impact Whey Isolate",
+   "url": "https://fr.myprotein.com/p/nutrition-sportive/impact-whey-isolate/10530911/",
+   "grams": 1000.0,
+   "price": 74.99,
+   "list_price": null,
+   "available": true,
+   "flavours": 5,
+   "brand": "Myprotein",
+   "seller": null,
+   "creapure": false,
+   "whey_type": "isolate",
+   "native": false,
+   "protein_100g": 82.0,
+   "unflavoured": true,
+   "sweetener_free": false,
+   "tested": true,
+   "method": "page",
+   "note": "",
+   "captured_at": "2026-12-20T09:35:42+00:00",
+   "eur_kg": 74.99,
+   "eur_kg_protein": 91.45
   },
   {
    "shop": "myprotein-fr",
@@ -33428,7 +33450,7 @@
    "tested": false,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 74.99,
    "eur_kg_protein": 92.58
   },
@@ -33454,7 +33476,7 @@
    "tested": true,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 75.0
   },
   {
@@ -33479,7 +33501,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 75.16
   },
   {
@@ -33958,7 +33980,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 76.9,
    "eur_kg_protein": 96.12
   },
@@ -33984,7 +34006,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 76.98,
    "eur_kg_protein": 91.64
   },
@@ -34264,7 +34286,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 77.99
   },
   {
@@ -34365,7 +34387,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 78.55,
    "eur_kg_protein": 98.19
   },
@@ -34391,7 +34413,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 88.67
   },
@@ -34417,7 +34439,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.8,
    "eur_kg_protein": 101.01
   },
@@ -34443,7 +34465,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 79.8
   },
   {
@@ -34620,7 +34642,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 81.39,
    "eur_kg_protein": 90.43
   },
@@ -34697,7 +34719,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 81.46,
    "eur_kg_protein": 101.82
   },
@@ -34723,7 +34745,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 81.97,
    "eur_kg_protein": 102.46
   },
@@ -34775,7 +34797,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 83.12
   },
   {
@@ -34825,7 +34847,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 83.31,
    "eur_kg_protein": 101.6
   },
@@ -34926,7 +34948,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 105.74
   },
@@ -34952,7 +34974,7 @@
    "tested": true,
    "method": "page",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 84.59,
    "eur_kg_protein": 120.84
   },
@@ -35003,7 +35025,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 85.76
   },
   {
@@ -35105,7 +35127,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 87.38
   },
   {
@@ -35308,7 +35330,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 89.8
   },
   {
@@ -35584,7 +35606,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.29
   },
   {
@@ -35635,7 +35657,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.5
   },
   {
@@ -35685,7 +35707,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 91.97
   },
   {
@@ -35735,7 +35757,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 92.71,
    "eur_kg_protein": 111.7
   },
@@ -35812,7 +35834,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 95.79
   },
   {
@@ -36141,7 +36163,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 117.82
   },
   {
@@ -36166,7 +36188,7 @@
    "tested": false,
    "method": "feed",
    "note": "",
-   "captured_at": "2026-12-19T09:27:54+00:00",
+   "captured_at": "2026-12-20T09:35:42+00:00",
    "eur_kg": 117.82
   },
   {
