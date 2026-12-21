@@ -371,3 +371,55 @@ def test_group_health_check_evaluates_targeted_sources_not_carried_over_groups(t
         collect.main(["--group", "nonexistent"])
     with pytest.raises(SystemExit):
         collect.main(["--min-ok-ratio", "nan"])
+
+
+def test_browser_fallback_does_not_bypass_robots_crawl_delay(tmp_path, monkeypatch):
+    from supps.http import Blocked
+
+    prior_ts = _fresh_ts(1)
+    src = {
+        "id": "slow-shop",
+        "name": "Slow Shop",
+        "market": "ES",
+        "url": "https://slow-shop.test",
+        "adapter": "fake_adapter",
+    }
+    previous = {
+        "generated_at": prior_ts,
+        "sources": {
+            "slow-shop": {
+                "name": "Slow Shop",
+                "market": "ES",
+                "url": src["url"],
+                "adapter": "fake_adapter",
+                "status": "ok",
+                "offers": 10,
+                "checked_at": prior_ts,
+            }
+        },
+        "offers": _make_rows("slow-shop", whey=10, captured_at=prior_ts),
+    }
+    latest_path, _ = _setup_collect_paths(tmp_path, monkeypatch, [src], previous)
+
+    browser_called = False
+
+    def _fail_browser(deadline=float("inf")):
+        nonlocal browser_called
+        browser_called = True
+        raise AssertionError("browser fallback must not run for robots.txt refusal")
+
+    monkeypatch.setattr(collect, "_browser", _fail_browser)
+
+    def _blocked_robots(s, f, now):
+        raise Blocked("robots.txt crawl-delay 600s exceeds max 30s for slow-shop.test")
+
+    _patch_adapter(monkeypatch, SimpleNamespace(BROWSER_FALLBACK=True, collect=_blocked_robots))
+
+    collect.run(only={"slow-shop"}, skip_browser=False)
+    data = json.loads(latest_path.read_text())
+    st = data["sources"]["slow-shop"]
+    assert browser_called is False
+    assert st["status"] == "blocked"
+    assert "robots.txt crawl-delay 600s" in st["error"]
+    assert st["kept_offers"] == 10
+    assert len(data["offers"]) == 10

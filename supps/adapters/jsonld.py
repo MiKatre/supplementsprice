@@ -4,13 +4,16 @@ variants, prices, availability and the nutrition table."""
 
 import gzip
 import html as htmllib
+import inspect
+import io
 import json
 import re
+from html.parser import HTMLParser
 from itertools import zip_longest
 from urllib.parse import unquote, urljoin, urlsplit
 
 from ..cache import ENRICH, enrich_whey_browser
-from ..http import Blocked
+from ..http import Blocked, ResponseTooLarge
 from ..model import Offer, Variant, group_variants
 from ..netsec import host_matches, is_http_url
 from ..normalize import (
@@ -28,14 +31,43 @@ from ..normalize import (
 )
 
 BROWSER_FALLBACK = True
-LD = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
+SITEMAP_MAX_BYTES = 25 * 1024 * 1024  # Large pharmacy sitemaps (e.g. naturitas) exceed 10 MiB.
 LOC_RX = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>", re.I)
 SITEMAP_SKIP = re.compile(r"image|blog|post|categor|page-sitemap|cms|brand|marque|video", re.I)
 SITEMAP_PROD = re.compile(r"product|produit|producto|article", re.I)
 
 
+class _JsonLdExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self._in_ld = False
+        self._buf: list[str] = []
+        self.blocks: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs):
+        if tag == "script":
+            for k, v in attrs:
+                if k.lower() == "type" and v and "application/ld+json" in v.lower():
+                    self._in_ld = True
+                    self._buf = []
+                    return
+
+    def handle_endtag(self, tag: str):
+        if tag == "script" and self._in_ld:
+            self.blocks.append("".join(self._buf))
+            self._in_ld = False
+            self._buf = []
+
+    def handle_data(self, data: str):
+        if self._in_ld:
+            self._buf.append(data)
+
+
 def _nodes(html: str):
-    for block in LD.findall(html):
+    parser = _JsonLdExtractor()
+    parser.feed(html)
+    parser.close()
+    for block in parser.blocks:
         block = re.sub(r"/\*\s*<!\[CDATA\[\s*\*/|/\*\s*\]\]>\s*\*/", "", block).strip()
         try:
             data = json.loads(block, strict=False)
@@ -196,16 +228,37 @@ def _allowed(fetch, url: str) -> bool:
     return robots.allowed(url) if robots is not None else True
 
 
+def _gunzip_bounded(content: bytes, max_bytes: int, url: str) -> str:
+    with gzip.GzipFile(fileobj=io.BytesIO(content)) as gz:
+        data = gz.read(max_bytes + 1)
+    if len(data) > max_bytes:
+        raise ResponseTooLarge(f"decompressed sitemap exceeded limit of {max_bytes} bytes for {url}")
+    return data.decode("utf-8", "ignore")
+
+
+def _accepts_kw(fn, name: str) -> bool:
+    try:
+        params = inspect.signature(fn).parameters.values()
+    except (TypeError, ValueError):
+        return False
+    return any(p.name == name or p.kind == inspect.Parameter.VAR_KEYWORD for p in params)
+
+
 def _fetch_xml(fetch, url: str) -> str:
     getter = fetch.get if hasattr(fetch, "get") else getattr(getattr(fetch, "robots", None), "get", None)
     if callable(getter):
         try:
-            resp = getter(url)
+            resp = getter(url, max_bytes=SITEMAP_MAX_BYTES) if _accepts_kw(getter, "max_bytes") else getter(url)
             resp.raise_for_status()
             content = getattr(resp, "content", None)
             if isinstance(content, (bytes, bytearray)) and content[:2] == b"\x1f\x8b":
-                return gzip.decompress(content).decode("utf-8", "ignore")
+                return _gunzip_bounded(bytes(content), SITEMAP_MAX_BYTES, url)
             return resp.text
+        except ResponseTooLarge:
+            raise
+        except Blocked as e:
+            if hasattr(fetch, "get") or "robots" in str(e) or "budget" in str(e):
+                raise
         except Exception:  # noqa: BLE001 - fall back to browser fetch if HTTP sitemap fails
             if hasattr(fetch, "get"):
                 raise
