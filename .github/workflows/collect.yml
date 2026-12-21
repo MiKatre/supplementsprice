@@ -39,16 +39,23 @@ jobs:
           sudo apt-get install -y -q xvfb >/dev/null
       - name: Collect
         id: collect
-        continue-on-error: true
         timeout-minutes: 50
         env:
           HEADED: "1"
           ONLY: ${{ inputs.only }}
           GROUP: ${{ inputs.group || (github.event.schedule == '23 3 * * *' && 'a') || (github.event.schedule == '23 4 * * *' && 'b') || (github.event.schedule == '23 5 * * *' && 'c') || '' }}
-        run: xvfb-run -a uv run python -m supps.collect --budget 42 ${ONLY:+--only "$ONLY"} ${GROUP:+--group "$GROUP"}
+          IS_SCHEDULE: ${{ github.event_name == 'schedule' && '1' || '' }}
+        run: |
+          ARGS=(--budget 42)
+          if [ -n "$ONLY" ]; then ARGS+=(--only "$ONLY"); fi
+          if [ -n "$GROUP" ]; then ARGS+=(--group "$GROUP"); fi
+          if [ -n "$IS_SCHEDULE" ]; then ARGS+=(--min-ok-ratio 0.3 --min-ok-offers 50); fi
+          xvfb-run -a uv run python -m supps.collect "${ARGS[@]}"
       - name: Build site
+        if: success()
         run: uv run python site/build.py
       - name: Keep run report and site
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: collection-${{ github.run_id }}
@@ -57,8 +64,25 @@ jobs:
             data/latest.json
             dist/
           retention-days: 14
+      - name: Summary
+        if: always()
+        run: |
+          if [ ! -f runs/report.json ]; then
+            echo "No runs/report.json produced." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          uv run python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
+          import json
+          r = json.load(open("runs/report.json"))
+          print(f"## {r['offers']} offers · {r['by_kind']}")
+          print("| source | status | offers | seconds | error |\n|---|---|---|---|---|")
+          for sid, s in r["sources"].items():
+              detail = (s.get('error') or s.get('reason') or '')[:140]
+              print(f"| {sid} | {s['status']} | {s.get('offers', s.get('kept_offers', ''))} | {s.get('seconds', '')} | {detail} |")
+          PY
       - name: Commit data
         id: commit
+        if: success()
         env:
           GROUP: ${{ inputs.group }}
         run: |
@@ -71,7 +95,7 @@ jobs:
           git push -q origin "HEAD:$GITHUB_REF_NAME"
           echo "pushed=true" >> "$GITHUB_OUTPUT"
       - name: Deploy NutriGram
-        if: steps.commit.outputs.pushed == 'true'
+        if: success() && steps.commit.outputs.pushed == 'true'
         env:
           NUTRIGRAM_BUILD_HOOK: ${{ secrets.NUTRIGRAM_BUILD_HOOK }}
         run: |
@@ -79,14 +103,3 @@ jobs:
             sha=$(git rev-parse HEAD)
             curl -fsS -X POST -H 'Content-Type: application/json' -d "{\"supps_data_commit\":\"$sha\"}" "$NUTRIGRAM_BUILD_HOOK"
           fi
-      - name: Summary
-        run: |
-          uv run python - <<'PY' >> "$GITHUB_STEP_SUMMARY"
-          import json
-          r = json.load(open("runs/report.json"))
-          print(f"## {r['offers']} offers · {r['by_kind']}")
-          print("| source | status | offers | seconds | error |\n|---|---|---|---|---|")
-          for sid, s in r["sources"].items():
-              detail = (s.get('error') or s.get('reason') or '')[:140]
-              print(f"| {sid} | {s['status']} | {s.get('offers', s.get('kept_offers', ''))} | {s.get('seconds', '')} | {detail} |")
-          PY

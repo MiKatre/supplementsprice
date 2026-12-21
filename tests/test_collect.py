@@ -281,3 +281,92 @@ def test_site_build_emits_valid_snapshot_with_partial_source(tmp_path, monkeypat
     assert snapshot["shops"]["amazon-es"]["status"] == "partial"
     assert snapshot["shops"]["amazon-es"]["kept_offers"] == 10
     assert len(snapshot["offers"]) == 10
+
+
+def test_check_health_thresholds_and_partial_skipped_accounting():
+    healthy, _ = collect.check_health({"ok": ["a", "b"], "partial": [], "failed": ["c"], "skipped": [], "offers": 120})
+    assert healthy is True
+
+    # Partial and skipped count toward total denominator
+    healthy, msg = collect.check_health(
+        {"ok": ["a"], "partial": ["p1"], "failed": [], "skipped": ["s1"], "offers": 120}
+    )
+    assert healthy is False and "ok ratio" in msg
+
+    healthy, msg = collect.check_health({"ok": ["a", "b"], "failed": [], "offers": 50}, min_sources=3)
+    assert healthy is False and "ok sources" in msg
+
+    healthy, msg = collect.check_health({"ok": ["a", "b"], "failed": [], "offers": 50}, min_offers=100)
+    assert healthy is False and "offers 50 < min 100" in msg
+
+    # Partial runs without explicit thresholds pass, with explicit thresholds enforce them
+    assert collect.check_health({"ok": ["a"], "failed": ["b", "c", "d"], "offers": 10}, partial=True)[0] is True
+    assert collect.check_health(
+        {"ok": ["a"], "failed": ["b", "c", "d"], "offers": 10}, partial=True, min_ratio=0.5
+    )[0] is False
+
+
+def test_main_returns_nonzero_when_unhealthy_and_zero_on_partial(monkeypatch):
+    monkeypatch.setattr(
+        collect,
+        "load_sources",
+        lambda: [{"id": "s1", "group": "a"}, {"id": "s2", "group": "a"}, {"id": "s3", "group": "b"}],
+    )
+    monkeypatch.setattr(
+        collect,
+        "run",
+        lambda only, skip_browser, budget: {
+            "ok": ["s1"], "partial": [], "failed": ["s2", "s3"], "skipped": [], "offers": 20,
+        },
+    )
+
+    assert collect.main([]) == 1
+    assert collect.main(["--min-ok-ratio", "0.3"]) == 0
+    assert collect.main(["--only", "s1"]) == 0
+    assert collect.main(["--group", "a"]) == 0
+    assert collect.main(["--group", "a", "--min-ok-ratio", "0.5"]) == 1
+
+
+def test_group_health_check_evaluates_targeted_sources_not_carried_over_groups(tmp_path, monkeypatch):
+    import pytest
+
+    prior_ts = _fresh_ts(1)
+    sources = [
+        {"id": "grp-a1", "name": "A1", "market": "ES", "url": "https://a1.test",
+         "adapter": "fake_adapter", "group": "a"},
+        {"id": "grp-a2", "name": "A2", "market": "ES", "url": "https://a2.test",
+         "adapter": "fake_adapter", "group": "a"},
+        {"id": "grp-b1", "name": "B1", "market": "ES", "url": "https://b1.test",
+         "adapter": "fake_adapter", "group": "b"},
+    ]
+    previous = {
+        "generated_at": prior_ts,
+        "sources": {
+            "grp-a1": {"status": "ok", "offers": 50, "checked_at": prior_ts},
+            "grp-a2": {"status": "ok", "offers": 50, "checked_at": prior_ts},
+            "grp-b1": {"status": "ok", "offers": 50, "checked_at": prior_ts},
+        },
+        "offers": (
+            _make_rows("grp-a1", whey=50, captured_at=prior_ts)
+            + _make_rows("grp-a2", whey=50, captured_at=prior_ts)
+            + _make_rows("grp-b1", whey=50, captured_at=prior_ts)
+        ),
+    }
+    _setup_collect_paths(tmp_path, monkeypatch, sources, previous)
+
+    def _boom(s, f, now):
+        raise RuntimeError("group b down")
+
+    _patch_adapter(monkeypatch, SimpleNamespace(collect=_boom))
+
+    # Group b fails completely: global report still has 2/3 ok and 150 carried offers,
+    # but targeted run scope has 0/1 ok and 0 fresh offers -> must fail!
+    assert collect.main(["--group", "b", "--min-ok-ratio", "0.3", "--min-ok-offers", "10"]) == 1
+    assert collect.main(["--group", "b"]) == 1
+
+    # Explicit min_offers=0 allows 0-offer run; NaN ratio and unknown group fail argparse cleanly
+    assert collect.check_health({"ok": [], "failed": ["b1"], "offers": 0}, partial=True, min_offers=0)[0] is True
+    with pytest.raises(SystemExit):
+        collect.main(["--group", "nonexistent"])
+    with pytest.raises(SystemExit):
+        collect.main(["--min-ok-ratio", "nan"])

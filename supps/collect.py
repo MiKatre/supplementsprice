@@ -11,7 +11,10 @@ doesn't empty the table. Each source's status lands in data/latest.json for the 
 import argparse
 import importlib
 import json
+import math
+import os
 import signal
+import sys
 import time
 import traceback
 from datetime import datetime, timezone
@@ -166,7 +169,7 @@ def run(
             attempt, src = queue[i]
             i += 1
             sid = src["id"]
-            if only and sid not in only:
+            if only is not None and sid not in only:
                 prev_offers = prev_by_shop.get(sid, [])
                 kept = filter_carried_offers(prev_offers, now, max_age_days)
                 st = _carry_untouched_status(previous, sid, prev_offers, kept)
@@ -312,6 +315,14 @@ def run(
             ensure_ascii=False, sort_keys=True,
         ) + "\n"
     )
+    targeted = {sid: v for sid, v in statuses.items() if only is None or sid in only}
+    run_scope = {
+        "offers": sum(v.get("offers", 0) for v in targeted.values() if v["status"] == "ok"),
+        "ok": sorted(s for s, v in targeted.items() if v["status"] == "ok"),
+        "partial": sorted(s for s, v in targeted.items() if v["status"] == "partial"),
+        "failed": sorted(s for s, v in targeted.items() if v["status"] in ("failed", "blocked")),
+        "skipped": sorted(s for s, v in targeted.items() if v["status"] == "skipped"),
+    }
     report = {
         "generated_at": now,
         "offers": len(offers),
@@ -319,6 +330,8 @@ def run(
         "ok": sorted(s for s, v in statuses.items() if v["status"] == "ok"),
         "partial": sorted(s for s, v in statuses.items() if v["status"] == "partial"),
         "failed": sorted(s for s, v in statuses.items() if v["status"] in ("failed", "blocked")),
+        "skipped": sorted(s for s, v in statuses.items() if v["status"] == "skipped"),
+        "run": run_scope,
         "requests": fetch.requests,
     }
     REPORT.parent.mkdir(exist_ok=True)
@@ -327,18 +340,112 @@ def run(
     return report
 
 
-def main():
+DEFAULT_MIN_OK_RATIO = 0.5
+DEFAULT_MIN_OK_OFFERS = 1
+
+
+def _resolve_threshold(cli_val, env_name: str, parse, ap: argparse.ArgumentParser, *, low=0, high=None):
+    val = cli_val
+    if val is None:
+        raw = os.environ.get(env_name, "").strip()
+        if raw:
+            try:
+                val = parse(raw)
+            except ValueError:
+                ap.error(f"invalid {env_name}={raw!r}")
+    if val is not None:
+        if (isinstance(val, float) and not math.isfinite(val)) or val < low or (high is not None and val > high):
+            ap.error(f"threshold out of range: {val!r}")
+    return val
+
+
+def check_health(
+    report: dict,
+    *,
+    partial: bool = False,
+    min_sources: int | None = None,
+    min_ratio: float | None = None,
+    min_offers: int | None = None,
+) -> tuple[bool, str]:
+    """Evaluate collector run health against configured thresholds.
+
+    Evaluates the targeted run scope (`report["run"]` when present) so carried-over
+    sources from other groups never mask failures or block recovery. Partial runs
+    (--only / --group) skip default full-catalog ratios unless explicit thresholds
+    are supplied, but still require at least one targeted source to succeed.
+    """
+    scope = report.get("run") or report
+    ok_count = len(scope.get("ok", []))
+    partial_count = len(scope.get("partial", []))
+    failed_count = len(scope.get("failed", []))
+    skipped_count = len(scope.get("skipped", []))
+    total = ok_count + partial_count + failed_count + skipped_count
+    total_offers = int(scope.get("offers", 0))
+    summary = f"{ok_count}/{total} sources ok, {total_offers} fresh offers"
+
+    has_explicit = any(v is not None for v in (min_sources, min_ratio, min_offers))
+    if partial and not has_explicit:
+        if total == 0 or ok_count > 0:
+            return True, f"partial run ({summary})"
+        return False, f"partial run yielded 0 sources ok ({summary})"
+
+    eff_ratio = DEFAULT_MIN_OK_RATIO if (min_ratio is None and not partial) else min_ratio
+    eff_offers = DEFAULT_MIN_OK_OFFERS if (min_offers is None and not partial) else min_offers
+
+    reasons = []
+    if total == 0:
+        reasons.append("0 active sources")
+    elif (
+        ok_count == 0
+        and (min_sources is None or min_sources > 0)
+        and (eff_ratio is None or eff_ratio > 0)
+        and (eff_offers is None or eff_offers > 0)
+    ):
+        reasons.append("0 sources ok")
+    if min_sources is not None and ok_count < min_sources:
+        reasons.append(f"ok sources {ok_count} < min {min_sources}")
+    if eff_ratio is not None and total > 0 and (ok_count / total) < eff_ratio:
+        reasons.append(f"ok ratio {ok_count / total:.2f} < min {eff_ratio:.2f}")
+    if eff_offers is not None and total_offers < eff_offers:
+        reasons.append(f"offers {total_offers} < min {eff_offers}")
+
+    if reasons:
+        return False, f"health check failed ({'; '.join(reasons)}; {summary})"
+    return True, summary
+
+
+def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser()
     ap.add_argument("--only", help="comma-separated source ids")
     ap.add_argument("--group", help="run the sources of one group from sources.json (a, b, c)")
     ap.add_argument("--skip-browser", action="store_true")
     ap.add_argument("--budget", type=float, default=40, help="minutes for the whole run")
-    a = ap.parse_args()
-    only = set(a.only.split(",")) if a.only else None
+    ap.add_argument("--min-ok-sources", type=int, default=None)
+    ap.add_argument("--min-ok-ratio", type=float, default=None)
+    ap.add_argument("--min-ok-offers", type=int, default=None)
+    a = ap.parse_args(argv)
+    min_sources = _resolve_threshold(a.min_ok_sources, "SUPPS_MIN_OK_SOURCES", int, ap, low=0)
+    min_ratio = _resolve_threshold(a.min_ok_ratio, "SUPPS_MIN_OK_RATIO", float, ap, low=0.0, high=1.0)
+    min_offers = _resolve_threshold(a.min_ok_offers, "SUPPS_MIN_OK_OFFERS", int, ap, low=0)
+    only = {s.strip() for s in a.only.split(",") if s.strip()} if a.only else None
     if a.group:
-        only = (only or set()) | {s["id"] for s in load_sources() if s.get("group") == a.group}
-    run(only, a.skip_browser, a.budget)
+        group_ids = {s["id"] for s in load_sources() if s.get("group") == a.group}
+        if not group_ids:
+            ap.error(f"unknown group: {a.group!r}")
+        only = (only or set()) | group_ids
+    report = run(only, a.skip_browser, a.budget)
+    healthy, message = check_health(
+        report,
+        partial=bool(a.only or a.group),
+        min_sources=min_sources,
+        min_ratio=min_ratio,
+        min_offers=min_offers,
+    )
+    if not healthy:
+        print(f"ERROR: {message}", file=sys.stderr, flush=True)
+        return 1
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
