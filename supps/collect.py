@@ -124,6 +124,7 @@ def _browser(deadline: float = float("inf")):
 
     b = Browser()
     b.deadline = deadline
+    b.robots.deadline = deadline
     return b
 
 
@@ -162,6 +163,8 @@ def run(
     fetch = Fetcher()
     browser = None
     statuses, offers = {}, []
+    elapsed_by_source: dict[str, float] = {}
+    deferred_blocked: dict[str, dict] = {}
     # Browser sources that hit a challenge get one more try at the end, in a fresh browser context:
     # these checks are often intermittent, and by then the run has spent a few minutes elsewhere.
     queue = [(1, s) for s in load_sources()]
@@ -191,11 +194,14 @@ def run(
                 continue
             if time.monotonic() > run_deadline:
                 kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
-                st = {**meta, "status": "skipped", "reason": "run time budget used up", "kept_offers": len(kept)}
-                last_ok = _last_ok(previous, sid)
-                if last_ok:
-                    st["last_ok"] = last_ok
-                statuses[sid] = st
+                if attempt == 2 and sid in deferred_blocked:
+                    statuses[sid] = {**deferred_blocked[sid], "kept_offers": len(kept)}
+                else:
+                    st = {**meta, "status": "skipped", "reason": "run time budget used up", "kept_offers": len(kept)}
+                    last_ok = _last_ok(previous, sid)
+                    if last_ok:
+                        st["last_ok"] = last_ok
+                    statuses[sid] = st
                 offers += kept
                 continue
             if attempt == 2 and browser:
@@ -212,6 +218,8 @@ def run(
             fetch.deadline = source_deadline
             if browser:
                 browser.deadline = source_deadline
+                if getattr(browser, "robots", None) is not None:
+                    browser.robots.deadline = source_deadline
             signal.signal(signal.SIGALRM, _alarm)
             signal.alarm(int(source_deadline - t0) + 90)
             try:
@@ -224,7 +232,13 @@ def run(
                     try:
                         got = mod.collect(src, fetch, now)
                     except Blocked as e:
-                        if not getattr(mod, "BROWSER_FALLBACK", False) or skip_browser:
+                        err_text = str(e)
+                        if (
+                            not getattr(mod, "BROWSER_FALLBACK", False)
+                            or skip_browser
+                            or "robots" in err_text
+                            or "budget" in err_text
+                        ):
                             raise
                         print(f"{sid:24} {e}; retrying in the browser", flush=True)
                         browser = browser or _browser(source_deadline)
@@ -237,6 +251,8 @@ def run(
                     raise RuntimeError("returned no creatine or whey offers")
                 kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
                 reason = partial_reason(rows, kept, src)
+                total_seconds = elapsed_by_source.get(sid, 0.0) + (time.monotonic() - t0)
+                elapsed_by_source[sid] = total_seconds
                 if reason:
                     offers += kept
                     statuses[sid] = {
@@ -247,7 +263,7 @@ def run(
                         "reason": reason,
                         "last_ok": _last_ok(previous, sid),
                         "checked_at": now,
-                        "seconds": round(time.monotonic() - t0, 1),
+                        "seconds": round(total_seconds, 1),
                     }
                 else:
                     offers += rows
@@ -256,31 +272,44 @@ def run(
                         "status": "ok",
                         "offers": len(rows),
                         "checked_at": now,
-                        "seconds": round(time.monotonic() - t0, 1),
+                        "seconds": round(total_seconds, 1),
                     }
             except Exception as e:  # noqa: BLE001 - one source must never stop the others
+                total_seconds = elapsed_by_source.get(sid, 0.0) + (time.monotonic() - t0)
+                elapsed_by_source[sid] = total_seconds
                 if isinstance(e, Watchdog) and browser:
                     try:
                         browser.close()
                     except Exception:  # noqa: BLE001 - it's already wedged; start a fresh one next time
                         pass
                     browser = None
-                if attempt == 1 and isinstance(e, Blocked) and src.get("browser") and "robots" not in str(e):
+                err_text = str(e)
+                prev_blocked = previous.get("sources", {}).get(sid, {}).get("status") == "blocked"
+                blocked_st = {
+                    **meta,
+                    "status": "blocked" if isinstance(e, Blocked) else "failed",
+                    "error": f"{type(e).__name__}: {e}"[:300],
+                    "last_ok": _last_ok(previous, sid),
+                    "checked_at": now,
+                    "seconds": round(total_seconds, 1),
+                }
+                if (
+                    attempt == 1
+                    and isinstance(e, Blocked)
+                    and src.get("browser")
+                    and "robots" not in err_text
+                    and "budget" not in err_text
+                    and not prev_blocked
+                    and time.monotonic() < min(source_deadline, run_deadline)
+                ):
+                    deferred_blocked[sid] = blocked_st
                     queue.append((2, src))
-                    print(f"{sid:24} blocked ({str(e)[:80]}); will retry at the end", flush=True)
+                    print(f"{sid:24} blocked ({err_text[:80]}); will retry at the end", flush=True)
                     signal.alarm(0)
                     continue
                 kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
                 offers += kept
-                statuses[sid] = {
-                    **meta,
-                    "status": "blocked" if isinstance(e, Blocked) else "failed",
-                    "error": f"{type(e).__name__}: {e}"[:300],
-                    "kept_offers": len(kept),
-                    "last_ok": _last_ok(previous, sid),
-                    "checked_at": now,
-                    "seconds": round(time.monotonic() - t0, 1),
-                }
+                statuses[sid] = {**blocked_st, "kept_offers": len(kept)}
                 if not isinstance(e, Blocked):
                     traceback.print_exc()
             signal.alarm(0)
