@@ -390,6 +390,54 @@
 "protein": null,
 "tested": false
 },
+"https://www.amazon.es/dp/B00HJVWRB8": {
+"checked": "2026-12-21",
+"protein": 92.0
+},
+"https://www.amazon.es/dp/B017UWGYVE": {
+"checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.es/dp/B074K3V51C": {
+"checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.es/dp/B07V4L31NT": {
+"checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.es/dp/B087JGQX5S": {
+"checked": "2026-12-21",
+"protein": 82.0
+},
+"https://www.amazon.es/dp/B08BHC2MJD": {
+"checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.es/dp/B0H42P8W3H": {
+"checked": "2026-12-21",
+"protein": 80.0
+},
+"https://www.amazon.fr/dp/B07ZBFCQ2X": {
+"checked": "2026-12-21",
+"protein": 90.0
+},
+"https://www.amazon.fr/dp/B0BJ7VJ2C4": {
+"checked": "2026-12-21",
+"protein": 95.8
+},
+"https://www.amazon.fr/dp/B0CDRB5MNV": {
+"checked": "2026-12-21",
+"protein": 94.0
+},
+"https://www.amazon.fr/dp/B0D45QFNRT": {
+"checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.fr/dp/B0D93F3T2M": {
+"checked": "2026-12-21",
+"protein": null
+},
 "https://www.bodyandfit.com/products/100-whey": {
 "checked": "2026-12-19",
 "net": null,
@@ -1199,9 +1247,8 @@
 "tested": false
 },
 "https://www.fitadium.com/5715-whey-hardcore-360g.html": {
-"checked": "2026-11-20",
-"protein": 78.0,
-"tested": false
+"checked": "2026-12-21",
+"protein": 78.0
 },
 "https://www.fitadium.com/5794-iso-100-whey-zero-1500g.html": {
 "checked": "2026-12-20",
@@ -1214,9 +1261,8 @@
 "tested": false
 },
 "https://www.fitadium.com/5802-whey-optimax-protein-500g.html": {
-"checked": "2026-11-20",
-"protein": 74.7,
-"tested": false
+"checked": "2026-12-21",
+"protein": 74.7
 },
 "https://www.fitadium.com/5803-whey-optimax-protein-1500g.html": {
 "checked": "2026-12-02",
@@ -1279,9 +1325,8 @@
 "tested": false
 },
 "https://www.fitadium.com/6297-iso-whey-zero-advanced-900g.html": {
-"checked": "2026-11-26",
-"protein": null,
-"tested": false
+"checked": "2026-12-21",
+"protein": null
 },
 "https://www.fitadium.com/674-100-whey-protein-5-scitec.html": {
 "checked": "2026-10-18",
