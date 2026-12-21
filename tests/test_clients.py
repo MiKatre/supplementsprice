@@ -7,7 +7,7 @@ import pytest
 
 from supps import browser as browser_mod
 from supps.adapters import amazon, jsonld
-from supps.http import USER_AGENT, Blocked, Fetcher
+from supps.http import USER_AGENT, Blocked, Fetcher, ResponseTooLarge
 
 
 def test_fetcher_live_local_http_server():
@@ -231,3 +231,50 @@ def test_jsonld_collect_keeps_valid_offers_on_partial_category_failure():
     assert len(offers) == 1
     assert offers[0].kind == "creatine"
     assert offers[0].price == 19.90
+
+
+def test_fetcher_rejects_oversized_responses():
+    class Handler(http.server.BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/robots.txt":
+                self.send_response(404)
+                self.end_headers()
+            elif self.path == "/small":
+                payload = b"ok" * 10
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+            elif self.path == "/too-big-cl":
+                payload = b"x" * 2048
+                self.send_response(200)
+                self.send_header("Content-Length", str(len(payload)))
+                self.end_headers()
+                self.wfile.write(payload)
+            elif self.path == "/too-big-stream":
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b"y" * 2048)
+
+        def log_message(self, *args):
+            pass
+
+    srv = http.server.HTTPServer(("127.0.0.1", 0), Handler)
+    port = srv.server_address[1]
+    thread = threading.Thread(target=srv.serve_forever, daemon=True)
+    thread.start()
+    f = Fetcher(delay=0, max_bytes=256)
+    try:
+        base = f"http://127.0.0.1:{port}"
+        assert f.text(f"{base}/small") == "ok" * 10
+        with pytest.raises(ResponseTooLarge):
+            f.get(f"{base}/too-big-cl")
+        with pytest.raises(ResponseTooLarge):
+            f.get(f"{base}/too-big-stream")
+        # Per-call override allows larger responses when explicitly requested.
+        assert len(f.get(f"{base}/too-big-cl", max_bytes=4096).content) == 2048
+    finally:
+        f.close()
+        srv.shutdown()
+        srv.server_close()
+

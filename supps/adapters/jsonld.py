@@ -6,6 +6,7 @@ import gzip
 import html as htmllib
 import json
 import re
+from html.parser import HTMLParser
 from itertools import zip_longest
 from urllib.parse import unquote, urljoin, urlsplit
 
@@ -27,14 +28,42 @@ from ..normalize import (
 )
 
 BROWSER_FALLBACK = True
-LD = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
 LOC_RX = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>", re.I)
 SITEMAP_SKIP = re.compile(r"image|blog|post|categor|page-sitemap|cms|brand|marque|video", re.I)
 SITEMAP_PROD = re.compile(r"product|produit|producto|article", re.I)
 
 
+class _JsonLdExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=False)
+        self._in_ld = False
+        self._buf: list[str] = []
+        self.blocks: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs):
+        if tag == "script":
+            for k, v in attrs:
+                if k.lower() == "type" and v and "application/ld+json" in v.lower():
+                    self._in_ld = True
+                    self._buf = []
+                    return
+
+    def handle_endtag(self, tag: str):
+        if tag == "script" and self._in_ld:
+            self.blocks.append("".join(self._buf))
+            self._in_ld = False
+            self._buf = []
+
+    def handle_data(self, data: str):
+        if self._in_ld:
+            self._buf.append(data)
+
+
 def _nodes(html: str):
-    for block in LD.findall(html):
+    parser = _JsonLdExtractor()
+    parser.feed(html)
+    parser.close()
+    for block in parser.blocks:
         block = re.sub(r"/\*\s*<!\[CDATA\[\s*\*/|/\*\s*\]\]>\s*\*/", "", block).strip()
         try:
             data = json.loads(block, strict=False)

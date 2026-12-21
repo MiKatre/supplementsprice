@@ -1,7 +1,7 @@
 import pytest
 
 from supps.model import Variant, group_variants
-from supps.normalize import classify, is_sample, net_weight, parse_grams, protein_per_100g, whey_type
+from supps.normalize import classify, clean, is_sample, net_weight, parse_grams, protein_per_100g, whey_type
 
 
 @pytest.mark.parametrize(
@@ -288,3 +288,36 @@ def test_collect_carryover_drops_excluded_offers(tmp_path, monkeypatch):
     collect.run()
     out = json.loads((tmp_path / "data" / "latest.json").read_text())
     assert [o["product"] for o in out["offers"]] == ["Créatine Creapure 500g", "Designer Protein Extra Creamy"]
+
+
+def test_clean_strips_scripts_styles_preserves_block_newlines_and_unescapes():
+    raw = (
+        "<html><head><style>body { color: red; }</style>"
+        "<script>var protein = '99 g';</script></head>"
+        "<body><h1>Whey&nbsp;Isolate</h1>"
+        "<div><p>Valeurs &amp; nutrition</p>"
+        "<table><tr><td>Pour 100 g</td><td>Par dose (30 g)</td></tr>"
+        "<tr><td>Prot&eacute;ines</td><td>82 g</td></tr></table>"
+        "<br/>Fin<!-- hidden -->texto</div></body></html>"
+    )
+    cleaned = clean(raw)
+    assert "color: red" not in cleaned
+    assert "99 g" not in cleaned
+    assert "hidden" not in cleaned
+    assert "Whey Isolate" in cleaned
+    assert "Valeurs & nutrition" in cleaned
+    assert "Protéines" in cleaned
+    assert "\n" in cleaned
+    assert "Fin texto" in cleaned
+    assert protein_per_100g(raw) == 82.0
+
+
+def test_clean_linear_time_on_unclosed_script_and_style_tags():
+    import time
+
+    t0 = time.perf_counter()
+    assert clean("<script>" * 10000) == ""
+    assert clean("<style>" * 10000) == ""
+    elapsed = time.perf_counter() - t0
+    assert elapsed < 0.25, f"clean() took too long on unclosed tags: {elapsed:.3f}s"
+

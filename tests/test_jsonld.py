@@ -260,3 +260,35 @@ def test_sources_json_includes_onboarded_retailers():
     # Large pharmacy/multi-category sitemaps must filter to nutrition/product sub-sitemaps.
     for sid in ("promofarma", "docmorris-fr", "naturitas"):
         assert by_id[sid].get("sitemap_filter")
+
+
+def test_variants_from_handles_charset_type_cdata_and_ignores_non_jsonld_scripts():
+    html = """<!doctype html><html><head>
+    <script type="text/javascript">window.foo = '<script type="application/ld+json">{}</script>';</script>
+    <script type="application/ld+json; charset=utf-8">
+    /* <![CDATA[ */
+    {
+      "@type": "Product",
+      "name": "Creatine Monohydrate 500 g",
+      "offers": {"@type": "Offer", "price": "18.50", "availability": "https://schema.org/InStock"}
+    }
+    /* ]]> */
+    </script>
+    </head><body></body></html>"""
+    name, variants = jsonld.variants_from(html)
+    assert name == "Creatine Monohydrate 500 g"
+    assert len(variants) == 1
+    assert variants[0].grams == 500.0
+    assert variants[0].price == 18.50
+
+
+def test_variants_from_linear_time_on_unclosed_jsonld_script_tags():
+    import time
+
+    t0 = time.perf_counter()
+    name, variants = jsonld.variants_from('<script type="application/ld+json">' * 5000)
+    elapsed = time.perf_counter() - t0
+    assert name == ""
+    assert variants == []
+    assert elapsed < 0.25, f"variants_from() took too long on unclosed tags: {elapsed:.3f}s"
+
