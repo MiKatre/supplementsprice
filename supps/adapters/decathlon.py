@@ -13,6 +13,7 @@ from ..normalize import (
     is_creapure,
     is_native,
     parse_grams,
+    safe_http_url,
     whey_type,
 )
 
@@ -58,6 +59,9 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
 
 
 def _card(src, c, now) -> Offer | None:
+    url = safe_http_url(c.get("href", "").split("?")[0])
+    if not url:
+        return None
     title = " ".join(c["title"].split())
     brand = c["brand"].replace(" picture", "").strip()
     name = title[len(brand):].strip(" -") if brand and title.upper().startswith(brand.upper()) else title
@@ -77,7 +81,7 @@ def _card(src, c, now) -> Offer | None:
         market=src["market"],
         kind=kind,
         product=name or title,
-        url=c["href"].split("?")[0],
+        url=url,
         grams=grams,
         price=price,
         list_price=_eur(lst.group(1)) if lst and _eur(lst.group(1)) > price else None,

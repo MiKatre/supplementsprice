@@ -7,6 +7,20 @@ and the offer is either dropped (no size) or shown without the derived number (n
 import html
 import re
 import unicodedata
+from urllib.parse import urlsplit
+
+
+def safe_http_url(url: str | None) -> str | None:
+    """Return a stripped URL only when its scheme is http or https with a network location."""
+    if not isinstance(url, str):
+        return None
+    u = url.strip()
+    if not u:
+        return None
+    parsed = urlsplit(u)
+    if parsed.scheme.lower() in ("http", "https") and parsed.netloc:
+        return u
+    return None
 
 CREATINE = re.compile(r"cr[eé]atin", re.I)
 # Creatine products that aren't plain powder, or blends where creatine isn't the point.

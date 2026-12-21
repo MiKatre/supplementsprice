@@ -146,6 +146,15 @@ const n2 = new Intl.NumberFormat('es-ES', { minimumFractionDigits: 2, maximumFra
 const n0 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
 const size = g => g >= 1000 ? `${n2.format(g / 1000).replace(/,?0+$/, '')} kg` : `${Math.round(g)} g`;
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const safeHttpUrl = u => {
+  if (typeof u !== 'string' || !u.trim()) return null;
+  try {
+    const parsed = new URL(u.trim());
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.href : null;
+  } catch {
+    return null;
+  }
+};
 const day = iso => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 let latestDay = DATA.generated_at.slice(0, 10);
 
@@ -254,8 +263,12 @@ function render() {
     const note = r.note ? `<span class="stale">${esc(r.note)}</span>` : '';
     const how = { feed: 'Auto', page: 'Auto', browser: 'Auto (browser)', reviewed: 'Checked by hand' }[r.method] || '';
     const sizes = !state.allsizes && r.sizes > 1 ? `<small>${r.sizes} sizes</small>` : '';
+    const offerUrl = safeHttpUrl(r.url);
+    const prodLink = offerUrl
+      ? `<a href="${esc(offerUrl)}" target="_blank" rel="noopener noreferrer">${esc(r.product)}</a>`
+      : `<span>${esc(r.product)}</span>`;
     return `<tr class="${r[m] === best && r.available !== false ? 'best' : ''} ${r.available === false ? 'out' : ''}">
-      <td class="prod"><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.product)}</a>
+      <td class="prod">${prodLink}
         <div class="meta">${chips.join('')}${brand}${flav}${stale}${note}${r.available === false ? '<span class="stale">out of stock</span>' : ''}</div></td>
       <td class="shop">${esc(r.shopName)}<small>${r.seller ? 'via ' + esc(r.seller) + ' · ' : ''}${how}</small></td>
       <td class="num size">${size(r.grams)}${sizes}</td>
@@ -283,7 +296,11 @@ function renderSources() {
     const label = { ok: `${s.offers} offers`, partial: 'partial', blocked: 'blocked us', failed: 'failed', paused: 'paused', skipped: 'not run', reviewed: 'checked by hand' }[s.status] || s.status;
     const kept = s.status !== 'ok' && s.kept_offers ? `, showing ${s.kept_offers} older` : '';
     const lastOk = s.status !== 'ok' && s.last_ok ? `, last ok ${day(s.last_ok)}` : '';
-    return `<span><i class="dot ${s.status}"></i><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="dim">${s.market} · ${label}${kept}${lastOk}</span></span>`;
+    const shopUrl = safeHttpUrl(s.url);
+    const shopHtml = shopUrl
+      ? `<a href="${esc(shopUrl)}" target="_blank" rel="noopener noreferrer">${esc(s.name)}</a>`
+      : `<span>${esc(s.name)}</span>`;
+    return `<span><i class="dot ${s.status}"></i>${shopHtml} <span class="dim">${s.market} · ${label}${kept}${lastOk}</span></span>`;
   }).join('');
 }
 

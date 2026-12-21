@@ -11,6 +11,7 @@ from ..normalize import (
     is_native,
     parse_grams,
     protein_per_100g,
+    safe_http_url,
     whey_type,
 )
 
@@ -42,6 +43,9 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
 
 
 def _product(src, api, fetch, p, now) -> list[Offer]:
+    url = safe_http_url(p.get("permalink"))
+    if not url:
+        return []
     title = clean(p["name"])
     cats = " ".join(c.get("name", "") for c in p.get("categories", []))
     kind = classify(title, cats)
@@ -83,7 +87,7 @@ def _product(src, api, fetch, p, now) -> list[Offer]:
                 market=src["market"],
                 kind=kind,
                 product=title,
-                url=p["permalink"],
+                url=url,
                 grams=grams,
                 price=s["price"],
                 list_price=s["list_price"],
