@@ -123,3 +123,137 @@ def test_aggregate_offer_sizes():
         {"@type": "Offer", "price": "89.90", "name": "1816 g", "availability": "InStock"}]}}</script>"""
     name, vs = variants_from(page)
     assert [(v.grams, v.price) for v in vs] == [(None, 30.9), (1816, 89.9)]
+
+
+@pytest.mark.parametrize(
+    "title, kind",
+    [
+        ("Applied Nutrition Creatine Chews, 90 Gommes à Mâcher, Orange Burst", None),
+        ("Creatine Chewables 60 tabs", None),
+        ("Creatina Magna Power 100 gr VITOBEST", None),
+        ("Creatine Xplode Powder (500g)", None),
+        ("HYDRAZERO CREATINE 225g - Bebida hipotónica", None),
+        ("Creatine Water", None),
+        ("Platinum Creatine Plus - 350g", None),
+        ("Clear Protein 100% Plant Protein Isolate", None),
+        ("VITOBEST Milk Protein Isolate 80 - 2Kg Vainilla", None),
+        ("Grass-Fed Impact Milk Protein Isolate", None),
+        ("BIOFAIR NUTRITION Protéine de lait bio Cacao | 500g", None),
+        ("Whey Native Protimuscle®", None),
+        ("Whey Choco Butter 400 g NutChoc", None),
+        ("Whey Choco", None),
+        # Positive controls
+        ("Créatine Monohydrate Creapure® 500g", "creatine"),
+        ("WEIDER Premium Creatina 100% Creapure - Watermelon", "creatine"),
+        ("MASMUSCULO Isolate 90 CFM - 500 g Peanut Butter Cups", "whey"),
+        ("Whey Isolate 1kg Salted Butter Caramel", "whey"),
+        ("Pure Whey Choco 1kg", "whey"),
+        ("DYMATIZE Whey Hydrolysée | Iso-100 Hydrolyzed (2264g) | Chocolate Peanut Butter", "whey"),
+        ("LIFE PRO WHEY CHOCO MONKY 1KG", "whey"),
+        ("DECATHLON Proteína Whey Chocolate 900 g", "whey"),
+        ("Impact Whey Isolate Milkshake", "whey"),
+        ("OPTIMUM NUTRITION Platinum Hydrowhey - Chocolat au Lait 1600g", "whey"),
+    ],
+)
+def test_classify_format_filters(title, kind):
+    assert classify(title) == kind
+
+
+def test_site_build_filters_leaked_offers_and_recounts_shops(tmp_path, monkeypatch):
+    import importlib.util
+    import json
+    from pathlib import Path
+
+    build_path = Path(__file__).resolve().parent.parent / "site" / "build.py"
+    spec = importlib.util.spec_from_file_location("site_build", build_path)
+    site_build = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(site_build)
+
+    (tmp_path / "data").mkdir()
+    (tmp_path / "site").mkdir()
+    (tmp_path / "sources.json").write_text(json.dumps({"sources": []}))
+    (tmp_path / "site" / "template.html").write_text('<div class="wrap">__DATA__</div>')
+    latest = {
+        "generated_at": "2026-01-01T00:00:00+00:00",
+        "sources": {
+            "s1": {"name": "Shop 1", "market": "ES", "url": "https://s1.test", "status": "ok", "offers": 4},
+            "s2": {"name": "Shop 2", "market": "ES", "url": "https://s2.test", "status": "blocked", "kept_offers": 2},
+        },
+        "offers": [
+            {"shop": "s1", "market": "ES", "kind": "creatine", "product": "Creatina Monohidrato 500g",
+             "url": "https://s1.test/c1", "grams": 500, "price": 15.0, "available": True, "eur_kg": 30.0},
+            {"shop": "s1", "market": "ES", "kind": "creatine", "product": "Platinum Creatine Plus (350g)",
+             "url": "https://s1.test/c2", "grams": 350, "price": 20.0, "available": True, "eur_kg": 57.1},
+            {"shop": "s1", "market": "ES", "kind": "whey", "product": "Whey Native Protimuscle®",
+             "url": "https://s1.test/w1", "grams": 1000, "price": 40.0, "available": True, "eur_kg": 40.0},
+            {"shop": "s1", "market": "ES", "kind": "whey", "product": "Clear Protein",
+             "url": "https://s1.test/w2", "grams": 500, "price": 25.0, "available": True, "eur_kg": 50.0},
+            {"shop": "s2", "market": "ES", "kind": "whey", "product": "Whey Choco",
+             "url": "https://s2.test/w3", "grams": 400, "price": 15.0, "available": True, "eur_kg": 37.5},
+            {"shop": "s2", "market": "ES", "kind": "creatine", "product": "Creatina Creapure 500g",
+             "url": "https://s2.test/c3", "grams": 500, "price": 18.0, "available": True, "eur_kg": 36.0},
+        ],
+    }
+    (tmp_path / "data" / "latest.json").write_text(json.dumps(latest))
+    monkeypatch.setattr(site_build, "ROOT", tmp_path)
+
+    site_build.build()
+    exported = json.loads((tmp_path / "data" / "site.json").read_text())
+    assert [o["product"] for o in exported["offers"]] == [
+        "Creatina Monohidrato 500g",
+        "Clear Protein",
+        "Creatina Creapure 500g",
+    ]
+    assert exported["shops"]["s1"]["offers"] == 2
+    assert exported["shops"]["s2"]["kept_offers"] == 1
+
+
+def test_collect_carryover_drops_excluded_offers(tmp_path, monkeypatch):
+    import json
+    from datetime import datetime, timezone
+
+    from supps import collect
+
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "history").mkdir()
+    (tmp_path / "runs").mkdir()
+    (tmp_path / "reviewed").mkdir()
+    (tmp_path / "sources.json").write_text(
+        json.dumps({"sources": [{"id": "s1", "name": "S1", "market": "ES", "url": "https://s1.test",
+                                 "adapter": "shopify", "paused": "simulated"}]})
+    )
+    fresh_ts = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
+    prev = {
+        "generated_at": fresh_ts,
+        "sources": {},
+        "offers": [
+            {"shop": "s1", "market": "ES", "kind": "creatine", "product": "Creatine Water",
+             "url": "https://s1.test/bad1", "grams": 300, "price": 15.0, "available": True,
+             "captured_at": fresh_ts, "eur_kg": 50.0},
+            {"shop": "s1", "market": "ES", "kind": "whey", "product": "Designer Protein Extra Creamy",
+             "url": "https://s1.test/ok1", "grams": 1000, "price": 35.0, "available": True,
+             "captured_at": fresh_ts, "eur_kg": 35.0},
+        ],
+    }
+    manual = {
+        "offers": [
+            {"shop": "m1", "market": "FR", "kind": "whey", "product": "Whey Choco",
+             "url": "https://m1.test/bad2", "grams": 400, "price": 12.0, "available": True, "eur_kg": 30.0},
+            {"shop": "m1", "market": "FR", "kind": "creatine", "product": "Créatine Creapure 500g",
+             "url": "https://m1.test/ok2", "grams": 500, "price": 20.0, "available": True, "eur_kg": 40.0},
+        ]
+    }
+    (tmp_path / "data" / "latest.json").write_text(json.dumps(prev))
+    (tmp_path / "reviewed" / "manual.json").write_text(json.dumps(manual))
+
+    monkeypatch.setattr(collect, "ROOT", tmp_path)
+    monkeypatch.setattr(collect, "SOURCES", tmp_path / "sources.json")
+    monkeypatch.setattr(collect, "LATEST", tmp_path / "data" / "latest.json")
+    monkeypatch.setattr(collect, "HISTORY", tmp_path / "data" / "history")
+    monkeypatch.setattr(collect, "REVIEWED", tmp_path / "reviewed" / "manual.json")
+    monkeypatch.setattr(collect, "REPORT", tmp_path / "runs" / "report.json")
+    monkeypatch.setattr(collect.ENRICH, "save", lambda: None)
+
+    collect.run()
+    out = json.loads((tmp_path / "data" / "latest.json").read_text())
+    assert [o["product"] for o in out["offers"]] == ["Créatine Creapure 500g", "Designer Protein Extra Creamy"]

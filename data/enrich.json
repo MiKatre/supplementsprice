@@ -176,6 +176,11 @@
 "protein": 73.0,
 "tested": false
 },
+"https://fr.myprotein.com/p/nutrition-sportive/the-whey/11353515/": {
+"checked": "2026-12-21",
+"protein": 77.0,
+"tested": true
+},
 "https://fr.myprotein.com/p/nutrition-sportive/whey-proteine-hydrolysee/10529805/": {
 "checked": "2026-11-26",
 "protein": 78.0,
@@ -2383,19 +2388,19 @@
 "tested": false
 },
 "https://www.toutelanutrition.com/products/100-whey-gold-isolate": {
-"checked": "2026-11-20",
+"checked": "2026-12-21",
 "net": null,
-"protein": null,
+"protein": 83.3,
 "tested": false
 },
 "https://www.toutelanutrition.com/products/100-whey-gold-standard": {
-"checked": "2026-11-20",
+"checked": "2026-12-21",
 "net": null,
 "protein": null,
 "tested": false
 },
 "https://www.toutelanutrition.com/products/clear-protein": {
-"checked": "2026-11-20",
+"checked": "2026-12-21",
 "net": null,
 "protein": null,
 "tested": false
@@ -2473,9 +2478,9 @@
 "tested": false
 },
 "https://www.toutelanutrition.com/products/snickers-protein-powder": {
-"checked": "2026-11-20",
-"net": null,
-"protein": null,
+"checked": "2026-12-21",
+"net": 875.0,
+"protein": 57.1,
 "tested": false
 },
 "https://www.toutelanutrition.com/products/whey-ht": {
