@@ -117,7 +117,7 @@ def _product(src, browser, url, now) -> list[Offer]:
                 protein_100g=protein,
                 unflavoured=any(FLAVOURLESS.search(lbl) for lbl in s["labels"]),
                 sweetener_free=bool(SWEETENER_FREE.search(title)),
-                tested=bool(TESTED.search(text)),
+                tested=bool(TESTED.search(f"{title} {browser.page.title()}")),
                 method="browser",
                 captured_at=now,
             )

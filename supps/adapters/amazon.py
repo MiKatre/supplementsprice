@@ -7,7 +7,7 @@ from urllib.parse import quote
 from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
 from ..model import Offer
-from ..normalize import FLAVOURLESS, classify, is_creapure, is_native, parse_grams, whey_type
+from ..normalize import FLAVOURLESS, TESTED, classify, is_creapure, is_native, parse_grams, whey_type
 
 SORRY_TITLES = re.compile(r"lo sentimos|toutes nos excuses|sorry! something went wrong", re.I)
 
@@ -91,6 +91,7 @@ def _card(src, c, now) -> Offer | None:
         whey_type=whey_type(title) if kind == "whey" else None,
         native=kind == "whey" and is_native(title),
         unflavoured=bool(FLAVOURLESS.search(title)),
+        tested=bool(TESTED.search(title)),
         method="browser",
         note="sponsored result" if c.get("sponsored") else "",
         captured_at=now,

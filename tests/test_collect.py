@@ -85,6 +85,7 @@ def _setup_collect_paths(tmp_path, monkeypatch, sources, previous):
     monkeypatch.setattr(collect, "REPORT", report_path)
     monkeypatch.setattr(collect, "Fetcher", _DummyFetcher)
     monkeypatch.setattr(collect.ENRICH, "save", lambda: None)
+    monkeypatch.setattr(collect, "sync_registry", lambda **kw: {"fetched_at": "2026-12-20", "entries": []})
     return latest_path, report_path
 
 

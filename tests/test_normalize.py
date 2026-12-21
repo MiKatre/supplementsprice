@@ -270,6 +270,7 @@ def test_collect_carryover_drops_excluded_offers(tmp_path, monkeypatch):
     monkeypatch.setattr(collect, "REVIEWED", tmp_path / "reviewed" / "manual.json")
     monkeypatch.setattr(collect, "REPORT", tmp_path / "runs" / "report.json")
     monkeypatch.setattr(collect.ENRICH, "save", lambda: None)
+    monkeypatch.setattr(collect, "sync_registry", lambda **kw: {"fetched_at": "2026-12-20", "entries": []})
 
     collect.run()
     out = json.loads((tmp_path / "data" / "latest.json").read_text())

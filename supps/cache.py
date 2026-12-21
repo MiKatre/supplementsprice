@@ -41,7 +41,7 @@ def enrich_whey_browser(
 ):
     """Incrementally enrich whey offers via a Playwright browser with ENRICH caching and a per-run budget."""
     from .http import Blocked
-    from .normalize import TESTED, protein_per_100g
+    from .normalize import protein_per_100g
 
     store = cache if cache is not None else ENRICH
     fetched = 0
@@ -63,7 +63,6 @@ def enrich_whey_browser(
                 continue
             except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
                 continue
-            facts = store.put(o.url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
+            facts = store.put(o.url, protein=protein_per_100g(text))
         if facts is not None:
             o.protein_100g = facts.get("protein")
-            o.tested = o.tested or facts.get("tested", False)

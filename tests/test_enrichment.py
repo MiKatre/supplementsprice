@@ -278,7 +278,7 @@ def test_decathlon_cached_budgeted_enrichment_and_blocked(tmp_path, monkeypatch)
     assert by_url[mkt1_url].protein_100g == 79.0
     assert by_url[mkt2_url].protein_100g is None
     assert by_url[cached_url].protein_100g == 81.0
-    assert by_url[cached_url].tested is True
+    assert by_url[cached_url].tested is False
 
     cache2 = Enrich(tmp_path / "enrich2.json")
     cache2.put(cached_url, protein=81.0, tested=False)

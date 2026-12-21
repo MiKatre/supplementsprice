@@ -23,10 +23,12 @@ from pathlib import Path
 from .cache import ENRICH
 from .http import Blocked, Fetcher
 from .normalize import valid_offer
+from .registry import enrich_offers, sync_registry
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.json"
 LATEST = ROOT / "data" / "latest.json"
+REGISTRY = ROOT / "data" / "registry.json"
 HISTORY = ROOT / "data" / "history"
 REVIEWED = ROOT / "reviewed" / "manual.json"
 REPORT = ROOT / "runs" / "report.json"
@@ -302,6 +304,8 @@ def run(
 
     offers = [o for o in offers if valid_offer(o)]
     offers = dedupe(offers)
+    registry = sync_registry(path=REGISTRY)
+    enrich_offers(offers, registry)
     offers.sort(key=lambda o: (o["kind"], o["eur_kg"]))
     data = {"generated_at": now, "sources": statuses, "offers": offers}
     LATEST.parent.mkdir(parents=True, exist_ok=True)

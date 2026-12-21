@@ -8,6 +8,7 @@ from ..model import Offer
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
+    TESTED,
     classify,
     is_creapure,
     is_native,
@@ -88,6 +89,7 @@ def _card(src, c, now) -> Offer | None:
         native=kind == "whey" and is_native(title),
         unflavoured=bool(FLAVOURLESS.search(title)),
         sweetener_free=bool(SWEETENER_FREE.search(title)),
+        tested=bool(TESTED.search(f"{title} {text}")),
         method="browser",
         captured_at=now,
     )

@@ -103,6 +103,7 @@ def test_run_applies_ttl_across_blocked_failed_paused_skipped_and_partial_branch
     monkeypatch.setattr(collect, "REVIEWED", tmp_path / "reviewed" / "manual.json")
     monkeypatch.setattr(collect, "REPORT", tmp_path / "runs" / "report.json")
     monkeypatch.setattr(collect.ENRICH, "save", lambda: None)
+    monkeypatch.setattr(collect, "sync_registry", lambda **kw: {"fetched_at": "2026-12-20", "entries": []})
 
     class FakeFetcher:
         requests = 0

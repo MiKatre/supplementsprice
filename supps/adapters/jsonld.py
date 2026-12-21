@@ -231,6 +231,19 @@ def _brand(html: str) -> str | None:
     return None
 
 
+def _description(html: str) -> str:
+    """Product description from JSON-LD or meta tags, excluding site navigation and footer HTML."""
+    for n in _nodes(html):
+        if _types(n) & {"Product", "ProductGroup"}:
+            desc = n.get("description")
+            if isinstance(desc, str) and desc.strip():
+                return clean(desc)
+    meta = {}
+    for k, v in META.findall(html):
+        meta.setdefault(k.lower(), v)
+    return clean(meta.get("og:description") or meta.get("description") or "")
+
+
 def _product(src, url, html, now, tested_cat=False, fetch=None, defer_render: bool = False) -> list[Offer]:
     name, variants = variants_from(html, re.compile(src["sku_grams"]) if src.get("sku_grams") else None)
     name = re.split(r"\s+[|→]\s+|\s+-\s+(?:Nutritienda|Fitadium|Prozis)\b", name)[0]
@@ -244,8 +257,9 @@ def _product(src, url, html, now, tested_cat=False, fetch=None, defer_render: bo
     if not grouped:
         return []
     text = clean(html)
+    description = _description(html)
     protein = None
-    tested = tested_cat or bool(TESTED.search(text))
+    tested_claim = tested_cat or bool(TESTED.search(f"{name} {description}"))
     if kind == "whey":
         facts = ENRICH.get(url)
         if facts is None:
@@ -261,13 +275,11 @@ def _product(src, url, html, now, tested_cat=False, fetch=None, defer_render: bo
                         rendered_text = None
                     if rendered_text is not None:
                         protein = protein_per_100g(rendered_text)
-                        tested = tested or bool(TESTED.search(rendered_text))
-                        facts = ENRICH.put(url, protein=protein, tested=tested)
+                        facts = ENRICH.put(url, protein=protein)
             else:
-                facts = ENRICH.put(url, protein=protein, tested=tested)
+                facts = ENRICH.put(url, protein=protein)
         if facts is not None:
             protein = facts.get("protein")
-            tested = tested or facts.get("tested", False)
     out = []
     for grams, s in grouped.items():
         out.append(
@@ -289,7 +301,7 @@ def _product(src, url, html, now, tested_cat=False, fetch=None, defer_render: bo
                 protein_100g=protein,
                 unflavoured=any(FLAVOURLESS.search(lbl) for lbl in s["labels"]),
                 sweetener_free=bool(SWEETENER_FREE.search(name)),
-                tested=tested,
+                tested=tested_claim,
                 method="page",
                 captured_at=now,
             )
