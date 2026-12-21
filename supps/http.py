@@ -1,6 +1,8 @@
 """Polite HTTP: identified User-Agent, robots.txt, per-host spacing, stop on refusal."""
 
+import math
 import re
+import threading
 import time
 from urllib.parse import urlsplit
 
@@ -21,6 +23,42 @@ class Blocked(Exception):
     """The shop refused us (401/403/429, challenge page, robots). Stop that source for this run."""
 
 
+class _ScopedFetcher:
+    """Per-source view over a shared Fetcher with an isolated deadline."""
+
+    def __init__(self, parent: "Fetcher", deadline: float):
+        self._parent = parent
+        self.deadline = deadline
+
+    def close(self):
+        pass
+
+    def robots(self, url: str) -> Protego | None:
+        return self._parent.robots(url, deadline=self.deadline)
+
+    def sitemaps(self, url: str) -> list[str]:
+        return self._parent.sitemaps(url, deadline=self.deadline)
+
+    def allowed(self, url: str) -> bool:
+        return self._parent.allowed(url, deadline=self.deadline)
+
+    def get(self, url: str, **kw) -> httpx.Response:
+        return self._parent.get(url, deadline=self.deadline, **kw)
+
+    def json(self, url: str, **kw):
+        r = self.get(url, **kw)
+        r.raise_for_status()
+        return r.json()
+
+    def text(self, url: str, **kw) -> str:
+        r = self.get(url, **kw)
+        r.raise_for_status()
+        return r.text
+
+    def __getattr__(self, name: str):
+        return getattr(self._parent, name)
+
+
 class Fetcher:
     def __init__(self, delay: float = 1.5, timeout: float = 25, max_requests: int = 5000):
         self.client = httpx.Client(
@@ -29,65 +67,139 @@ class Fetcher:
             follow_redirects=True,
         )
         self.delay = delay
+        self.timeout = timeout
         self.max_requests = max_requests
         self.requests = 0
+        self._lock = threading.Lock()
+        self._host_locks: dict[str, threading.Lock] = {}
         self._robots: dict[str, Protego | None] = {}
         self._sitemaps: dict[str, list[str]] = {}
         self._last: dict[str, float] = {}
-        self.deadline = float("inf")  # set per source by the collector
+        self.deadline = float("inf")  # fallback deadline when used directly without for_source()
+
+    def for_source(self, deadline: float) -> _ScopedFetcher:
+        return _ScopedFetcher(self, deadline)
 
     def close(self):
         self.client.close()
 
-    def robots(self, url: str) -> Protego | None:
-        base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
-        if base not in self._robots:
+    def _host_lock(self, host: str) -> threading.Lock:
+        key = host.lower()
+        with self._lock:
+            lock = self._host_locks.get(key)
+            if lock is None:
+                lock = threading.Lock()
+                self._host_locks[key] = lock
+            return lock
+
+    def _effective_timeout(self, deadline: float, kw: dict) -> dict:
+        if not math.isfinite(deadline):
+            return kw
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise Blocked("time budget for this source exhausted")
+        out = dict(kw)
+        base = out.get("timeout", self.timeout)
+        if isinstance(base, (int, float)):
+            out["timeout"] = min(base, remaining)
+        return out
+
+    def robots(self, url: str, *, deadline: float | None = None) -> Protego | None:
+        eff_deadline = self.deadline if deadline is None else deadline
+        parts = urlsplit(url)
+        base = f"{parts.scheme}://{parts.netloc}"
+        with self._lock:
+            if base in self._robots:
+                return self._robots[base]
+        with self._host_lock(parts.netloc):
+            with self._lock:
+                if base in self._robots:
+                    return self._robots[base]
+            call_kw = self._effective_timeout(eff_deadline, {})
             try:
-                r = self.client.get(base + "/robots.txt")
-                self._robots[base] = Protego.parse(r.text) if r.status_code == 200 else None
+                r = self.client.get(base + "/robots.txt", **call_kw)
+                rp = Protego.parse(r.text) if r.status_code == 200 else None
+            except httpx.TimeoutException:
+                if time.monotonic() >= eff_deadline:
+                    raise Blocked("time budget for this source exhausted") from None
+                rp = None
             except httpx.HTTPError:
-                self._robots[base] = None
-        return self._robots[base]
+                rp = None
+            with self._lock:
+                self._robots[base] = rp
+            return rp
 
-    def sitemaps(self, url: str) -> list[str]:
-        base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
-        if base not in self._sitemaps:
-            rp = self.robots(url)
-            self._sitemaps[base] = list(rp.sitemaps) if rp else []
-        return list(self._sitemaps[base])
+    def sitemaps(self, url: str, *, deadline: float | None = None) -> list[str]:
+        parts = urlsplit(url)
+        base = f"{parts.scheme}://{parts.netloc}"
+        with self._lock:
+            cached = self._sitemaps.get(base)
+            if cached is not None:
+                return list(cached)
+        rp = self.robots(url, deadline=deadline)
+        found = list(rp.sitemaps) if rp else []
+        with self._lock:
+            self._sitemaps.setdefault(base, found)
+            return list(self._sitemaps[base])
 
-    def allowed(self, url: str) -> bool:
-        rp = self.robots(url)
+    def allowed(self, url: str, *, deadline: float | None = None) -> bool:
+        rp = self.robots(url, deadline=deadline)
         return rp is None or rp.can_fetch(url, ROBOTS_AGENT)
 
-    def _wait(self, url: str):
-        host = urlsplit(url).netloc
-        rp = self.robots(url)
-        delay = max(self.delay, (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0)
-        wait = self._last.get(host, 0) + delay - time.monotonic()
-        if wait > 0:
-            time.sleep(wait)
-        self._last[host] = time.monotonic()
-
-    def get(self, url: str, **kw) -> httpx.Response:
-        if not self.allowed(url):
-            raise Blocked(f"robots.txt disallows {url}")
-        if self.requests >= self.max_requests:
-            raise Blocked("request budget for this run exhausted")
-        if time.monotonic() > self.deadline:
+    def _wait_locked(self, host: str, delay: float, deadline: float):
+        now_m = time.monotonic()
+        if now_m > deadline:
             raise Blocked("time budget for this source exhausted")
+        with self._lock:
+            last = self._last.get(host, 0.0)
+        wait = last + delay - now_m
+        if wait > 0:
+            if now_m + wait > deadline:
+                raise Blocked("time budget for this source exhausted")
+            time.sleep(wait)
+        if time.monotonic() > deadline:
+            raise Blocked("time budget for this source exhausted")
+
+    def get(self, url: str, *, deadline: float | None = None, **kw) -> httpx.Response:
+        eff_deadline = self.deadline if deadline is None else deadline
+        if time.monotonic() > eff_deadline:
+            raise Blocked("time budget for this source exhausted")
+        if not self.allowed(url, deadline=eff_deadline):
+            raise Blocked(f"robots.txt disallows {url}")
+        rp = self.robots(url, deadline=eff_deadline)
+        delay = max(self.delay, (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0)
+        host = urlsplit(url).netloc.lower()
+        host_lock = self._host_lock(host)
         for attempt in (1, 2):
-            self._wait(url)
-            self.requests += 1
-            try:
-                r = self.client.get(url, **kw)
-            except httpx.TransportError:
-                if attempt == 2:
-                    raise
-                continue
+            with host_lock:
+                self._wait_locked(host, delay, eff_deadline)
+                with self._lock:
+                    if self.requests >= self.max_requests:
+                        raise Blocked("request budget for this run exhausted")
+                    self.requests += 1
+                call_kw = self._effective_timeout(eff_deadline, kw)
+                try:
+                    r = self.client.get(url, **call_kw)
+                except httpx.TimeoutException:
+                    if time.monotonic() >= eff_deadline:
+                        raise Blocked("time budget for this source exhausted") from None
+                    if attempt == 2:
+                        raise
+                    continue
+                except httpx.TransportError:
+                    if time.monotonic() >= eff_deadline:
+                        raise Blocked("time budget for this source exhausted") from None
+                    if attempt == 2:
+                        raise
+                    continue
+                finally:
+                    with self._lock:
+                        self._last[host] = time.monotonic()
             if r.status_code in (401, 403, 429) or (r.status_code == 202 and not r.text.strip()):
                 raise Blocked(f"HTTP {r.status_code} for {url}")
             if r.status_code >= 500 and attempt == 1:
+                if time.monotonic() >= eff_deadline:
+                    raise Blocked("time budget for this source exhausted")
                 continue
             if r.status_code < 400 and len(r.text) < 30000 and BLOCK_MARKERS.search(r.text):
                 raise Blocked(f"challenge page for {url}")

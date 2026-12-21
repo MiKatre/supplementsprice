@@ -5,6 +5,7 @@ On CI it runs headed under xvfb (HEADED=1): a normal desktop Chrome, nothing spo
 """
 
 import json
+import math
 import os
 import re
 import time
@@ -26,7 +27,7 @@ INTERSTITIAL = re.compile(r"^(un momento|un instant|one moment|momentito|please 
 
 
 class Browser:
-    def __init__(self, delay: float = 2.5, max_pages: int = 1500):
+    def __init__(self, delay: float = 2.5, max_pages: int = 1500, robots: Fetcher | None = None):
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
@@ -39,7 +40,8 @@ class Browser:
         self.delay = delay
         self.max_pages = max_pages
         self.pages = 0
-        self.robots = Fetcher()
+        self._owns_robots = robots is None
+        self.robots = robots if robots is not None else Fetcher()
         self._last = 0.0
         self._origins: set[str] = set()
         self._canonical: dict[str, str] = {}
@@ -55,6 +57,26 @@ class Browser:
         context.set_default_navigation_timeout(45000)
         return context
 
+    def _remaining_ms(self, cap_ms: int) -> int:
+        if not math.isfinite(self.deadline):
+            return cap_ms
+        remaining = self.deadline - time.monotonic()
+        if remaining <= 0:
+            raise Blocked("time budget for this source exhausted")
+        return max(1, min(cap_ms, int(remaining * 1000)))
+
+    def _sleep_gap(self):
+        now_m = time.monotonic()
+        if now_m > self.deadline:
+            raise Blocked("time budget for this source exhausted")
+        gap = self._last + self.delay - now_m
+        if gap > 0:
+            if now_m + gap > self.deadline:
+                raise Blocked("time budget for this source exhausted")
+            time.sleep(gap)
+        if time.monotonic() > self.deadline:
+            raise Blocked("time budget for this source exhausted")
+
     def fresh(self):
         """New browser context (no cookies) for a second attempt at a source that challenged us."""
         self.context.close()
@@ -69,34 +91,41 @@ class Browser:
             self.browser.close()
         finally:
             self._pw.stop()
-            self.robots.close()
+            if self._owns_robots:
+                self.robots.close()
 
     def goto(self, url: str, wait: str = "domcontentloaded", settle: float = 1.0):
-        if not self.robots.allowed(url):
+        if time.monotonic() > self.deadline:
+            raise Blocked("time budget for this source exhausted")
+        if not self.robots.allowed(url, deadline=self.deadline):
             raise Blocked(f"robots.txt disallows {url}")
         if self.pages >= self.max_pages:
             raise Blocked("page budget for this run exhausted")
-        if time.monotonic() > self.deadline:
-            raise Blocked("time budget for this source exhausted")
-        gap = self._last + self.delay - time.monotonic()
-        if gap > 0:
-            time.sleep(gap)
+        self._sleep_gap()
         self.pages += 1
-        resp = self.page.goto(url, wait_until=wait, timeout=45000)
+        timeout_ms = self._remaining_ms(45000)
+        try:
+            resp = self.page.goto(url, wait_until=wait, timeout=timeout_ms)
+        except Exception:
+            if time.monotonic() >= self.deadline:
+                raise Blocked("time budget for this source exhausted") from None
+            raise
         self._last = time.monotonic()
         if settle:
-            self.page.wait_for_timeout(int(settle * 1000))
+            self.page.wait_for_timeout(self._remaining_ms(int(settle * 1000)))
         status = resp.status if resp else 0
         title = self.page.title()
         if status in (403, 429, 503) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
             # Interstitial "checking your browser" pages clear on their own in a normal browser.
             # Give it time; never click anything. Still there afterwards → treat as blocked.
             for _ in range(20):
-                self.page.wait_for_timeout(2000)
+                if time.monotonic() >= self.deadline:
+                    raise Blocked("time budget for this source exhausted")
+                self.page.wait_for_timeout(self._remaining_ms(2000))
                 title = self.page.title()
                 if not (CHALLENGE.search(title) or INTERSTITIAL.search(title)):
                     status = 200
-                    self.page.wait_for_load_state("domcontentloaded")
+                    self.page.wait_for_load_state("domcontentloaded", timeout=self._remaining_ms(30000))
                     break
         if status in (401, 403, 429) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
             raise Blocked(f"HTTP {status} / '{title[:60]}' for {url}")
@@ -126,18 +155,29 @@ class Browser:
             url = self._canonical[origin] + url[len(origin):]
         elif self.page.evaluate("location.origin") != origin:
             self.goto(origin + "/", settle=1.0)
-        if not self.robots.allowed(url):
-            raise Blocked(f"robots.txt disallows {url}")
         if time.monotonic() > self.deadline:
             raise Blocked("time budget for this source exhausted")
-        gap = self._last + self.delay - time.monotonic()
-        if gap > 0:
-            time.sleep(gap)
+        if not self.robots.allowed(url, deadline=self.deadline):
+            raise Blocked(f"robots.txt disallows {url}")
+        self._sleep_gap()
         self.pages += 1
-        r = self.page.evaluate(
-            "async u => { const r = await fetch(u, {credentials: 'include'}); return [r.status, await r.text()] }",
-            url,
-        )
+        timeout_ms = self._remaining_ms(45000) if math.isfinite(self.deadline) else None
+        try:
+            r = self.page.evaluate(
+                """async ([u, ms]) => {
+                    const opts = {credentials: 'include'};
+                    if (ms != null && typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+                        opts.signal = AbortSignal.timeout(ms);
+                    }
+                    const r = await fetch(u, opts);
+                    return [r.status, await r.text()];
+                }""",
+                [url, timeout_ms],
+            )
+        except Exception:
+            if time.monotonic() >= self.deadline:
+                raise Blocked("time budget for this source exhausted") from None
+            raise
         self._last = time.monotonic()
         status, body = r
         if status in (401, 403, 429):
@@ -154,5 +194,7 @@ class Browser:
 
     def scroll(self, times: int = 6, pause: float = 0.7):
         for _ in range(times):
+            if time.monotonic() >= self.deadline:
+                raise Blocked("time budget for this source exhausted")
             self.page.mouse.wheel(0, 2500)
-            self.page.wait_for_timeout(int(pause * 1000))
+            self.page.wait_for_timeout(self._remaining_ms(int(pause * 1000)))

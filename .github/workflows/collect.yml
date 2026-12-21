@@ -1,5 +1,5 @@
 name: Collect prices
-# Three nightly runs, one per source group (see "group" in sources.json), so no run nears the time limit.
+# One nightly run across all sources (HTTP sources run in a bounded thread pool alongside one browser lane).
 # Run by hand with a group and/or a list of source ids.
 on:
   workflow_dispatch:
@@ -14,8 +14,6 @@ on:
         default: ""
   schedule:
     - cron: "23 3 * * *"
-    - cron: "23 4 * * *"
-    - cron: "23 5 * * *"
 permissions:
   contents: write
 concurrency:
@@ -43,7 +41,7 @@ jobs:
         env:
           HEADED: "1"
           ONLY: ${{ inputs.only }}
-          GROUP: ${{ inputs.group || (github.event.schedule == '23 3 * * *' && 'a') || (github.event.schedule == '23 4 * * *' && 'b') || (github.event.schedule == '23 5 * * *' && 'c') || '' }}
+          GROUP: ${{ inputs.group }}
           IS_SCHEDULE: ${{ github.event_name == 'schedule' && '1' || '' }}
         run: |
           ARGS=(--budget 42)
