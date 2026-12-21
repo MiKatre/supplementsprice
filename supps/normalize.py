@@ -22,7 +22,13 @@ CREATINE_EXCLUDE = re.compile(
     r"\s\+\s|gratis|free\b|offert",
     re.I,
 )
-WHEY = re.compile(r"whey|suero|lactos[eé]rum|isolat|aislad|\bwpi\b|\bwpc\b", re.I)
+WHEY = re.compile(
+    r"whey|lactosuero|lactos[eé]rum|suero\s+(?:de\s+leche|l[aá]cteo)|"
+    r"(?:prote[ií]nas?|concentrad[oa]|hidrolizad[oa])\s+"
+    r"(?:(?:100\s*(?:%|percent)|concentrad[oa]|hidrolizad[oa]|nativ[oa]|pur[oa])\s+)*"
+    r"(?:de\s+)?suero|isolat|aislad|\bwpi\b|\bwpc\b",
+    re.I,
+)
 # Whey-adjacent products that would distort a €/kg comparison.
 WHEY_EXCLUDE = re.compile(
     r"no ?whey|syntha|secuencial|sequential|multi[- ]?phase|"
@@ -40,7 +46,8 @@ WHEY_EXCLUDE = re.compile(
     r"lactase|diet|keto|slim|meal|repas|comida|bake|cuisine|cocina|baking|chocolate negro|"
     r"protein water|clear protein water|ice ?cream|helado|glace|yogur|yaourt|pizza|pasta|"
     r"caf[eé]\b|coffee|kaffee|espresso|latte|all[- ]in[- ]one|todo en uno|tout[- ]en[- ]un|"
-    r"advent|calendar|calendario|calendrier|thanos|marvel|edici[oó]n limitada|limited edition",
+    r"advent|calendar|calendario|calendrier|thanos|marvel|edici[oó]n limitada|limited edition|"
+    r"moussant|shamp|champ[uú]|gel douche|savon",
     re.I,
 )
 

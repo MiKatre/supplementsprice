@@ -370,6 +370,118 @@
     "https://www.goldnutricion.es/proteinas/isoladas/",
     "https://www.goldnutricion.es/proteinas/hidrolizadas/"
    ]
+  },
+  {
+   "id": "belevels",
+   "name": "be levels",
+   "market": "ES",
+   "adapter": "shopify",
+   "base": "https://belevels.com",
+   "url": "https://belevels.com",
+   "group": "a"
+  },
+  {
+   "id": "planetahuerto",
+   "name": "Planeta Huerto",
+   "market": "ES",
+   "adapter": "shopify",
+   "base": "https://www.planetahuerto.es",
+   "url": "https://www.planetahuerto.es",
+   "group": "a"
+  },
+  {
+   "id": "bulevip",
+   "name": "Bulevip",
+   "market": "ES",
+   "adapter": "jsonld",
+   "base": "https://www.bulevip.com",
+   "url": "https://www.bulevip.com",
+   "sitemap": true,
+   "max_products": 100,
+   "max_minutes": 6,
+   "group": "a"
+  },
+  {
+   "id": "atida-es",
+   "name": "Atida | Mifarma",
+   "market": "ES",
+   "adapter": "jsonld",
+   "base": "https://www.atida.com",
+   "url": "https://www.atida.com/es-es/",
+   "sitemap": "https://www.atida.com/es-es/sitemap-index-es.xml",
+   "include": "/es-es/",
+   "max_products": 100,
+   "max_minutes": 6,
+   "group": "a"
+  },
+  {
+   "id": "atida-fr",
+   "name": "Atida",
+   "market": "FR",
+   "adapter": "jsonld",
+   "base": "https://www.atida.fr",
+   "url": "https://www.atida.fr",
+   "sitemap": true,
+   "max_products": 100,
+   "max_minutes": 6,
+   "group": "a"
+  },
+  {
+   "id": "promofarma",
+   "name": "PromoFarma",
+   "market": "ES",
+   "adapter": "jsonld",
+   "base": "https://www.promofarma.com",
+   "url": "https://www.promofarma.com/es/",
+   "sitemap": "https://www.promofarma.com/es/sitemaps/index.xml",
+   "sitemap_filter": "nutricion|deport|dietetica",
+   "include": "/es/",
+   "max_products": 100,
+   "max_minutes": 6,
+   "group": "a"
+  },
+  {
+   "id": "docmorris-fr",
+   "name": "DocMorris",
+   "market": "FR",
+   "adapter": "jsonld",
+   "base": "https://www.docmorris.fr",
+   "url": "https://www.docmorris.fr/fr/",
+   "sitemap": "https://www.docmorris.fr/sitemaps/index.xml",
+   "sitemap_filter": "nutrition|sport|dietetique",
+   "include": "docmorris\\.fr/fr/",
+   "max_products": 100,
+   "max_minutes": 6,
+   "group": "a"
+  },
+  {
+   "id": "nutripure",
+   "name": "Nutripure",
+   "market": "FR",
+   "adapter": "jsonld",
+   "browser": true,
+   "brand": "Nutripure",
+   "url": "https://www.nutripure.fr",
+   "urls": [
+    "https://www.nutripure.fr/fr/musculation/12-creatine-monohydrate-creapure.html",
+    "https://www.nutripure.fr/fr/musculation/6-whey-isolate-native.html"
+   ],
+   "group": "c"
+  },
+  {
+   "id": "naturitas",
+   "name": "Naturitas",
+   "market": "ES",
+   "adapter": "jsonld",
+   "browser": true,
+   "base": "https://www.naturitas.es",
+   "url": "https://www.naturitas.es",
+   "sitemap": true,
+   "sitemap_filter": "naturitas\\.es_sitemap-",
+   "include": "/p/",
+   "max_products": 100,
+   "max_minutes": 10,
+   "group": "c"
   }
  ]
 }

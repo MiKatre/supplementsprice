@@ -32,6 +32,7 @@ class Fetcher:
         self.max_requests = max_requests
         self.requests = 0
         self._robots: dict[str, Protego | None] = {}
+        self._sitemaps: dict[str, list[str]] = {}
         self._last: dict[str, float] = {}
         self.deadline = float("inf")  # set per source by the collector
 
@@ -47,6 +48,13 @@ class Fetcher:
             except httpx.HTTPError:
                 self._robots[base] = None
         return self._robots[base]
+
+    def sitemaps(self, url: str) -> list[str]:
+        base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+        if base not in self._sitemaps:
+            rp = self.robots(url)
+            self._sitemaps[base] = list(rp.sitemaps) if rp else []
+        return list(self._sitemaps[base])
 
     def allowed(self, url: str) -> bool:
         rp = self.robots(url)

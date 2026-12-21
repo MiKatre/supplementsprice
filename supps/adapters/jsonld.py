@@ -2,9 +2,12 @@
 PrestaShop and Magento stores). Category pages give the product links; product pages give
 variants, prices, availability and the nutrition table."""
 
+import gzip
+import html as htmllib
 import json
 import re
-from urllib.parse import urljoin, urlsplit
+from itertools import zip_longest
+from urllib.parse import unquote, urljoin, urlsplit
 
 from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
@@ -25,6 +28,9 @@ from ..normalize import (
 
 BROWSER_FALLBACK = True
 LD = re.compile(r'<script[^>]+application/ld\+json[^>]*>(.*?)</script>', re.S | re.I)
+LOC_RX = re.compile(r"<loc>\s*(?:<!\[CDATA\[)?\s*([^<\s\]]+)\s*(?:\]\]>)?\s*</loc>", re.I)
+SITEMAP_SKIP = re.compile(r"image|blog|post|categor|page-sitemap|cms|brand|marque|video", re.I)
+SITEMAP_PROD = re.compile(r"product|produit|producto|article", re.I)
 
 
 def _nodes(html: str):
@@ -94,6 +100,24 @@ def _list_price(offer: dict) -> float | None:
     return None
 
 
+def _min_qty(offer: dict) -> float | None:
+    """Minimum purchase quantity from schema.org eligibleQuantity (for bulk tier offers)."""
+    specs = [offer]
+    ps = offer.get("priceSpecification")
+    if isinstance(ps, list):
+        specs += [x for x in ps if isinstance(x, dict)]
+    elif isinstance(ps, dict):
+        specs.append(ps)
+    for sp in specs:
+        eq = sp.get("eligibleQuantity")
+        if isinstance(eq, dict) and eq.get("minValue") not in (None, ""):
+            try:
+                return float(eq["minValue"])
+            except (TypeError, ValueError):
+                pass
+    return None
+
+
 def _sku_grams(offer: dict, rx: re.Pattern | None) -> float | None:
     m = rx.search(str(offer.get("sku", ""))) if rx else None
     return float(m.group(1)) if m and 100 <= float(m.group(1)) <= 10000 else None
@@ -129,6 +153,8 @@ def variants_from(html: str, sku_rx: re.Pattern | None = None) -> tuple[str, lis
             name = n.get("name") or name
             for v in n.get("hasVariant", []):
                 for off in _offers(v.get("offers")):
+                    if (_min_qty(off) or 1) > 1:
+                        continue
                     p = _price(off)
                     if p:
                         label = v.get("name", "")
@@ -138,7 +164,7 @@ def variants_from(html: str, sku_rx: re.Pattern | None = None) -> tuple[str, lis
             label = n.get("name", "")
             for off in _offers(n.get("offers")):
                 if off.get("@type") == "AggregateOffer" and off.get("offers"):
-                    subs = [x for x in _offers(off["offers"]) if _price(x)]
+                    subs = [x for x in _offers(off["offers"]) if _price(x) and (_min_qty(x) or 1) <= 1]
                     one_price = len({_price(x) for x in subs}) == 1
                     for sub in subs:
                         sub_label = sub.get("name") or ""
@@ -148,6 +174,8 @@ def variants_from(html: str, sku_rx: re.Pattern | None = None) -> tuple[str, lis
                         variants.append(
                             Variant(sub_label or label, grams, _price(sub), _list_price(sub), _in_stock(sub))
                         )
+                    continue
+                if (_min_qty(off) or 1) > 1:
                     continue
                 p = _price(off)
                 if p and not (off.get("@type") == "AggregateOffer" and off.get("highPrice")
@@ -160,11 +188,120 @@ def variants_from(html: str, sku_rx: re.Pattern | None = None) -> tuple[str, lis
     return name, variants
 
 
+def _allowed(fetch, url: str) -> bool:
+    if hasattr(fetch, "allowed"):
+        return fetch.allowed(url)
+    robots = getattr(fetch, "robots", None)
+    return robots.allowed(url) if robots is not None else True
+
+
+def _fetch_xml(fetch, url: str) -> str:
+    getter = fetch.get if hasattr(fetch, "get") else getattr(getattr(fetch, "robots", None), "get", None)
+    if callable(getter):
+        try:
+            resp = getter(url)
+            resp.raise_for_status()
+            content = getattr(resp, "content", None)
+            if isinstance(content, (bytes, bytearray)) and content[:2] == b"\x1f\x8b":
+                return gzip.decompress(content).decode("utf-8", "ignore")
+            return resp.text
+        except Exception:  # noqa: BLE001 - fall back to browser fetch if HTTP sitemap fails
+            if hasattr(fetch, "get"):
+                raise
+    return fetch.text(url)
+
+
+def _discover_sitemaps(src: dict, fetch) -> list[str]:
+    cfg = src.get("sitemap")
+    if isinstance(cfg, str):
+        return [cfg]
+    if isinstance(cfg, list):
+        return list(cfg)
+    base = (src.get("base") or src["url"]).rstrip("/")
+    robots_owner = fetch.robots if hasattr(fetch, "robots") and hasattr(fetch.robots, "robots") else fetch
+    if hasattr(robots_owner, "sitemaps") and callable(robots_owner.sitemaps):
+        found = list(robots_owner.sitemaps(base + "/") or [])
+        if found:
+            return found
+    if hasattr(robots_owner, "robots") and callable(robots_owner.robots):
+        rp = robots_owner.robots(base + "/")
+        if rp is not None:
+            found = list(getattr(rp, "sitemaps", []) or [])
+            if found:
+                return found
+    return [base + "/sitemap.xml"]
+
+
+def _sitemap_urls(src: dict, fetch) -> tuple[list[str], Exception | None]:
+    base = (src.get("base") or src["url"]).rstrip("/")
+    host = urlsplit(base).netloc.split(":")[0].lower().removeprefix("www.")
+    include = re.compile(src["include"]) if src.get("include") else None
+    sub_filter = re.compile(src["sitemap_filter"]) if src.get("sitemap_filter") else None
+    queue = list(dict.fromkeys(_discover_sitemaps(src, fetch)))
+    seen: set[str] = set()
+    by_kind: dict[str, list[str]] = {"creatine": [], "whey": [], "other": []}
+    last_err: Exception | None = None
+    max_sitemaps = src.get("max_sitemaps", 40)
+
+    while queue and len(seen) < max_sitemaps:
+        sm = queue.pop(0)
+        if sm in seen:
+            continue
+        seen.add(sm)
+        if not _allowed(fetch, sm):
+            continue
+        try:
+            xml = _fetch_xml(fetch, sm)
+        except Exception as e:  # noqa: BLE001 - a missing sitemap shouldn't drop the rest
+            if isinstance(e, Blocked):
+                raise
+            last_err = e
+            print(f"  {src['id']}: sitemap unavailable {sm}: {e}"[:160])
+            continue
+        locs = [htmllib.unescape(u) for u in LOC_RX.findall(xml or "")]
+        if "<sitemapindex" in (xml or ""):
+            locs.sort(key=lambda u: 0 if SITEMAP_PROD.search(u) else 1)
+            for u in locs:
+                if SITEMAP_SKIP.search(u):
+                    continue
+                if sub_filter and not sub_filter.search(u):
+                    continue
+                queue.append(u)
+        else:
+            for u in locs:
+                if include and not include.search(u):
+                    continue
+                u_host = urlsplit(u).netloc.split(":")[0].lower()
+                if u_host != host and not u_host.endswith("." + host):
+                    continue
+                slug = re.sub(r"[-_/.]+", " ", unquote(urlsplit(u).path))
+                kind = classify(slug)
+                if not kind and not src.get("open_all"):
+                    continue
+                by_kind[kind or "other"].append(u)
+    # Interleave creatine and whey URLs so max_products slicing never starves either category.
+    interleaved = [u for pair in zip_longest(by_kind["creatine"], by_kind["whey"]) for u in pair if u]
+    interleaved.extend(by_kind["other"])
+    return list(dict.fromkeys(interleaved)), last_err
+
+
 def collect(src: dict, fetch, now: str) -> list[Offer]:
     link_rx = re.compile(src.get("link_pattern", r'href="([^"]*/p/[^"?#]+)'))
     links: dict[str, bool] = {}
+    explicit_urls: set[str] = set()
     last_err: Exception | None = None
-    for cat in src["categories"]:
+    for url in src.get("urls", []):
+        clean_url = url.split("#")[0]
+        links[clean_url] = links.get(clean_url, False)
+        explicit_urls.add(clean_url)
+    if src.get("sitemap"):
+        sm_urls, sm_err = _sitemap_urls(src, fetch)
+        if sm_err is not None:
+            last_err = sm_err
+        for url in sm_urls:
+            clean_url = url.split("#")[0]
+            links[clean_url] = links.get(clean_url, False)
+    for cat in src.get("categories", []):
         try:
             if src.get("render") and hasattr(fetch, "goto"):
                 fetch.goto(cat, settle=2.0)
@@ -177,9 +314,7 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
                 for page in range(1, src.get("pages", 1) + 1):
                     sep = "&" if "?" in cat else "?"
                     url = cat if page == 1 else f"{cat}{sep}{src.get('page_param', 'page')}={page}"
-                    robots = getattr(fetch, "robots", None)
-                    allowed = fetch.allowed(url) if hasattr(fetch, "allowed") else robots.allowed(url)
-                    if page > 1 and not allowed:
+                    if page > 1 and not _allowed(fetch, url):
                         break
                     found = link_rx.findall(fetch.text(url))
                     if page > 1 and not set(found) - set(hrefs):
@@ -197,11 +332,10 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
             links[url] = links.get(url, False) or tested_cat
     offers = []
     for url, tested_cat in list(links.items())[: src.get("max_products", 120)]:
-        slug = re.sub(r"[-_/.]+", " ", urlsplit(url).path)
-        if not classify(slug) and not src.get("open_all"):
+        slug = re.sub(r"[-_/.]+", " ", unquote(urlsplit(url).path))
+        if url not in explicit_urls and not classify(slug) and not src.get("open_all"):
             continue
-        robots = getattr(fetch, "robots", None)
-        if not (fetch.allowed(url) if hasattr(fetch, "allowed") else robots.allowed(url)):
+        if not _allowed(fetch, url):
             continue
         try:
             html = fetch.text(url)
