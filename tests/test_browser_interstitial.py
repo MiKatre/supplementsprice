@@ -58,6 +58,7 @@ def _make_mock_browser(
     import playwright.sync_api as pw_sync
 
     monkeypatch.setattr(pw_sync, "sync_playwright", fake_sync_pw)
+    monkeypatch.setattr(browser_mod, "validate_url", lambda url, **kw: url)
 
     b = browser_mod.Browser(
         delay=delay,

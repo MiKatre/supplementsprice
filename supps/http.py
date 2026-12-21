@@ -8,6 +8,11 @@ from urllib.parse import urlsplit
 import httpx
 from protego import Protego
 
+from .netsec import UnsafeURLError, is_http_url, safe_urljoin, validate_url
+
+MAX_REDIRECTS = 5
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
 
@@ -43,7 +48,7 @@ class Fetcher:
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
-            follow_redirects=True,
+            follow_redirects=False,
         )
         self.delay = delay
         self.max_requests = max_requests
@@ -59,8 +64,32 @@ class Fetcher:
     def close(self):
         self.client.close()
 
+    def _get_with_redirects(self, url: str, *, max_bytes: int | None = None, **kw) -> httpx.Response:
+        kw.pop("follow_redirects", None)
+        current_url = url
+        validate_url(current_url)
+        for hop in range(MAX_REDIRECTS + 1):
+            r = self._stream_get(current_url, max_bytes=max_bytes, **kw)
+            if r.status_code in REDIRECT_STATUSES:
+                location = (r.headers.get("location") or "").strip()
+                if not location:
+                    return r
+                if hop >= MAX_REDIRECTS:
+                    raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+                next_url = safe_urljoin(current_url, location)
+                if not next_url:
+                    raise UnsafeURLError(f"Malformed redirect Location {location!r} from {current_url}")
+                validate_url(next_url)
+                current_url = next_url
+                continue
+            return r
+        raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+
     def _stream_get(self, url: str, *, max_bytes: int | None, **kw) -> httpx.Response:
         with self.client.stream("GET", url, **kw) as r:
+            if r.status_code in REDIRECT_STATUSES:
+                r._content = b""
+                return r
             if max_bytes is not None:
                 raw_len = r.headers.get("content-length")
                 if raw_len is not None:
@@ -102,18 +131,26 @@ class Fetcher:
             r._content = b"".join(chunks)
             return r
 
+    def _origin_base(self, url: str) -> str:
+        if not is_http_url(url):
+            raise UnsafeURLError(f"Disallowed or malformed URL: {url!r}")
+        parts = urlsplit(url)
+        return f"{parts.scheme}://{parts.netloc}"
+
     def robots(self, url: str) -> Protego | None:
-        base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+        base = self._origin_base(url)
         if base not in self._robots:
+            robots_url = base + "/robots.txt"
+            validate_url(robots_url)
             try:
-                r = self._stream_get(base + "/robots.txt", max_bytes=self.robots_max_bytes)
+                r = self._get_with_redirects(robots_url, max_bytes=self.robots_max_bytes)
                 self._robots[base] = Protego.parse(r.text) if r.status_code == 200 else None
             except (httpx.HTTPError, ResponseTooLarge):
                 self._robots[base] = None
         return self._robots[base]
 
     def sitemaps(self, url: str) -> list[str]:
-        base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
+        base = self._origin_base(url)
         if base not in self._sitemaps:
             rp = self.robots(url)
             self._sitemaps[base] = list(rp.sitemaps) if rp else []
@@ -141,6 +178,7 @@ class Fetcher:
         self._last[host] = time.monotonic()
 
     def get(self, url: str, *, max_bytes: int | None = None, **kw) -> httpx.Response:
+        validate_url(url)
         if not self.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         limit = self.max_bytes if max_bytes is None else max_bytes
@@ -152,7 +190,7 @@ class Fetcher:
             self._wait(url)
             self.requests += 1
             try:
-                r = self._stream_get(url, max_bytes=limit, **kw)
+                r = self._get_with_redirects(url, max_bytes=limit, **kw)
             except httpx.TransportError:
                 if attempt == 2:
                     raise

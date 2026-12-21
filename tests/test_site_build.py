@@ -104,3 +104,10 @@ def test_site_build_outputs_valid_snapshot_schema(tmp_path, monkeypatch):
     html = out_path.read_text()
     assert "<\\/script>" in html
     assert "Creatina Monohidrato 1kg </script>" not in html
+
+
+def test_site_template_sanitizes_external_hrefs():
+    tpl = (ROOT / "site" / "template.html").read_text()
+    assert "safeHttpUrl" in tpl
+    assert 'href="${esc(r.url)}"' not in tpl
+    assert 'href="${esc(s.url)}"' not in tpl

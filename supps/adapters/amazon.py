@@ -7,7 +7,10 @@ from urllib.parse import quote
 from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
 from ..model import Offer
+from ..netsec import host_matches, safe_http_url
 from ..normalize import FLAVOURLESS, TESTED, classify, is_creapure, is_native, parse_grams, whey_type
+
+ASIN_RX = re.compile(r"^[A-Za-z0-9]{10}$")
 
 SORRY_TITLES = re.compile(r"lo sentimos|toutes nos excuses|sorry! something went wrong", re.I)
 
@@ -70,6 +73,12 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
 
 
 def _card(src, c, now) -> Offer | None:
+    asin = str(c.get("asin") or "").strip()
+    if not ASIN_RX.match(asin):
+        return None
+    url = safe_http_url(f"{src['base'].rstrip('/')}/dp/{asin}")
+    if not url or not host_matches(url, src["base"]):
+        return None
     title = " ".join(c["title"].split())
     kind = classify(title)
     price = _eur(c["price"])
@@ -82,7 +91,7 @@ def _card(src, c, now) -> Offer | None:
         market=src["market"],
         kind=kind,
         product=title[:140],
-        url=f"{src['base']}/dp/{c['asin']}",
+        url=url,
         grams=grams,
         price=price,
         list_price=lst if lst and lst > price else None,

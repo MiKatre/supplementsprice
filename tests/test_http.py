@@ -4,6 +4,7 @@ import json
 import threading
 import time
 from contextlib import contextmanager
+from unittest.mock import patch
 
 import httpx
 import pytest
@@ -21,7 +22,8 @@ def _local_server(handler_cls):
     thread = threading.Thread(target=srv.serve_forever, daemon=True)
     thread.start()
     try:
-        yield f"http://127.0.0.1:{port}"
+        with patch("supps.http.validate_url", side_effect=lambda url, **kw: url):
+            yield f"http://127.0.0.1:{port}"
     finally:
         srv.shutdown()
         srv.server_close()
