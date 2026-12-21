@@ -282,7 +282,8 @@ function renderSources() {
   document.getElementById('sources').innerHTML = list.map(([id, s]) => {
     const label = { ok: `${s.offers} offers`, partial: 'partial', blocked: 'blocked us', failed: 'failed', paused: 'paused', skipped: 'not run', reviewed: 'checked by hand' }[s.status] || s.status;
     const kept = s.status !== 'ok' && s.kept_offers ? `, showing ${s.kept_offers} older` : '';
-    return `<span><i class="dot ${s.status}"></i><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="dim">${s.market} · ${label}${kept}</span></span>`;
+    const lastOk = s.status !== 'ok' && s.last_ok ? `, last ok ${day(s.last_ok)}` : '';
+    return `<span><i class="dot ${s.status}"></i><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="dim">${s.market} · ${label}${kept}${lastOk}</span></span>`;
   }).join('');
 }
 

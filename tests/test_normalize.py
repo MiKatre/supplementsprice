@@ -210,6 +210,7 @@ def test_site_build_filters_leaked_offers_and_recounts_shops(tmp_path, monkeypat
 
 def test_collect_carryover_drops_excluded_offers(tmp_path, monkeypatch):
     import json
+    from datetime import datetime, timezone
 
     from supps import collect
 
@@ -221,14 +222,17 @@ def test_collect_carryover_drops_excluded_offers(tmp_path, monkeypatch):
         json.dumps({"sources": [{"id": "s1", "name": "S1", "market": "ES", "url": "https://s1.test",
                                  "adapter": "shopify", "paused": "simulated"}]})
     )
+    fresh_ts = datetime.now(timezone.utc).replace(microsecond=0).isoformat()
     prev = {
-        "generated_at": "2026-01-01T00:00:00+00:00",
+        "generated_at": fresh_ts,
         "sources": {},
         "offers": [
             {"shop": "s1", "market": "ES", "kind": "creatine", "product": "Creatine Water",
-             "url": "https://s1.test/bad1", "grams": 300, "price": 15.0, "available": True, "eur_kg": 50.0},
+             "url": "https://s1.test/bad1", "grams": 300, "price": 15.0, "available": True,
+             "captured_at": fresh_ts, "eur_kg": 50.0},
             {"shop": "s1", "market": "ES", "kind": "whey", "product": "Designer Protein Extra Creamy",
-             "url": "https://s1.test/ok1", "grams": 1000, "price": 35.0, "available": True, "eur_kg": 35.0},
+             "url": "https://s1.test/ok1", "grams": 1000, "price": 35.0, "available": True,
+             "captured_at": fresh_ts, "eur_kg": 35.0},
         ],
     }
     manual = {

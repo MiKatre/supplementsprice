@@ -1,10 +1,15 @@
 import importlib.util
 import json
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from types import SimpleNamespace
 
 from supps import collect
 from supps.model import Offer
+
+
+def _fresh_ts(days_ago: int = 1) -> str:
+    return (datetime.now(timezone.utc) - timedelta(days=days_ago)).replace(microsecond=0).isoformat()
 
 
 def _make_offer(shop: str, kind: str, idx: int, captured_at: str = "2026-12-13T10:00:00+00:00") -> Offer:
@@ -95,7 +100,7 @@ def _patch_adapter(monkeypatch, fake_mod):
 
 
 def test_amazon_es_partial_drop_retains_prior_and_survives_subsequent_failure(tmp_path, monkeypatch):
-    prior_ts = "2026-12-13T10:00:00+00:00"
+    prior_ts = _fresh_ts(1)
     src = {
         "id": "amazon-es",
         "name": "Amazon ES",
@@ -159,7 +164,7 @@ def test_amazon_es_partial_drop_retains_prior_and_survives_subsequent_failure(tm
 
 
 def test_duplicate_adapter_rows_do_not_bypass_partial_drop_guard(tmp_path, monkeypatch):
-    prior_ts = "2026-12-13T10:00:00+00:00"
+    prior_ts = _fresh_ts(1)
     src = {
         "id": "shop-dup",
         "name": "Shop Dup",
@@ -188,7 +193,7 @@ def test_duplicate_adapter_rows_do_not_bypass_partial_drop_guard(tmp_path, monke
 
 
 def test_allow_drop_in_sources_json_permits_downsizing(tmp_path, monkeypatch):
-    prior_ts = "2026-12-13T10:00:00+00:00"
+    prior_ts = _fresh_ts(1)
     src = {
         "id": "amazon-es",
         "name": "Amazon ES",

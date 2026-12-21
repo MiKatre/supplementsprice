@@ -29,7 +29,7 @@ def build() -> Path:
     for sid, st in data["sources"].items():
         src = sources.get(sid, {})
         count = per_shop.get(sid, 0)
-        shops[sid] = {
+        shop = {
             "name": src.get("name", st.get("name", sid)),
             "market": src.get("market", st.get("market")),
             "url": src.get("url", st.get("url")),
@@ -37,6 +37,9 @@ def build() -> Path:
             "offers": count if st.get("offers") is not None else None,
             "kept_offers": count if st.get("kept_offers") is not None else None,
         }
+        if st["status"] != "ok" and st.get("last_ok"):
+            shop["last_ok"] = st["last_ok"]
+        shops[sid] = shop
     for o in offers:  # hand-checked shops have no run status
         if o["shop"] not in shops:
             src = sources.get(o["shop"], {})
