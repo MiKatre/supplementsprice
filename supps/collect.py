@@ -19,6 +19,7 @@ from pathlib import Path
 
 from .cache import ENRICH
 from .http import Blocked, Fetcher
+from .normalize import valid_offer
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.json"
@@ -71,7 +72,8 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
     previous = json.loads(LATEST.read_text()) if LATEST.exists() else {"offers": [], "sources": {}}
     prev_by_shop: dict[str, list] = {}
     for o in previous.get("offers", []):
-        prev_by_shop.setdefault(o["shop"], []).append(o)
+        if valid_offer(o):
+            prev_by_shop.setdefault(o["shop"], []).append(o)
 
     fetch = Fetcher()
     browser = None
@@ -86,9 +88,15 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             i += 1
             sid = src["id"]
             if only and sid not in only:
+                kept = prev_by_shop.get(sid, [])
                 if sid in previous.get("sources", {}):
-                    statuses[sid] = previous["sources"][sid]
-                offers += prev_by_shop.get(sid, [])
+                    st = dict(previous["sources"][sid])
+                    if st.get("offers") is not None:
+                        st["offers"] = len(kept)
+                    if st.get("kept_offers") is not None:
+                        st["kept_offers"] = len(kept)
+                    statuses[sid] = st
+                offers += kept
                 continue
             meta = {k: src.get(k) for k in ("name", "market", "url", "adapter")}
             if src.get("paused"):
@@ -103,8 +111,14 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             if attempt == 2 and browser:
                 browser.fresh()
             if src.get("browser") and skip_browser:
-                statuses[sid] = previous.get("sources", {}).get(sid, {**meta, "status": "skipped"})
-                offers += prev_by_shop.get(sid, [])
+                kept = prev_by_shop.get(sid, [])
+                st = dict(previous.get("sources", {}).get(sid, {**meta, "status": "skipped"}))
+                if st.get("offers") is not None:
+                    st["offers"] = len(kept)
+                if st.get("kept_offers") is not None:
+                    st["kept_offers"] = len(kept)
+                statuses[sid] = st
+                offers += kept
                 continue
             t0 = time.monotonic()
             source_deadline = min(run_deadline, t0 + src.get("max_minutes", 8) * 60)
@@ -131,7 +145,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                         got = mod.collect(src, browser, now)
                         meta["via"] = "browser"
                 rows = [o.to_dict() for o in got]
-                rows = [r for r in rows if sane(r)]
+                rows = [r for r in rows if sane(r) and valid_offer(r)]
                 if not rows and src.get("expect_offers", True):
                     raise RuntimeError("returned no creatine or whey offers")
                 offers += rows
@@ -187,6 +201,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             if r["shop"] not in fresh_shops:
                 offers.append(r)
 
+    offers = [o for o in offers if valid_offer(o)]
     offers = dedupe(offers)
     offers.sort(key=lambda o: (o["kind"], o["eur_kg"]))
     data = {"generated_at": now, "sources": statuses, "offers": offers}
