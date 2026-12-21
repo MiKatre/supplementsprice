@@ -3,6 +3,7 @@
 import re
 
 from ..cache import ENRICH
+from ..http import Blocked
 from ..model import Offer, Variant, group_variants
 from ..normalize import (
     FLAVOURLESS,
@@ -28,24 +29,27 @@ FLAVOUR_OPTION = re.compile(r"sabor|saveur|go[uû]t|flav|ar[oô]me|aroma|geschma
 def collect(src: dict, fetch, now: str) -> list[Offer]:
     base = src["base"].rstrip("/")
     offers = []
+    enrich_state = {"remaining": src.get("enrich_budget", 40), "blocked": False}
     for page in range(1, src.get("max_pages", 12) + 1):
         products = fetch.json(f"{base}/products.json?limit=250&page={page}").get("products", [])
         if not products:
             break
         for p in products:
-            offers += _product(src, base, p, now, fetch)
+            offers += _product(src, base, p, now, fetch, enrich_state)
     return offers
 
 
-def _page_text(fetch, url: str) -> str:
+def _page_text(fetch, url: str) -> str | None:
     """Rendered product page as text; nutrition tables often live in theme blocks, not body_html."""
     try:
         return clean(fetch.text(url))
+    except Blocked:
+        raise
     except Exception:  # noqa: BLE001 - enrichment is best effort
-        return ""
+        return None
 
 
-def _product(src: dict, base: str, p: dict, now: str, fetch=None) -> list[Offer]:
+def _product(src: dict, base: str, p: dict, now: str, fetch=None, enrich_state: dict | None = None) -> list[Offer]:
     title = p["title"].strip()
     tags = p.get("tags") or []
     extra = " ".join([p.get("product_type") or "", *(tags if isinstance(tags, list) else [tags])])
@@ -80,14 +84,26 @@ def _product(src: dict, base: str, p: dict, now: str, fetch=None) -> list[Offer]
     wanted = (kind == "whey" and protein is None) or (needs_size and not net)
     if fetch is not None and src.get("pages", True) and wanted:
         facts = ENRICH.get(url)
-        if facts is None:
-            page = _page_text(fetch, url)
-            facts = ENRICH.put(
-                url, protein=protein_per_100g(page), net=net_weight(page), tested=bool(TESTED.search(page))
-            )
-        protein = protein or facts.get("protein")
-        net = net or facts.get("net")
-        tested = tested or facts.get("tested", False)
+        if facts is None and (enrich_state is None or (not enrich_state["blocked"] and enrich_state["remaining"] > 0)):
+            if enrich_state is not None:
+                enrich_state["remaining"] -= 1
+            try:
+                page = _page_text(fetch, url)
+            except Blocked:
+                if enrich_state is not None:
+                    enrich_state["blocked"] = True
+                page = None
+            if page is not None:
+                facts = ENRICH.put(
+                    url,
+                    protein=protein_per_100g(page),
+                    net=net_weight(page) if needs_size else None,
+                    tested=bool(TESTED.search(page)),
+                )
+        if facts is not None:
+            protein = protein or facts.get("protein")
+            net = net or facts.get("net")
+            tested = tested or facts.get("tested", False)
     if needs_size and net:
         for v in variants:
             v.grams = v.grams or net

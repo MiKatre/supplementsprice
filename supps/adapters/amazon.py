@@ -4,6 +4,7 @@ only titles that state a size are kept; the product page link is the stable /dp/
 import re
 from urllib.parse import quote
 
+from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
 from ..model import Offer
 from ..normalize import FLAVOURLESS, classify, is_creapure, is_native, parse_grams, whey_type
@@ -58,6 +59,13 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
                 o = _card(src, c, now)
                 if o:
                     offers.append(o)
+    enrich_whey_browser(
+        offers,
+        browser,
+        src.get("enrich_budget", 20),
+        check_blocked=lambda br: getattr(br, "page", None) is not None and bool(SORRY_TITLES.search(br.page.title())),
+        cache=ENRICH,
+    )
     return offers
 
 

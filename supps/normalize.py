@@ -166,27 +166,31 @@ def is_native(title: str) -> bool:
 # Protein per 100 g of powder, as sold. Nutrition tables first (they're the regulated part of the label),
 # marketing percentages only as a fallback, and never "dry matter" figures.
 _NUM = r"(\d{1,2}(?:[.,]\d{1,2})?)"
+_PROT_WORD = r"(?:prot[eé][ií]?n[ea]?s?|eiwei(?:ß|ss))"
 _PROT_ROW = re.compile(
-    r"prot[eé][ií]?n[ea]?s?\b[^\d\n]{0,60}?(\d{1,2}(?:[.,]\d{1,2})?)\s*g\b"
-    r"(?:[^\d\n]{0,12}?(\d{1,2}(?:[.,]\d{1,2})?)\s*g\b)?",
+    rf"{_PROT_WORD}\b[^\d\n]{{0,60}}?(\d{{1,2}}(?:[.,]\d{{1,2}})?)\s*g\b"
+    r"(?:[^\w\n]{0,12}?(\d{1,2}(?:[.,]\d{1,2})?)\s*g\b)?",
     re.I,
 )
-_H100 = re.compile(r"(?:pour|por|per|par|/|in|je)?\s*100\s*g\b", re.I)
+_H100 = re.compile(r"(?:pour|por|per|par|pro|auf|/|in|je)?\s*100\s*g\b", re.I)
 _HSERV = re.compile(
-    r"(?:portion|dose|dosis|serving|raci[oó]n|toma|scoop|cacito|cacillo|cazo|porci[oó]n|serv)\w*"
-    r"[^\d\n]{0,14}\(?\s*(\d{2}(?:[.,]\d)?)\s*g\b",
+    r"(?:(?:portion|dose|dosis|serving|raci[oó]n|toma|scoop|cacito|cacillo|cazo|porci[oó]n|serv|messl[oö]ffel)\w*"
+    r"[^\d\n]{0,14}\(?\s*(\d{2}(?:[.,]\d)?)\s*g\b"
+    r"|(?<![\d.,])(\d{2}(?:[.,]\d)?)\s*g\s*(?:portion|serving|dose|dosis|raci[oó]n|toma|porci[oó]n)\w*)",
     re.I,
 )
 _PCT = [
-    re.compile(rf"{_NUM}\s*%\s*(?:de\s+)?prot[eé][ií]?n[ea]?s?", re.I),
-    re.compile(rf"prot[eé][ií]?n[ea]?s?\s*(?:\(?[^)\n]{{0,12}}\)?)?\s*[:=]?\s*{_NUM}\s*%", re.I),
+    re.compile(rf"{_NUM}\s*%\s*(?:de\s+)?{_PROT_WORD}", re.I),
+    re.compile(rf"{_PROT_WORD}(?:gehalt)?\s*(?:\(?[^)\n\d]{{0,12}}\)?)?\s*[:=]?\s*{_NUM}\s*%", re.I),
 ]
 _SERV_SENTENCE = re.compile(
-    r"(\d{1,2}(?:[.,]\d)?)\s*g\s+(?:de\s+|of\s+)?prot[eé][ií]?n[ea]?s?\s+(?:per|por|pour|par|en|in|dans|cada)\s+"
-    r"(?:une?\s+|a\s+|each\s+)?(?:\w+\s+){0,2}?(?:de\s+)?\(?(\d{2})\s*g",
+    rf"(\d{{1,2}}(?:[.,]\d)?)\s*g\s+(?:de\s+|of\s+)?{_PROT_WORD}\s+(?:per|por|pour|par|pro|je|en|in|dans|cada)\s+"
+    r"(?:une?\s+|eine[rn]?\s+|a\s+|each\s+)?(?:\w+\s+){0,2}?(?:de\s+)?\(?(\d{2})\s*g",
     re.I,
 )
-_DRY = re.compile(r"seca|s[eè]che|dry|sur sec|ms\b|materia seca|mati[eè]re s[eè]che|trockenmasse", re.I)
+_DRY = re.compile(
+    r"seca|s[eè]che|dry|sur sec|ms\b|materia seca|mati[eè]re s[eè]che|trockenmasse|\bi\.\s*(?:d\.\s*)?tr\.", re.I
+)
 
 
 def _f(x: str) -> float:
@@ -206,18 +210,24 @@ def protein_per_100g(text: str | None) -> float | None:
             continue
         a = _f(row.group(1))
         b = _f(row.group(2)) if row.group(2) else None
-        after = re.match(r"\s*g\b\s*(?:per|por|pour|par|/)\s*(?:une?\s+|a\s+)?\(?(\d{2})\s*g\b", text[row.end(1):])
+        after = re.match(
+            r"\s*g\b\s*(?:per|por|pour|par|pro|je|/)\s*(?:une?\s+|eine[rn]?\s+|a\s+)?"
+            r"(?:(?:portion|serving|dose|dosis|raci[oó]n|toma|porci[oó]n)\w*\s*(?:(?:de|of|von)\s+)?)?"
+            r"\(?(\d{2}(?:[.,]\d)?)\s*g\b",
+            text[row.end(1):],
+            re.I,
+        )
         if after and 15 <= _f(after.group(1)) <= 80:
             v = round(a * 100 / _f(after.group(1)), 1)
             if plausible(v):
                 return v
-        if re.match(r"\s*/\s*100\s*g", text[row.end(1) + 1: row.end(1) + 12]):
+        if re.match(r"\s*g\b\s*(?:/|pro|per|je|por|pour|par)\s*100\s*g\b", text[row.end(1): row.end(1) + 24], re.I):
             if plausible(a):
                 return a
             continue
         serv = [m for m in _HSERV.finditer(before)]
         h100 = [m for m in _H100.finditer(before)]
-        size = _f(serv[-1].group(1)) if serv else None
+        size = _f(serv[-1].group(1) or serv[-1].group(2)) if serv else None
         if size and not 15 <= size <= 80:
             size = None
         if b is not None:

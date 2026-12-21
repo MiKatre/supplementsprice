@@ -6,7 +6,7 @@ import json
 import re
 from urllib.parse import urljoin, urlsplit
 
-from ..cache import ENRICH
+from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
 from ..model import Offer, Variant, group_variants
 from ..normalize import (
@@ -210,9 +210,14 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
                 raise
             last_err = e
             continue
-        offers += _product(src, url, html, now, tested_cat)
+        offers += _product(src, url, html, now, tested_cat, fetch, defer_render=True)
     if not offers and last_err is not None:
         raise RuntimeError(f"{type(last_err).__name__}: {last_err}") from last_err
+    # Second pass: rendered DOM protein fallback for uncached whey offers without risking collected prices.
+    if src.get("render") and hasattr(fetch, "goto"):
+        need_render = [o for o in offers if o.kind == "whey" and o.protein_100g is None]
+        if need_render:
+            enrich_whey_browser(need_render, fetch, src.get("enrich_budget", 20), settle=1.5, cache=ENRICH)
     return offers
 
 
@@ -226,7 +231,7 @@ def _brand(html: str) -> str | None:
     return None
 
 
-def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
+def _product(src, url, html, now, tested_cat=False, fetch=None, defer_render: bool = False) -> list[Offer]:
     name, variants = variants_from(html, re.compile(src["sku_grams"]) if src.get("sku_grams") else None)
     name = re.split(r"\s+[|→]\s+|\s+-\s+(?:Nutritienda|Fitadium|Prozis)\b", name)[0]
     brand = src.get("brand") or _brand(html)
@@ -235,13 +240,36 @@ def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
     if not kind:
         return []
     variants = [v for v in variants if not is_sample(v.label.replace(name, ""))]
+    grouped = group_variants(variants)
+    if not grouped:
+        return []
     text = clean(html)
     protein = None
+    tested = tested_cat or bool(TESTED.search(text))
     if kind == "whey":
-        facts = ENRICH.get(url) or ENRICH.put(url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
-        protein = facts.get("protein")
+        facts = ENRICH.get(url)
+        if facts is None:
+            protein = protein_per_100g(text)
+            if protein is None and src.get("render"):
+                if not defer_render and fetch is not None and hasattr(fetch, "goto"):
+                    try:
+                        fetch.goto(url, settle=1.5)
+                        rendered_text = fetch.page_text()
+                    except Blocked:
+                        raise
+                    except Exception:  # noqa: BLE001 - rendered fallback is best effort
+                        rendered_text = None
+                    if rendered_text is not None:
+                        protein = protein_per_100g(rendered_text)
+                        tested = tested or bool(TESTED.search(rendered_text))
+                        facts = ENRICH.put(url, protein=protein, tested=tested)
+            else:
+                facts = ENRICH.put(url, protein=protein, tested=tested)
+        if facts is not None:
+            protein = facts.get("protein")
+            tested = tested or facts.get("tested", False)
     out = []
-    for grams, s in group_variants(variants).items():
+    for grams, s in grouped.items():
         out.append(
             Offer(
                 shop=src["id"],
@@ -261,7 +289,7 @@ def _product(src, url, html, now, tested_cat=False) -> list[Offer]:
                 protein_100g=protein,
                 unflavoured=any(FLAVOURLESS.search(lbl) for lbl in s["labels"]),
                 sweetener_free=bool(SWEETENER_FREE.search(name)),
-                tested=tested_cat or bool(TESTED.search(text)),
+                tested=tested,
                 method="page",
                 captured_at=now,
             )

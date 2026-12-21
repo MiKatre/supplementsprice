@@ -1,8 +1,9 @@
 """Decathlon (ES/FR): search result cards carry title, price, crossed-out price and marketplace seller.
-Decathlon-brand whey pages are opened for the protein figure; marketplace pages aren't (too many)."""
+Whey product pages are enriched incrementally via ENRICH (own-brand first, then marketplace)."""
 
 import re
 
+from ..cache import ENRICH, enrich_whey_browser
 from ..model import Offer
 from ..normalize import (
     FLAVOURLESS,
@@ -11,7 +12,6 @@ from ..normalize import (
     is_creapure,
     is_native,
     parse_grams,
-    protein_per_100g,
     whey_type,
 )
 
@@ -50,14 +50,9 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
                     offers.append(o)
             if len(cards) < 40:
                 break
-    # Protein for Decathlon's own whey (their pages state it; marketplace items would cost a page each).
-    own = [o for o in offers if o.kind == "whey" and not o.seller][: src.get("protein_pages", 20)]
-    for o in own:
-        try:
-            browser.goto(o.url, settle=1.0)
-            o.protein_100g = protein_per_100g(browser.page_text())
-        except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
-            continue
+    # Cached protein enrichment for all whey offers, prioritizing own-brand before marketplace.
+    whey = sorted((o for o in offers if o.kind == "whey"), key=lambda o: bool(o.seller))
+    enrich_whey_browser(whey, browser, src.get("enrich_budget", src.get("protein_pages", 30)), cache=ENRICH)
     return offers
 
 

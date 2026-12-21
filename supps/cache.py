@@ -7,6 +7,7 @@ from pathlib import Path
 
 PATH = Path(__file__).resolve().parent.parent / "data" / "enrich.json"
 MAX_AGE = timedelta(days=30)
+NULL_MAX_AGE = timedelta(days=5)
 
 
 class Enrich:
@@ -16,7 +17,10 @@ class Enrich:
 
     def get(self, url: str) -> dict | None:
         facts = self.data.get(url)
-        if not facts or date.fromisoformat(facts["checked"]) < date.today() - MAX_AGE:
+        if not facts:
+            return None
+        max_age = MAX_AGE if facts.get("protein") is not None else NULL_MAX_AGE
+        if date.fromisoformat(facts["checked"]) < date.today() - max_age:
             return None
         return facts
 
@@ -30,3 +34,36 @@ class Enrich:
 
 
 ENRICH = Enrich()
+
+
+def enrich_whey_browser(
+    offers, browser, budget: int, *, settle: float = 1.0, check_blocked=None, cache: Enrich | None = None
+):
+    """Incrementally enrich whey offers via a Playwright browser with ENRICH caching and a per-run budget."""
+    from .http import Blocked
+    from .normalize import TESTED, protein_per_100g
+
+    store = cache if cache is not None else ENRICH
+    fetched = 0
+    blocked = False
+    for o in offers:
+        if o.kind != "whey":
+            continue
+        facts = store.get(o.url)
+        if facts is None and not blocked and fetched < budget:
+            fetched += 1
+            try:
+                browser.goto(o.url, settle=settle)
+                if check_blocked and check_blocked(browser):
+                    blocked = True
+                    continue
+                text = browser.page_text()
+            except Blocked:
+                blocked = True
+                continue
+            except Exception:  # noqa: BLE001 - protein is enrichment; keep the price either way
+                continue
+            facts = store.put(o.url, protein=protein_per_100g(text), tested=bool(TESTED.search(text)))
+        if facts is not None:
+            o.protein_100g = facts.get("protein")
+            o.tested = o.tested or facts.get("tested", False)
