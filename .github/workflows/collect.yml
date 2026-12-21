@@ -17,17 +17,21 @@ on:
     - cron: "23 4 * * *"
     - cron: "23 5 * * *"
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: collect-prices
   cancel-in-progress: false
 jobs:
-  collect:
+  scrape:
     runs-on: ubuntu-latest
     timeout-minutes: 75
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v6
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@d0cc045d04ccac9d8b7881df0226f9e82c39688e # v6.8.0
         with:
           enable-cache: true
           python-version: "3.12"
@@ -56,14 +60,28 @@ jobs:
         run: uv run python site/build.py
       - name: Keep run report and site
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
-          name: collection-${{ github.run_id }}
+          name: collection-${{ github.run_id }}-${{ github.run_attempt }}
           path: |
             runs/report.json
             data/latest.json
             dist/
           retention-days: 14
+      - name: Upload publishable data
+        if: success()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: publish-data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            data/latest.json
+            data/history/
+            data/enrich.json
+            data/site.json
+            data/registry.json
+            runs/report.json
+          if-no-files-found: error
+          retention-days: 1
       - name: Summary
         if: always()
         run: |
@@ -80,9 +98,79 @@ jobs:
               detail = (s.get('error') or s.get('reason') or '')[:140]
               print(f"| {sid} | {s['status']} | {s.get('offers', s.get('kept_offers', ''))} | {s.get('seconds', '')} | {detail} |")
           PY
+
+  publish:
+    needs: scrape
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+      - name: Download publishable data
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: publish-data-${{ github.run_id }}-${{ github.run_attempt }}
+          path: /tmp/publish-data
+      - name: Validate and apply data
+        run: |
+          python3 - <<'PY'
+          import json
+          import shutil
+          from pathlib import Path
+
+          stage = Path("/tmp/publish-data")
+          dest = Path(".")
+          required_schemas = {
+              "data/latest.json": {"generated_at": str, "sources": dict, "offers": list},
+              "data/enrich.json": {},
+              "data/site.json": {"generated_at": str, "shops": dict, "offers": list},
+              "data/registry.json": {"fetched_at": str, "programs": dict, "entries": list},
+              "runs/report.json": {"offers": int, "by_kind": dict, "sources": dict},
+          }
+
+          files = []
+          for p in stage.rglob("*"):
+              if p.is_symlink():
+                  raise SystemExit(f"Unexpected symlink in artifact: {p}")
+              if p.is_file():
+                  rel = p.relative_to(stage).as_posix()
+                  if rel not in required_schemas and not (
+                      rel.startswith("data/history/") and rel.endswith(".json") and len(Path(rel).parts) == 3
+                  ):
+                      raise SystemExit(f"Unexpected file in artifact: {rel}")
+                  files.append((rel, p))
+
+          found = {rel for rel, _ in files}
+          missing = set(required_schemas) - found
+          if missing:
+              raise SystemExit(f"Missing required artifact files: {sorted(missing)}")
+
+          for rel, p in files:
+              data = json.loads(p.read_text(encoding="utf-8"))
+              if not isinstance(data, dict):
+                  raise SystemExit(f"{rel}: expected JSON object")
+              if rel in required_schemas:
+                  for key, expected_type in required_schemas[rel].items():
+                      if key not in data or not isinstance(data[key], expected_type):
+                          raise SystemExit(f"{rel}: missing or invalid key '{key}' (expected {expected_type.__name__})")
+              elif rel.startswith("data/history/"):
+                  for key, expected_type in (("date", str), ("prices", dict)):
+                      if key not in data or not isinstance(data[key], expected_type):
+                          raise SystemExit(f"{rel}: missing or invalid key '{key}' (expected {expected_type.__name__})")
+
+          applied = 0
+          for rel, p in files:
+              if rel == "runs/report.json":
+                  continue
+              target = dest / rel
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(p, target)
+              applied += 1
+          print(f"Validated {len(files)} file(s) and applied {applied} data file(s).")
+          PY
       - name: Commit data
         id: commit
-        if: success()
         env:
           GROUP: ${{ inputs.group }}
         run: |
