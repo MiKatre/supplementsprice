@@ -14,7 +14,7 @@ from urllib.parse import urlsplit
 from .http import Blocked, Fetcher
 
 CHALLENGE = re.compile(
-    r"just a moment|attention required|access denied|robot check|are you a robot|captcha|"
+    r"attention required|access denied|robot check|are you a robot|captcha|"
     r"enter the characters you see|verify you are human|unusual traffic|pardon our interruption|"
     r"request unsuccessful|incapsula|perimeterx|px-captcha|datadome|waf\b|"
     r"continuer vos achats|continue shopping|seguir comprando|cliquez sur le bouton ci-dessous|"
@@ -23,11 +23,21 @@ CHALLENGE = re.compile(
 )
 
 
-INTERSTITIAL = re.compile(r"^(un momento|un instant|one moment|momentito|please wait|espere)", re.I)
+INTERSTITIAL = re.compile(
+    r"just a moment|checking your browser|^(un momento|un instant|one moment|momentito|please wait|espere)",
+    re.I,
+)
 
 
 class Browser:
-    def __init__(self, delay: float = 2.5, max_pages: int = 1500, robots: Fetcher | None = None):
+    def __init__(
+        self,
+        delay: float = 2.5,
+        max_pages: int = 1500,
+        robots: Fetcher | None = None,
+        interstitial_timeout: float = 10.0,
+        interstitial_poll: float = 1.0,
+    ):
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
@@ -39,6 +49,8 @@ class Browser:
         self.page = self.context.new_page()
         self.delay = delay
         self.max_pages = max_pages
+        self.interstitial_timeout = interstitial_timeout
+        self.interstitial_poll = interstitial_poll
         self.pages = 0
         self._owns_robots = robots is None
         self.robots = robots if robots is not None else Fetcher()
@@ -94,10 +106,16 @@ class Browser:
             if self._owns_robots:
                 self.robots.close()
 
+    def _robots_allowed(self, url: str) -> bool:
+        try:
+            return self.robots.allowed(url, deadline=self.deadline)
+        except TypeError:
+            return self.robots.allowed(url)
+
     def goto(self, url: str, wait: str = "domcontentloaded", settle: float = 1.0):
         if time.monotonic() > self.deadline:
             raise Blocked("time budget for this source exhausted")
-        if not self.robots.allowed(url, deadline=self.deadline):
+        if not self._robots_allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         if self.pages >= self.max_pages:
             raise Blocked("page budget for this run exhausted")
@@ -115,22 +133,38 @@ class Browser:
             self.page.wait_for_timeout(self._remaining_ms(int(settle * 1000)))
         status = resp.status if resp else 0
         title = self.page.title()
-        if status in (403, 429, 503) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
-            # Interstitial "checking your browser" pages clear on their own in a normal browser.
-            # Give it time; never click anything. Still there afterwards → treat as blocked.
-            for _ in range(20):
-                if time.monotonic() >= self.deadline:
-                    raise Blocked("time budget for this source exhausted")
-                self.page.wait_for_timeout(self._remaining_ms(2000))
-                title = self.page.title()
-                if not (CHALLENGE.search(title) or INTERSTITIAL.search(title)):
-                    status = 200
-                    self.page.wait_for_load_state("domcontentloaded", timeout=self._remaining_ms(30000))
+        is_challenge = bool(CHALLENGE.search(title))
+        is_interstitial = bool(INTERSTITIAL.search(title)) or (status == 503 and not title.strip())
+        if not is_challenge and status != 401 and is_interstitial:
+            # Auto-clearing interstitials ("checking your browser", blank 503) clear on their own.
+            # Poll until interstitial_timeout or self.deadline expires; never click anything.
+            poll = self.interstitial_poll if self.interstitial_poll > 0 else self.interstitial_timeout
+            wait_deadline = min(time.monotonic() + self.interstitial_timeout, self.deadline)
+            waited = 0.0
+            while True:
+                remaining = min(self.interstitial_timeout - waited, wait_deadline - time.monotonic())
+                if remaining <= 0:
                     break
-        if status in (401, 403, 429) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
+                step = min(poll, remaining)
+                ms = int(step * 1000)
+                if ms <= 0:
+                    break
+                self.page.wait_for_timeout(ms)
+                waited += step
+                title = self.page.title()
+                if title.strip() and not (CHALLENGE.search(title) or INTERSTITIAL.search(title)):
+                    status = 200
+                    if math.isfinite(self.deadline):
+                        self.page.wait_for_load_state("domcontentloaded", timeout=self._remaining_ms(30000))
+                    else:
+                        self.page.wait_for_load_state("domcontentloaded")
+                    break
+                if CHALLENGE.search(title):
+                    break
+        if status in (401, 403, 429, 503) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
             raise Blocked(f"HTTP {status} / '{title[:60]}' for {url}")
         head = self.page.evaluate("document.body ? document.body.innerText.slice(0, 600) : ''")
-        if CHALLENGE.search(head) and len(head) < 600:  # a bare bot page, not a product page mentioning it
+        if (CHALLENGE.search(head) or INTERSTITIAL.search(head)) and len(head) < 600:
             raise Blocked(f"challenge page at {url}: {head[:80]!r}")
         return resp
 
@@ -157,7 +191,7 @@ class Browser:
             self.goto(origin + "/", settle=1.0)
         if time.monotonic() > self.deadline:
             raise Blocked("time budget for this source exhausted")
-        if not self.robots.allowed(url, deadline=self.deadline):
+        if not self._robots_allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         self._sleep_gap()
         self.pages += 1

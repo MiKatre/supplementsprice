@@ -260,3 +260,66 @@ def test_sources_json_includes_onboarded_retailers():
     # Large pharmacy/multi-category sitemaps must filter to nutrition/product sub-sitemaps.
     for sid in ("promofarma", "docmorris-fr", "naturitas"):
         assert by_id[sid].get("sitemap_filter")
+
+
+def test_variants_from_handles_charset_type_cdata_and_ignores_non_jsonld_scripts():
+    html = """<!doctype html><html><head>
+    <script type="text/javascript">window.foo = '<script type="application/ld+json">{}</script>';</script>
+    <script type="application/ld+json; charset=utf-8">
+    /* <![CDATA[ */
+    {
+      "@type": "Product",
+      "name": "Creatine Monohydrate 500 g",
+      "offers": {"@type": "Offer", "price": "18.50", "availability": "https://schema.org/InStock"}
+    }
+    /* ]]> */
+    </script>
+    </head><body></body></html>"""
+    name, variants = jsonld.variants_from(html)
+    assert name == "Creatine Monohydrate 500 g"
+    assert len(variants) == 1
+    assert variants[0].grams == 500.0
+    assert variants[0].price == 18.50
+
+
+def test_variants_from_linear_time_on_unclosed_jsonld_script_tags():
+    import time
+
+    t0 = time.perf_counter()
+    name, variants = jsonld.variants_from('<script type="application/ld+json">' * 5000)
+    elapsed = time.perf_counter() - t0
+    assert name == ""
+    assert variants == []
+    assert elapsed < 0.25
+
+
+def test_gunzip_bounded_rejects_gzip_bomb():
+    from supps.http import ResponseTooLarge
+
+    bomb = gzip.compress(b"x" * 2048)
+    with pytest.raises(ResponseTooLarge, match="decompressed sitemap"):
+        jsonld._gunzip_bounded(bomb, 512, "https://shop.example/sitemap.xml.gz")
+
+
+def test_fetch_xml_propagates_response_too_large_and_robots_blocked_under_browser():
+    from supps.http import ResponseTooLarge
+
+    def _too_big(url, max_bytes=None):
+        raise ResponseTooLarge(f"too big {url}")
+
+    def _robots_block(url, max_bytes=None):
+        raise Blocked("robots.txt crawl-delay 600s exceeds max")
+
+    browser_big = SimpleNamespace(
+        robots=SimpleNamespace(get=_too_big),
+        text=lambda u: (_ for _ in ()).throw(AssertionError("must not bypass ResponseTooLarge via browser")),
+    )
+    with pytest.raises(ResponseTooLarge):
+        jsonld._fetch_xml(browser_big, "https://shop.example/sitemap.xml")
+
+    browser_robots = SimpleNamespace(
+        robots=SimpleNamespace(get=_robots_block),
+        text=lambda u: (_ for _ in ()).throw(AssertionError("must not bypass robots Blocked via browser")),
+    )
+    with pytest.raises(Blocked, match="robots"):
+        jsonld._fetch_xml(browser_robots, "https://shop.example/sitemap.xml")

@@ -119,6 +119,8 @@ def _browser(deadline: float = float("inf"), robots: Fetcher | None = None):
 
     b = Browser(robots=robots)
     b.deadline = deadline
+    if robots is None:
+        b.robots.deadline = deadline
     return b
 
 
@@ -192,14 +194,17 @@ def run(
             detail = st.get("error") or st.get("reason") or ""
             _log(f"{sid:24} {st['status']:8} {st.get('offers', st.get('kept_offers', 0)):4}  {detail[:120]}")
 
-    def _record_budget_skip(src: dict):
+    def _record_budget_skip(src: dict, deferred_st: dict | None = None):
         sid = src["id"]
         meta = {k: src.get(k) for k in ("name", "market", "url", "adapter")}
         kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
-        st = {**meta, "status": "skipped", "reason": "run time budget used up", "kept_offers": len(kept)}
-        last_ok = _last_ok(previous, sid)
-        if last_ok:
-            st["last_ok"] = last_ok
+        if deferred_st is not None:
+            st = {**deferred_st, "kept_offers": len(kept)}
+        else:
+            st = {**meta, "status": "skipped", "reason": "run time budget used up", "kept_offers": len(kept)}
+            last_ok = _last_ok(previous, sid)
+            if last_ok:
+                st["last_ok"] = last_ok
         _record_result(sid, st, kept)
 
     def _finish_success(src: dict, meta: dict, got, elapsed: float):
@@ -292,7 +297,7 @@ def run(
 
     def _browser_lane():
         browser = None
-        retries: list[dict] = []
+        retries: list[tuple[dict, float, dict]] = []
 
         def _open_browser(deadline: float):
             try:
@@ -300,11 +305,17 @@ def run(
             except TypeError:
                 return _browser(deadline)
 
-        def _run_browser_source(src: dict, attempt: int, is_fallback: bool, prior_elapsed: float):
+        def _run_browser_source(
+            src: dict,
+            attempt: int,
+            is_fallback: bool,
+            prior_elapsed: float,
+            deferred_st: dict | None = None,
+        ):
             nonlocal browser
             sid = src["id"]
             if time.monotonic() > run_deadline:
-                _record_budget_skip(src)
+                _record_budget_skip(src, deferred_st=deferred_st)
                 return
             if attempt == 2 and browser is not None:
                 try:
@@ -322,17 +333,38 @@ def run(
                 mod = importlib.import_module(f".adapters.{src['adapter']}", __package__)
                 browser = browser or _open_browser(source_deadline)
                 browser.deadline = source_deadline
+                if getattr(browser, "robots", None) is not None and browser.robots is not fetch:
+                    browser.robots.deadline = source_deadline
                 browser.delay = src.get("delay", 2.5)
                 got = mod.collect(src, browser, now)
                 if is_fallback:
                     meta["via"] = "browser"
                 _finish_success(src, meta, got, prior_elapsed + (time.monotonic() - t0))
             except Exception as e:  # noqa: BLE001 - one source must never stop the others
-                if attempt == 1 and isinstance(e, Blocked) and src.get("browser") and "robots" not in str(e):
-                    retries.append(src)
-                    _log(f"{sid:24} blocked ({str(e)[:80]}); will retry at the end")
+                total_seconds = prior_elapsed + (time.monotonic() - t0)
+                err_text = str(e)
+                prev_blocked = previous.get("sources", {}).get(sid, {}).get("status") == "blocked"
+                blocked_st = {
+                    **meta,
+                    "status": "blocked" if isinstance(e, Blocked) else "failed",
+                    "error": f"{type(e).__name__}: {e}"[:300],
+                    "last_ok": _last_ok(previous, sid),
+                    "checked_at": now,
+                    "seconds": round(total_seconds, 1),
+                }
+                if (
+                    attempt == 1
+                    and isinstance(e, Blocked)
+                    and src.get("browser")
+                    and "robots" not in err_text
+                    and "budget" not in err_text
+                    and not prev_blocked
+                    and time.monotonic() < min(source_deadline, run_deadline)
+                ):
+                    retries.append((src, total_seconds, blocked_st))
+                    _log(f"{sid:24} blocked ({err_text[:80]}); will retry at the end")
                     return
-                _record_error(src, meta, e, prior_elapsed + (time.monotonic() - t0))
+                _record_error(src, meta, e, total_seconds)
 
         try:
             while True:
@@ -341,8 +373,8 @@ def run(
                     break
                 src, is_fallback, prior_elapsed = item
                 _run_browser_source(src, 1, is_fallback, prior_elapsed)
-            for src in retries:
-                _run_browser_source(src, 2, False, 0.0)
+            for src, prior_elapsed, deferred_st in retries:
+                _run_browser_source(src, 2, False, prior_elapsed, deferred_st=deferred_st)
         finally:
             if browser is not None:
                 browser.close()
@@ -362,7 +394,14 @@ def run(
             got = mod.collect(src, source_fetch, now)
             _finish_success(src, meta, got, time.monotonic() - t0)
         except Blocked as e:
-            if mod is not None and getattr(mod, "BROWSER_FALLBACK", False) and not skip_browser:
+            err_text = str(e)
+            if (
+                mod is not None
+                and getattr(mod, "BROWSER_FALLBACK", False)
+                and not skip_browser
+                and "robots" not in err_text
+                and "budget" not in err_text
+            ):
                 _log(f"{sid:24} {e}; retrying in the browser")
                 browser_queue.put((src, True, time.monotonic() - t0))
                 return
