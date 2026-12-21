@@ -292,3 +292,34 @@ def test_variants_from_linear_time_on_unclosed_jsonld_script_tags():
     assert variants == []
     assert elapsed < 0.25, f"variants_from() took too long on unclosed tags: {elapsed:.3f}s"
 
+
+def test_gunzip_bounded_rejects_gzip_bomb():
+    from supps.http import ResponseTooLarge
+
+    bomb = gzip.compress(b"x" * 2048)
+    with pytest.raises(ResponseTooLarge, match="decompressed sitemap"):
+        jsonld._gunzip_bounded(bomb, 512, "https://shop.example/sitemap.xml.gz")
+
+
+def test_fetch_xml_propagates_response_too_large_and_robots_blocked_under_browser():
+    from supps.http import ResponseTooLarge
+
+    def _too_big(url, max_bytes=None):
+        raise ResponseTooLarge(f"too big {url}")
+
+    def _robots_block(url, max_bytes=None):
+        raise Blocked("robots.txt crawl-delay 600s exceeds max")
+
+    browser_big = SimpleNamespace(
+        robots=SimpleNamespace(get=_too_big),
+        text=lambda u: (_ for _ in ()).throw(AssertionError("must not bypass ResponseTooLarge via browser")),
+    )
+    with pytest.raises(ResponseTooLarge):
+        jsonld._fetch_xml(browser_big, "https://shop.example/sitemap.xml")
+
+    browser_robots = SimpleNamespace(
+        robots=SimpleNamespace(get=_robots_block),
+        text=lambda u: (_ for _ in ()).throw(AssertionError("must not bypass robots Blocked via browser")),
+    )
+    with pytest.raises(Blocked, match="robots"):
+        jsonld._fetch_xml(browser_robots, "https://shop.example/sitemap.xml")

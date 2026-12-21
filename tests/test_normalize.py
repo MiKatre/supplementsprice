@@ -320,4 +320,3 @@ def test_clean_linear_time_on_unclosed_script_and_style_tags():
     assert clean("<style>" * 10000) == ""
     elapsed = time.perf_counter() - t0
     assert elapsed < 0.25, f"clean() took too long on unclosed tags: {elapsed:.3f}s"
-
