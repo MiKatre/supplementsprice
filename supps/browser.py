@@ -11,6 +11,7 @@ import time
 from urllib.parse import urlsplit
 
 from .http import Blocked, Fetcher
+from .netsec import UnsafeURLError, validate_url
 
 CHALLENGE = re.compile(
     r"just a moment|attention required|access denied|robot check|are you a robot|captcha|"
@@ -45,6 +46,14 @@ class Browser:
         self._canonical: dict[str, str] = {}
         self.deadline = float("inf")  # set per source by the collector
 
+    def _handle_route(self, route):
+        try:
+            validate_url(route.request.url)
+        except UnsafeURLError:
+            route.abort()
+            return
+        route.continue_()
+
     def _new_context(self):
         context = self.browser.new_context(
             locale="es-ES",
@@ -53,6 +62,7 @@ class Browser:
         )
         context.set_default_timeout(30000)
         context.set_default_navigation_timeout(45000)
+        context.route("**/*", self._handle_route)
         return context
 
     def fresh(self):
@@ -72,6 +82,7 @@ class Browser:
             self.robots.close()
 
     def goto(self, url: str, wait: str = "domcontentloaded", settle: float = 1.0):
+        validate_url(url)
         if not self.robots.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         if self.pages >= self.max_pages:
@@ -115,17 +126,21 @@ class Browser:
     def _fetch(self, url: str) -> str:
         """GET from inside the page (real Chrome, same cookies). Opens the shop's home page first so any
         interstitial check runs once, like a person landing on the site."""
+        validate_url(url)
         origin = "{0.scheme}://{0.netloc}".format(urlsplit(url))
         if origin not in self._origins:
             self.goto(origin + "/", settle=1.5)
             self._origins.add(origin)
             landed = self.page.evaluate("location.origin")
-            if landed != origin:  # e.g. inshape-nutrition.com → www.inshape-nutrition.com
+            # e.g. inshape-nutrition.com → www.inshape-nutrition.com
+            if landed and landed != "null" and landed != origin:
+                validate_url(landed)
                 self._canonical[origin] = landed
         if origin in self._canonical:
             url = self._canonical[origin] + url[len(origin):]
         elif self.page.evaluate("location.origin") != origin:
             self.goto(origin + "/", settle=1.0)
+        validate_url(url)
         if not self.robots.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         if time.monotonic() > self.deadline:

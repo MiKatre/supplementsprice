@@ -5,6 +5,7 @@ import re
 
 from ..cache import ENRICH, enrich_whey_browser
 from ..model import Offer
+from ..netsec import host_matches, is_http_url
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -35,6 +36,7 @@ def _eur(s: str) -> float:
 
 
 def collect(src: dict, browser, now: str) -> list[Offer]:
+    allowed_hosts = [h for h in (src.get("base"), src.get("url"), *src["categories"]) if h]
     seen, offers = set(), []
     for cat in src["categories"]:
         for start in range(0, src.get("max_results", 160), 40):
@@ -43,6 +45,9 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
             if not cards:
                 break
             for c in cards:
+                href = (c.get("href") or "").split("?")[0]
+                if not is_http_url(href) or not host_matches(href, allowed_hosts):
+                    continue
                 if c["href"] in seen:
                     continue
                 seen.add(c["href"])

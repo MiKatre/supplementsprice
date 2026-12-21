@@ -12,6 +12,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 from ..cache import ENRICH, enrich_whey_browser
 from ..http import Blocked
 from ..model import Offer, Variant, group_variants
+from ..netsec import host_matches, is_http_url
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -234,10 +235,15 @@ def _discover_sitemaps(src: dict, fetch) -> list[str]:
 
 def _sitemap_urls(src: dict, fetch) -> tuple[list[str], Exception | None]:
     base = (src.get("base") or src["url"]).rstrip("/")
-    host = urlsplit(base).netloc.split(":")[0].lower().removeprefix("www.")
+    cfg_sm = src.get("sitemap")
+    extra_hosts = [cfg_sm] if isinstance(cfg_sm, str) else list(cfg_sm) if isinstance(cfg_sm, list) else []
+    allowed_hosts = [base, *extra_hosts]
     include = re.compile(src["include"]) if src.get("include") else None
     sub_filter = re.compile(src["sitemap_filter"]) if src.get("sitemap_filter") else None
-    queue = list(dict.fromkeys(_discover_sitemaps(src, fetch)))
+    queue = [
+        sm for sm in dict.fromkeys(_discover_sitemaps(src, fetch))
+        if is_http_url(sm) and host_matches(sm, allowed_hosts)
+    ]
     seen: set[str] = set()
     by_kind: dict[str, list[str]] = {"creatine": [], "whey": [], "other": []}
     last_err: Exception | None = None
@@ -248,6 +254,8 @@ def _sitemap_urls(src: dict, fetch) -> tuple[list[str], Exception | None]:
         if sm in seen:
             continue
         seen.add(sm)
+        if not is_http_url(sm) or not host_matches(sm, allowed_hosts):
+            continue
         if not _allowed(fetch, sm):
             continue
         try:
@@ -266,13 +274,14 @@ def _sitemap_urls(src: dict, fetch) -> tuple[list[str], Exception | None]:
                     continue
                 if sub_filter and not sub_filter.search(u):
                     continue
+                if not is_http_url(u) or not host_matches(u, allowed_hosts):
+                    continue
                 queue.append(u)
         else:
             for u in locs:
                 if include and not include.search(u):
                     continue
-                u_host = urlsplit(u).netloc.split(":")[0].lower()
-                if u_host != host and not u_host.endswith("." + host):
+                if not is_http_url(u) or not host_matches(u, allowed_hosts):
                     continue
                 slug = re.sub(r"[-_/.]+", " ", unquote(urlsplit(u).path))
                 kind = classify(slug)
@@ -327,8 +336,11 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
             print(f"  {src['id']}: category unavailable {cat}: {e}"[:160])
             continue
         tested_cat = bool(re.search(r"informed", cat))
+        allowed_hosts = [h for h in (src.get("base"), src.get("url"), cat) if h]
         for href in hrefs:
             url = urljoin(cat, href).split("#")[0]
+            if not is_http_url(url) or not host_matches(url, allowed_hosts):
+                continue
             links[url] = links.get(url, False) or tested_cat
     offers = []
     for url, tested_cat in list(links.items())[: src.get("max_products", 120)]:

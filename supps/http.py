@@ -2,10 +2,15 @@
 
 import re
 import time
-from urllib.parse import urlsplit
+from urllib.parse import urljoin, urlsplit
 
 import httpx
 from protego import Protego
+
+from .netsec import validate_url
+
+MAX_REDIRECTS = 5
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
 
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
@@ -26,7 +31,7 @@ class Fetcher:
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
-            follow_redirects=True,
+            follow_redirects=False,
         )
         self.delay = delay
         self.max_requests = max_requests
@@ -39,11 +44,32 @@ class Fetcher:
     def close(self):
         self.client.close()
 
+    def _get_with_redirects(self, url: str, **kw) -> httpx.Response:
+        kw.pop("follow_redirects", None)
+        current_url = url
+        for hop in range(MAX_REDIRECTS + 1):
+            validate_url(current_url)
+            r = self.client.get(current_url, **kw)
+            if r.status_code in REDIRECT_STATUSES:
+                location = (r.headers.get("location") or "").strip()
+                if not location:
+                    return r
+                if hop >= MAX_REDIRECTS:
+                    raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+                next_url = urljoin(current_url, location)
+                validate_url(next_url)
+                current_url = next_url
+                continue
+            return r
+        raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+
     def robots(self, url: str) -> Protego | None:
         base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
         if base not in self._robots:
+            robots_url = base + "/robots.txt"
+            validate_url(robots_url)
             try:
-                r = self.client.get(base + "/robots.txt")
+                r = self._get_with_redirects(robots_url)
                 self._robots[base] = Protego.parse(r.text) if r.status_code == 200 else None
             except httpx.HTTPError:
                 self._robots[base] = None
@@ -70,6 +96,7 @@ class Fetcher:
         self._last[host] = time.monotonic()
 
     def get(self, url: str, **kw) -> httpx.Response:
+        validate_url(url)
         if not self.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
         if self.requests >= self.max_requests:
@@ -80,7 +107,7 @@ class Fetcher:
             self._wait(url)
             self.requests += 1
             try:
-                r = self.client.get(url, **kw)
+                r = self._get_with_redirects(url, **kw)
             except httpx.TransportError:
                 if attempt == 2:
                     raise

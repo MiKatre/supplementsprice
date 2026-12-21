@@ -10,7 +10,8 @@ from supps.adapters import amazon, jsonld
 from supps.http import USER_AGENT, Blocked, Fetcher
 
 
-def test_fetcher_live_local_http_server():
+def test_fetcher_live_local_http_server(monkeypatch):
+    monkeypatch.setattr("supps.http.validate_url", lambda url, **kw: url)
     seen_ua: list[str] = []
 
     class Handler(http.server.BaseHTTPRequestHandler):

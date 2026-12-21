@@ -5,6 +5,7 @@ import json
 import re
 
 from ..model import Offer, Variant, group_variants
+from ..netsec import host_matches, is_http_url
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -33,15 +34,22 @@ CONFIG_JS = r"""() => {
 
 
 def collect(src: dict, browser, now: str) -> list[Offer]:
+    categories = src.get("categories", CATEGORIES)
+    allowed_hosts = [h for h in (src.get("base"), src.get("url"), *categories) if h]
     links: dict[str, str] = {}
-    for cat in src.get("categories", CATEGORIES):
+    for cat in categories:
         browser.goto(cat)
         browser.scroll(8)
         for href, name in browser.eval(
             """() => [...document.querySelectorAll('main a[href*="/marcas/"]')]
                  .map(a => [a.href.split(/[?#]/)[0], (a.innerText || a.title || '').trim()])"""
         ):
-            if re.search(r"/marcas/[^/]+/[^/]+$", href) and href not in links:
+            if (
+                is_http_url(href)
+                and host_matches(href, allowed_hosts)
+                and re.search(r"/marcas/[^/]+/[^/]+$", href)
+                and href not in links
+            ):
                 links[href] = name
     offers = []
     for url in links:
