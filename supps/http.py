@@ -22,7 +22,13 @@ class Blocked(Exception):
 
 
 class Fetcher:
-    def __init__(self, delay: float = 1.5, timeout: float = 25, max_requests: int = 5000):
+    def __init__(
+        self,
+        delay: float = 1.5,
+        timeout: float = 25,
+        max_requests: int = 5000,
+        max_crawl_delay: float = 30.0,
+    ):
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
@@ -30,6 +36,7 @@ class Fetcher:
         )
         self.delay = delay
         self.max_requests = max_requests
+        self.max_crawl_delay = max_crawl_delay
         self.requests = 0
         self._robots: dict[str, Protego | None] = {}
         self._sitemaps: dict[str, list[str]] = {}
@@ -63,9 +70,15 @@ class Fetcher:
     def _wait(self, url: str):
         host = urlsplit(url).netloc
         rp = self.robots(url)
-        delay = max(self.delay, (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0)
-        wait = self._last.get(host, 0) + delay - time.monotonic()
+        crawl_delay = (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0
+        if crawl_delay > self.max_crawl_delay:
+            raise Blocked(f"robots.txt crawl-delay {crawl_delay:g}s exceeds max {self.max_crawl_delay:g}s for {host}")
+        delay = max(self.delay, crawl_delay)
+        now = time.monotonic()
+        wait = self._last.get(host, 0) + delay - now
         if wait > 0:
+            if now + wait > self.deadline:
+                raise Blocked("time budget for this source exhausted")
             time.sleep(wait)
         self._last[host] = time.monotonic()
 

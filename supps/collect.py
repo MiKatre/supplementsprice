@@ -224,7 +224,12 @@ def run(
                     try:
                         got = mod.collect(src, fetch, now)
                     except Blocked as e:
-                        if not getattr(mod, "BROWSER_FALLBACK", False) or skip_browser:
+                        if (
+                            not getattr(mod, "BROWSER_FALLBACK", False)
+                            or skip_browser
+                            or "robots" in str(e)
+                            or "time budget" in str(e)
+                        ):
                             raise
                         print(f"{sid:24} {e}; retrying in the browser", flush=True)
                         browser = browser or _browser(source_deadline)
