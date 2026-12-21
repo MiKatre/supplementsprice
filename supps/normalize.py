@@ -4,9 +4,9 @@ Everything here is pure and conservative: when a fact can't be read with confide
 and the offer is either dropped (no size) or shown without the derived number (no protein).
 """
 
-import html
 import re
 import unicodedata
+from html.parser import HTMLParser
 from urllib.parse import urlsplit
 
 
@@ -79,15 +79,52 @@ _NOT_NET_WEIGHT = re.compile(
 )
 
 
+_SKIP_TAGS = frozenset({"script", "style"})
+_BLOCK_TAGS = frozenset({"p", "div", "li", "tr", "td", "th", "h1", "h2", "h3", "h4", "h5", "h6"})
+
+
+class _TextExtractor(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self._skip = 0
+        self._parts: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs):
+        if tag in _SKIP_TAGS:
+            if self._skip == 0:
+                self._parts.append(" ")
+            self._skip += 1
+        elif self._skip == 0:
+            self._parts.append("\n" if tag == "br" else " ")
+
+    def handle_endtag(self, tag: str):
+        if tag in _SKIP_TAGS:
+            if self._skip > 0:
+                self._skip -= 1
+        elif self._skip == 0:
+            if tag in _BLOCK_TAGS:
+                self._parts.append("\n")
+            elif tag != "br":
+                self._parts.append(" ")
+
+    def handle_data(self, data: str):
+        if self._skip == 0:
+            self._parts.append(data)
+
+    def handle_comment(self, data: str):
+        if self._skip == 0:
+            self._parts.append(" ")
+
+
 def clean(text: str | None) -> str:
     """HTML → collapsed plain text."""
     if not text:
         return ""
-    text = re.sub(r"<(script|style)[^>]*>.*?</\1>", " ", text, flags=re.S | re.I)
-    text = re.sub(r"<br\s*/?>|</(p|div|li|tr|td|th|h\d)>", "\n", text, flags=re.I)
-    text = html.unescape(re.sub(r"<[^>]+>", " ", text))
-    text = text.replace("\xa0", " ")
-    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", text)).strip()
+    parser = _TextExtractor()
+    parser.feed(text)
+    parser.close()
+    out = "".join(parser._parts).replace("\xa0", " ")
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n", out)).strip()
 
 
 def fold(text: str) -> str:

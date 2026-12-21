@@ -2,6 +2,7 @@
 
 import re
 import time
+import zlib
 from urllib.parse import urlsplit
 
 import httpx
@@ -9,6 +10,10 @@ from protego import Protego
 
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
+
+DEFAULT_MAX_BYTES = 10 * 1024 * 1024  # 10 MiB
+DEFAULT_ROBOTS_MAX_BYTES = 512 * 1024  # 512 KiB
+_CHUNK_SIZE = 65536
 
 BLOCK_MARKERS = re.compile(
     r"cf-chl-|challenge-platform|captcha-delivery|datadome|px-captcha|/distil/|"
@@ -21,8 +26,20 @@ class Blocked(Exception):
     """The shop refused us (401/403/429, challenge page, robots). Stop that source for this run."""
 
 
+class ResponseTooLarge(ValueError):
+    """The response exceeded the configured decompressed byte limit."""
+
+
 class Fetcher:
-    def __init__(self, delay: float = 1.5, timeout: float = 25, max_requests: int = 5000):
+    def __init__(
+        self,
+        delay: float = 1.5,
+        timeout: float = 25,
+        max_requests: int = 5000,
+        max_crawl_delay: float = 30.0,
+        max_bytes: int | None = DEFAULT_MAX_BYTES,
+        robots_max_bytes: int = DEFAULT_ROBOTS_MAX_BYTES,
+    ):
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
@@ -30,6 +47,9 @@ class Fetcher:
         )
         self.delay = delay
         self.max_requests = max_requests
+        self.max_crawl_delay = max_crawl_delay
+        self.max_bytes = max_bytes
+        self.robots_max_bytes = robots_max_bytes
         self.requests = 0
         self._robots: dict[str, Protego | None] = {}
         self._sitemaps: dict[str, list[str]] = {}
@@ -39,13 +59,56 @@ class Fetcher:
     def close(self):
         self.client.close()
 
+    def _stream_get(self, url: str, *, max_bytes: int | None, **kw) -> httpx.Response:
+        with self.client.stream("GET", url, **kw) as r:
+            if max_bytes is not None:
+                raw_len = r.headers.get("content-length")
+                if raw_len is not None:
+                    try:
+                        content_length = int(raw_len.strip())
+                    except ValueError:
+                        content_length = None
+                    if content_length is not None and content_length > max_bytes:
+                        raise ResponseTooLarge(
+                            f"response Content-Length {content_length} exceeds limit of {max_bytes} bytes for {url}"
+                        )
+            chunks: list[bytes] = []
+            total = 0
+            enc = (r.headers.get("content-encoding") or "").strip().lower()
+            if max_bytes is not None and enc in ("gzip", "x-gzip"):
+                dec = zlib.decompressobj(16 + zlib.MAX_WBITS)
+                for raw_chunk in r.iter_raw(chunk_size=16384):
+                    data = raw_chunk
+                    while data:
+                        out = dec.decompress(data, max_bytes - total + 1)
+                        total += len(out)
+                        if total > max_bytes:
+                            raise ResponseTooLarge(f"response body exceeded limit of {max_bytes} bytes for {url}")
+                        if out:
+                            chunks.append(out)
+                        data = dec.unconsumed_tail
+                tail = dec.flush(max_bytes - total + 1)
+                total += len(tail)
+                if total > max_bytes:
+                    raise ResponseTooLarge(f"response body exceeded limit of {max_bytes} bytes for {url}")
+                if tail:
+                    chunks.append(tail)
+            else:
+                for chunk in r.iter_bytes(chunk_size=_CHUNK_SIZE):
+                    total += len(chunk)
+                    if max_bytes is not None and total > max_bytes:
+                        raise ResponseTooLarge(f"response body exceeded limit of {max_bytes} bytes for {url}")
+                    chunks.append(chunk)
+            r._content = b"".join(chunks)
+            return r
+
     def robots(self, url: str) -> Protego | None:
         base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
         if base not in self._robots:
             try:
-                r = self.client.get(base + "/robots.txt")
+                r = self._stream_get(base + "/robots.txt", max_bytes=self.robots_max_bytes)
                 self._robots[base] = Protego.parse(r.text) if r.status_code == 200 else None
-            except httpx.HTTPError:
+            except (httpx.HTTPError, ResponseTooLarge):
                 self._robots[base] = None
         return self._robots[base]
 
@@ -63,24 +126,33 @@ class Fetcher:
     def _wait(self, url: str):
         host = urlsplit(url).netloc
         rp = self.robots(url)
-        delay = max(self.delay, (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0)
-        wait = self._last.get(host, 0) + delay - time.monotonic()
+        crawl_delay = (rp.crawl_delay(ROBOTS_AGENT) or 0) if rp else 0
+        if crawl_delay > self.max_crawl_delay:
+            raise Blocked(f"robots.txt crawl-delay {crawl_delay:g}s exceeds max {self.max_crawl_delay:g}s for {host}")
+        delay = max(self.delay, crawl_delay)
+        now = time.monotonic()
+        if now > self.deadline:
+            raise Blocked("time budget for this source exhausted")
+        wait = self._last.get(host, 0) + delay - now
         if wait > 0:
+            if now + wait > self.deadline:
+                raise Blocked("time budget for this source exhausted")
             time.sleep(wait)
         self._last[host] = time.monotonic()
 
-    def get(self, url: str, **kw) -> httpx.Response:
+    def get(self, url: str, *, max_bytes: int | None = None, **kw) -> httpx.Response:
         if not self.allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
-        if self.requests >= self.max_requests:
-            raise Blocked("request budget for this run exhausted")
-        if time.monotonic() > self.deadline:
-            raise Blocked("time budget for this source exhausted")
+        limit = self.max_bytes if max_bytes is None else max_bytes
         for attempt in (1, 2):
+            if self.requests >= self.max_requests:
+                raise Blocked("request budget for this run exhausted")
+            if time.monotonic() > self.deadline:
+                raise Blocked("time budget for this source exhausted")
             self._wait(url)
             self.requests += 1
             try:
-                r = self.client.get(url, **kw)
+                r = self._stream_get(url, max_bytes=limit, **kw)
             except httpx.TransportError:
                 if attempt == 2:
                     raise
