@@ -162,6 +162,7 @@ def run(
     fetch = Fetcher()
     browser = None
     statuses, offers = {}, []
+    elapsed_by_source: dict[str, float] = {}
     # Browser sources that hit a challenge get one more try at the end, in a fresh browser context:
     # these checks are often intermittent, and by then the run has spent a few minutes elsewhere.
     queue = [(1, s) for s in load_sources()]
@@ -237,6 +238,8 @@ def run(
                     raise RuntimeError("returned no creatine or whey offers")
                 kept = filter_carried_offers(prev_by_shop.get(sid, []), now, max_age_days)
                 reason = partial_reason(rows, kept, src)
+                total_seconds = elapsed_by_source.get(sid, 0.0) + (time.monotonic() - t0)
+                elapsed_by_source[sid] = total_seconds
                 if reason:
                     offers += kept
                     statuses[sid] = {
@@ -247,7 +250,7 @@ def run(
                         "reason": reason,
                         "last_ok": _last_ok(previous, sid),
                         "checked_at": now,
-                        "seconds": round(time.monotonic() - t0, 1),
+                        "seconds": round(total_seconds, 1),
                     }
                 else:
                     offers += rows
@@ -256,16 +259,26 @@ def run(
                         "status": "ok",
                         "offers": len(rows),
                         "checked_at": now,
-                        "seconds": round(time.monotonic() - t0, 1),
+                        "seconds": round(total_seconds, 1),
                     }
             except Exception as e:  # noqa: BLE001 - one source must never stop the others
+                total_seconds = elapsed_by_source.get(sid, 0.0) + (time.monotonic() - t0)
+                elapsed_by_source[sid] = total_seconds
                 if isinstance(e, Watchdog) and browser:
                     try:
                         browser.close()
                     except Exception:  # noqa: BLE001 - it's already wedged; start a fresh one next time
                         pass
                     browser = None
-                if attempt == 1 and isinstance(e, Blocked) and src.get("browser") and "robots" not in str(e):
+                prev_blocked = previous.get("sources", {}).get(sid, {}).get("status") == "blocked"
+                if (
+                    attempt == 1
+                    and isinstance(e, Blocked)
+                    and src.get("browser")
+                    and "robots" not in str(e)
+                    and not prev_blocked
+                    and time.monotonic() < run_deadline
+                ):
                     queue.append((2, src))
                     print(f"{sid:24} blocked ({str(e)[:80]}); will retry at the end", flush=True)
                     signal.alarm(0)
@@ -279,7 +292,7 @@ def run(
                     "kept_offers": len(kept),
                     "last_ok": _last_ok(previous, sid),
                     "checked_at": now,
-                    "seconds": round(time.monotonic() - t0, 1),
+                    "seconds": round(total_seconds, 1),
                 }
                 if not isinstance(e, Blocked):
                     traceback.print_exc()
