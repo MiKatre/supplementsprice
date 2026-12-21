@@ -15,11 +15,26 @@ from ..normalize import (
 )
 
 
-def _price(prices: dict, key: str) -> float | None:
-    raw = prices.get(key)
-    if raw in (None, ""):
+def _price(prices: dict | None, key: str) -> float | None:
+    if not isinstance(prices, dict):
         return None
-    return int(raw) / 10 ** int(prices.get("currency_minor_unit", 2))
+    raw = prices.get(key)
+    if raw in (None, "") or isinstance(raw, bool):
+        return None
+    raw_unit = prices.get("currency_minor_unit", 2)
+    if isinstance(raw_unit, (bool, float)):
+        return None
+    try:
+        unit = int(raw_unit)
+    except (TypeError, ValueError):
+        return None
+    if not 0 <= unit <= 6:
+        return None
+    try:
+        amount = int(raw)
+    except (TypeError, ValueError):
+        return None
+    return amount / 10**unit
 
 
 def collect(src: dict, fetch, now: str) -> list[Offer]:
