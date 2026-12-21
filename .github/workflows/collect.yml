@@ -87,5 +87,6 @@ jobs:
           print(f"## {r['offers']} offers · {r['by_kind']}")
           print("| source | status | offers | seconds | error |\n|---|---|---|---|---|")
           for sid, s in r["sources"].items():
-              print(f"| {sid} | {s['status']} | {s.get('offers', s.get('kept_offers', ''))} | {s.get('seconds', '')} | {s.get('error', '')[:140]} |")
+              detail = (s.get('error') or s.get('reason') or '')[:140]
+              print(f"| {sid} | {s['status']} | {s.get('offers', s.get('kept_offers', ''))} | {s.get('seconds', '')} | {detail} |")
           PY
