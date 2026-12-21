@@ -10,6 +10,10 @@ from protego import Protego
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
 
+DEFAULT_MAX_BYTES = 10 * 1024 * 1024
+DEFAULT_ROBOTS_MAX_BYTES = 512 * 1024
+_CHUNK_SIZE = 65536
+
 BLOCK_MARKERS = re.compile(
     r"cf-chl-|challenge-platform|captcha-delivery|datadome|px-captcha|/distil/|"
     r"Access Denied</title>|Attention Required|Just a moment\.\.\.|Pardon Our Interruption",
@@ -21,8 +25,19 @@ class Blocked(Exception):
     """The shop refused us (401/403/429, challenge page, robots). Stop that source for this run."""
 
 
+class ResponseTooLarge(Exception):
+    """The response exceeded the configured decompressed byte limit."""
+
+
 class Fetcher:
-    def __init__(self, delay: float = 1.5, timeout: float = 25, max_requests: int = 5000):
+    def __init__(
+        self,
+        delay: float = 1.5,
+        timeout: float = 25,
+        max_requests: int = 5000,
+        max_bytes: int = DEFAULT_MAX_BYTES,
+        robots_max_bytes: int = DEFAULT_ROBOTS_MAX_BYTES,
+    ):
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
@@ -30,6 +45,8 @@ class Fetcher:
         )
         self.delay = delay
         self.max_requests = max_requests
+        self.max_bytes = max_bytes
+        self.robots_max_bytes = robots_max_bytes
         self.requests = 0
         self._robots: dict[str, Protego | None] = {}
         self._sitemaps: dict[str, list[str]] = {}
@@ -39,13 +56,35 @@ class Fetcher:
     def close(self):
         self.client.close()
 
+    def _stream_get(self, url: str, *, max_bytes: int, **kw) -> httpx.Response:
+        with self.client.stream("GET", url, **kw) as r:
+            raw_len = r.headers.get("content-length")
+            if raw_len is not None:
+                try:
+                    content_length = int(raw_len.strip())
+                except ValueError:
+                    content_length = None
+                if content_length is not None and content_length > max_bytes:
+                    raise ResponseTooLarge(
+                        f"response Content-Length {content_length} exceeds limit of {max_bytes} bytes for {url}"
+                    )
+            chunks: list[bytes] = []
+            total = 0
+            for chunk in r.iter_bytes(chunk_size=_CHUNK_SIZE):
+                total += len(chunk)
+                if total > max_bytes:
+                    raise ResponseTooLarge(f"response body exceeded limit of {max_bytes} bytes for {url}")
+                chunks.append(chunk)
+            r._content = b"".join(chunks)
+            return r
+
     def robots(self, url: str) -> Protego | None:
         base = "{0.scheme}://{0.netloc}".format(urlsplit(url))
         if base not in self._robots:
             try:
-                r = self.client.get(base + "/robots.txt")
+                r = self._stream_get(base + "/robots.txt", max_bytes=self.robots_max_bytes)
                 self._robots[base] = Protego.parse(r.text) if r.status_code == 200 else None
-            except httpx.HTTPError:
+            except (httpx.HTTPError, ResponseTooLarge):
                 self._robots[base] = None
         return self._robots[base]
 
@@ -80,7 +119,7 @@ class Fetcher:
             self._wait(url)
             self.requests += 1
             try:
-                r = self.client.get(url, **kw)
+                r = self._stream_get(url, max_bytes=self.max_bytes, **kw)
             except httpx.TransportError:
                 if attempt == 2:
                     raise
