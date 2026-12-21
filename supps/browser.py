@@ -30,14 +30,11 @@ class Browser:
         from playwright.sync_api import sync_playwright
 
         self._pw = sync_playwright().start()
-        self.browser = self._pw.chromium.launch(headless=os.environ.get("HEADED") != "1")
-        self.context = self.browser.new_context(
-            locale="es-ES",
-            timezone_id="Europe/Madrid",
-            viewport={"width": 1366, "height": 900},
+        self.browser = self._pw.chromium.launch(
+            headless=os.environ.get("HEADED") != "1",
+            args=["--disable-blink-features=AutomationControlled"],
         )
-        self.context.set_default_timeout(30000)
-        self.context.set_default_navigation_timeout(45000)
+        self.context = self._new_context()
         self.page = self.context.new_page()
         self.delay = delay
         self.max_pages = max_pages
@@ -48,14 +45,20 @@ class Browser:
         self._canonical: dict[str, str] = {}
         self.deadline = float("inf")  # set per source by the collector
 
+    def _new_context(self):
+        context = self.browser.new_context(
+            locale="es-ES",
+            timezone_id="Europe/Madrid",
+            viewport={"width": 1366, "height": 900},
+        )
+        context.set_default_timeout(30000)
+        context.set_default_navigation_timeout(45000)
+        return context
+
     def fresh(self):
         """New browser context (no cookies) for a second attempt at a source that challenged us."""
         self.context.close()
-        self.context = self.browser.new_context(
-            locale="es-ES", timezone_id="Europe/Madrid", viewport={"width": 1366, "height": 900}
-        )
-        self.context.set_default_timeout(30000)
-        self.context.set_default_navigation_timeout(45000)
+        self.context = self._new_context()
         self.page = self.context.new_page()
         self._origins.clear()
         self._canonical.clear()

@@ -11,9 +11,10 @@ import unicodedata
 CREATINE = re.compile(r"cr[eé]atin", re.I)
 # Creatine products that aren't plain powder, or blends where creatine isn't the point.
 CREATINE_EXCLUDE = re.compile(
-    r"gumm|gominol|chewable|mastic|c[aá]psul|caps\b|g[eé]lules?|tabs?\b|tablet|comprim|pastill|"
+    r"gumm|gominol|gommes?|m[aâ]cher|\bchew(?:ables?|s)?\b|mastic|c[aá]psul|caps\b|g[eé]lules?|tabs?\b|tablet|comprim|pastill|"
     r"complex|pre[- ]?work|pre[- ]?entreno|pre[- ]?training|gainer|ganador|\bhcl\b|kre[- ]?alk|alcalin|"
-    r"evokalyn|nitrate|malate|citrate|orotat|magnapower|creatin[ae]? ?\+|\+ ?cr[eé]atin|"
+    r"evokalyn|nitrate|malate|citrate|orotat|magna[- ]?power|creatin[ae]? ?\+|\+ ?cr[eé]atin|"
+    r"xplode|hydrazero|creatine[- ]?water|platinum[- ]?creatine[- ]?plus|"
     r"amino|eaa|bcaa|electrolyt|electrolit|[eé]lectrolyt|hydration|hydratation|hidrataci|isotonic|recovery|recuper|shot|gel\b|bar\b|barrit|pack\b|duo\b|bundle|"
     r"lote|kit\b|sachet|sobre|stick|monodos|caja\b|box\b|\bx\s?\d+\s*(?:sobres|sticks)|"
     r"whey|prot[eé][ií]?n|soja|gainer|carb|maltodex|beta[- ]?alan|glutamin|taurin|caf[eé]ine|cafe[ií]na|"
@@ -21,7 +22,7 @@ CREATINE_EXCLUDE = re.compile(
     r"\s\+\s|gratis|free\b|offert",
     re.I,
 )
-WHEY = re.compile(r"whey|suero|lactos[eé]rum|isolat|aislad|\bwpi\b|\bwpc\b|prot[eé]ine? de lait|protimuscle", re.I)
+WHEY = re.compile(r"whey|suero|lactos[eé]rum|isolat|aislad|\bwpi\b|\bwpc\b", re.I)
 # Whey-adjacent products that would distort a €/kg comparison.
 WHEY_EXCLUDE = re.compile(
     r"no ?whey|syntha|secuencial|sequential|multi[- ]?phase|"
@@ -29,8 +30,10 @@ WHEY_EXCLUDE = re.compile(
     r"collag|col[aá]geno|"
     r"\bbar\b|bars\b|barre|barrit|cookie|galleta|cr[eè]me de riz|crema de arroz|rice cream|pancake|porridge|"
     r"brownie|cake|crepe|cr[eê]pe|mug|pudding|snack|chips|crisp|wafer|spread|cr[eè]me|crema|"
-    r"vegan|v[eé]g[eé]tal|pea\b|guisante|pois\b|riz\b|arroz|rice|soja|soy|egg|huevo|oeuf|[oœ]uf|beef|vacuno|"
+    r"choco\s+butter\b|^\s*whey\s+choco\s*$|"
+    r"vegan|v[eé]g[eé]tal|\bplant\b|pea\b|guisante|pois\b|riz\b|arroz|rice|soja|soy|egg|huevo|oeuf|[oœ]uf|beef|vacuno|"
     r"hemp|c[aá]{1,2}?ñamo|chanvre|insect|blend de prot|mezcla de prot|multi[- ]?prot|evopro|"
+    r"protimuscle|milk protein|prot[eé]ines? de lait|prote[ií]nas? de leche|"
     r"shaker|sample|muestra|[eé]chantillon|monodos|sachet|sobre|stick|dose unique|single serv|"
     r"rtd|ready to drink|bebida|boisson|drink|batido listo|pack\b|duo\b|bundle|lote|kit\b|box\b|caja\b|"
     r"coffret|gift|regalo|cadeau|creatin|cr[eé]atin|pre[- ]?work|glutamin|bcaa|eaa\b|amino|"
@@ -78,6 +81,17 @@ def classify(title: str, extra: str = "") -> str | None:
     if WHEY.search(t) or (WHEY.search(extra) and re.search(r"prot", t, re.I)):
         return None if WHEY_EXCLUDE.search(t) else "whey"
     return None
+
+
+def valid_offer(o: dict) -> bool:
+    """Re-apply format exclusions to an already-classified offer (carry-over, manual, or pre-export)."""
+    kind = o.get("kind")
+    title = o.get("product") or ""
+    if kind == "creatine":
+        return not CREATINE_EXCLUDE.search(title)
+    if kind == "whey":
+        return not WHEY_EXCLUDE.search(title)
+    return False
 
 
 def _grams(value: str, unit: str) -> float:
@@ -146,7 +160,7 @@ def is_creapure(*texts: str | None) -> bool:
 
 
 def is_native(title: str) -> bool:
-    return bool(re.search(r"\bnati(ve|va|f)\b|protimuscle|native whey", title, re.I))
+    return bool(re.search(r"\bnati(ve|va|f)\b|native whey", title, re.I))
 
 
 # Protein per 100 g of powder, as sold. Nutrition tables first (they're the regulated part of the label),

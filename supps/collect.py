@@ -21,6 +21,7 @@ from pathlib import Path
 
 from .cache import ENRICH
 from .http import Blocked, Fetcher
+from .normalize import valid_offer
 
 ROOT = Path(__file__).resolve().parent.parent
 SOURCES = ROOT / "sources.json"
@@ -31,6 +32,28 @@ REPORT = ROOT / "runs" / "report.json"
 
 # €/kg outside these ranges is a parsing error (sample sachet, bundle, wrong size), not a deal.
 SANE = {"creatine": (6, 300), "whey": (12, 160)}
+DROP_MIN_PREV = 10
+
+
+def _last_ok(previous: dict, sid: str) -> str | None:
+    prev_src = previous.get("sources", {}).get(sid, {})
+    return prev_src.get("checked_at") if prev_src.get("status") == "ok" else prev_src.get("last_ok")
+
+
+def partial_reason(rows: list[dict], prev: list[dict], src: dict) -> str | None:
+    """Return a short reason if fresh rows look like a partial scrape of prev, else None."""
+    if not prev or src.get("allow_drop"):
+        return None
+    reasons = []
+    if len(prev) >= DROP_MIN_PREV and len(rows) * 10 < len(prev) * 6:
+        pct = round((len(prev) - len(rows)) / len(prev) * 100, 1)
+        reasons.append(f"offers dropped {len(prev)}->{len(rows)} (-{pct}%)")
+    prev_kinds = {o["kind"] for o in prev if o.get("kind") in SANE}
+    fresh_kinds = {o["kind"] for o in rows if o.get("kind") in SANE}
+    missing = sorted(prev_kinds - fresh_kinds)
+    if missing:
+        reasons.append(f"missing {', '.join(missing)}")
+    return "; ".join(reasons) or None
 
 
 class Watchdog(Exception):
@@ -73,7 +96,8 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
     previous = json.loads(LATEST.read_text()) if LATEST.exists() else {"offers": [], "sources": {}}
     prev_by_shop: dict[str, list] = {}
     for o in previous.get("offers", []):
-        prev_by_shop.setdefault(o["shop"], []).append(o)
+        if valid_offer(o):
+            prev_by_shop.setdefault(o["shop"], []).append(o)
 
     fetch = Fetcher()
     browser = None
@@ -88,9 +112,15 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             i += 1
             sid = src["id"]
             if only and sid not in only:
+                kept = prev_by_shop.get(sid, [])
                 if sid in previous.get("sources", {}):
-                    statuses[sid] = previous["sources"][sid]
-                offers += prev_by_shop.get(sid, [])
+                    st = dict(previous["sources"][sid])
+                    if st.get("offers") is not None:
+                        st["offers"] = len(kept)
+                    if st.get("kept_offers") is not None:
+                        st["kept_offers"] = len(kept)
+                    statuses[sid] = st
+                offers += kept
                 continue
             meta = {k: src.get(k) for k in ("name", "market", "url", "adapter")}
             if src.get("paused"):
@@ -105,8 +135,14 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             if attempt == 2 and browser:
                 browser.fresh()
             if src.get("browser") and skip_browser:
-                statuses[sid] = previous.get("sources", {}).get(sid, {**meta, "status": "skipped"})
-                offers += prev_by_shop.get(sid, [])
+                kept = prev_by_shop.get(sid, [])
+                st = dict(previous.get("sources", {}).get(sid, {**meta, "status": "skipped"}))
+                if st.get("offers") is not None:
+                    st["offers"] = len(kept)
+                if st.get("kept_offers") is not None:
+                    st["kept_offers"] = len(kept)
+                statuses[sid] = st
+                offers += kept
                 continue
             t0 = time.monotonic()
             source_deadline = min(run_deadline, t0 + src.get("max_minutes", 8) * 60)
@@ -133,17 +169,32 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                         got = mod.collect(src, browser, now)
                         meta["via"] = "browser"
                 rows = [o.to_dict() for o in got]
-                rows = [r for r in rows if sane(r)]
+                rows = dedupe([r for r in rows if sane(r) and valid_offer(r)])
                 if not rows and src.get("expect_offers", True):
                     raise RuntimeError("returned no creatine or whey offers")
-                offers += rows
-                statuses[sid] = {
-                    **meta,
-                    "status": "ok",
-                    "offers": len(rows),
-                    "checked_at": now,
-                    "seconds": round(time.monotonic() - t0, 1),
-                }
+                kept = prev_by_shop.get(sid, [])
+                reason = partial_reason(rows, kept, src)
+                if reason:
+                    offers += kept
+                    statuses[sid] = {
+                        **meta,
+                        "status": "partial",
+                        "partial_offers": len(rows),
+                        "kept_offers": len(kept),
+                        "reason": reason,
+                        "last_ok": _last_ok(previous, sid),
+                        "checked_at": now,
+                        "seconds": round(time.monotonic() - t0, 1),
+                    }
+                else:
+                    offers += rows
+                    statuses[sid] = {
+                        **meta,
+                        "status": "ok",
+                        "offers": len(rows),
+                        "checked_at": now,
+                        "seconds": round(time.monotonic() - t0, 1),
+                    }
             except Exception as e:  # noqa: BLE001 - one source must never stop the others
                 if isinstance(e, Watchdog) and browser:
                     try:
@@ -163,9 +214,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                     "status": "blocked" if isinstance(e, Blocked) else "failed",
                     "error": f"{type(e).__name__}: {e}"[:300],
                     "kept_offers": len(kept),
-                    "last_ok": previous.get("sources", {}).get(sid, {}).get("checked_at")
-                    if previous.get("sources", {}).get(sid, {}).get("status") == "ok"
-                    else previous.get("sources", {}).get(sid, {}).get("last_ok"),
+                    "last_ok": _last_ok(previous, sid),
                     "checked_at": now,
                     "seconds": round(time.monotonic() - t0, 1),
                 }
@@ -173,7 +222,8 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
                     traceback.print_exc()
             signal.alarm(0)
             s = statuses[sid]
-            print(f"{sid:24} {s['status']:8} {s.get('offers', s.get('kept_offers', 0)):4}  {s.get('error', '')[:120]}",
+            detail = s.get("error") or s.get("reason") or ""
+            print(f"{sid:24} {s['status']:8} {s.get('offers', s.get('kept_offers', 0)):4}  {detail[:120]}",
                   flush=True)
     finally:
         fetch.close()
@@ -189,6 +239,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
             if r["shop"] not in fresh_shops:
                 offers.append(r)
 
+    offers = [o for o in offers if valid_offer(o)]
     offers = dedupe(offers)
     offers.sort(key=lambda o: (o["kind"], o["eur_kg"]))
     data = {"generated_at": now, "sources": statuses, "offers": offers}
@@ -208,6 +259,7 @@ def run(only: set[str] | None = None, skip_browser: bool = False, budget_minutes
         "offers": len(offers),
         "by_kind": {k: sum(o["kind"] == k for o in offers) for k in SANE},
         "ok": sorted(s for s, v in statuses.items() if v["status"] == "ok"),
+        "partial": sorted(s for s, v in statuses.items() if v["status"] == "partial"),
         "failed": sorted(s for s, v in statuses.items() if v["status"] in ("failed", "blocked")),
         "requests": fetch.requests,
     }
@@ -245,9 +297,10 @@ def check_health(
     min_sources/min_ratio/min_offers thresholds are supplied.
     """
     ok_count = len(report.get("ok", []))
+    partial_count = len(report.get("partial", []))
     failed_count = len(report.get("failed", []))
     skipped_count = len(report.get("skipped", []))
-    total = ok_count + failed_count + skipped_count
+    total = ok_count + partial_count + failed_count + skipped_count
     total_offers = int(report.get("offers", 0))
     summary = f"{ok_count}/{total} sources ok, {total_offers} offers"
 

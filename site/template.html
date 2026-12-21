@@ -88,7 +88,7 @@ details summary { cursor: pointer; font-weight: 600; color: var(--ink); }
 .sources span { display: flex; gap: 6px; align-items: baseline; min-width: 0; }
 .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: var(--good); transform: translateY(-1px); }
 .dot.blocked, .dot.failed { background: var(--bad); }
-.dot.paused, .dot.skipped, .dot.reviewed { background: var(--flag); }
+.dot.paused, .dot.skipped, .dot.reviewed, .dot.partial { background: var(--flag); }
 @media (max-width: 560px) { #q { width: 100%; } .spacer { display: none; } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
@@ -280,7 +280,7 @@ function renderSources() {
   const ok = list.filter(([, s]) => s.status === 'ok').length;
   document.getElementById('sources-sum').textContent = `Sources: ${ok} of ${list.length} read automatically on ${day(DATA.generated_at)}`;
   document.getElementById('sources').innerHTML = list.map(([id, s]) => {
-    const label = { ok: `${s.offers} offers`, blocked: 'blocked us', failed: 'failed', paused: 'paused', skipped: 'not run', reviewed: 'checked by hand' }[s.status] || s.status;
+    const label = { ok: `${s.offers} offers`, partial: 'partial', blocked: 'blocked us', failed: 'failed', paused: 'paused', skipped: 'not run', reviewed: 'checked by hand' }[s.status] || s.status;
     const kept = s.status !== 'ok' && s.kept_offers ? `, showing ${s.kept_offers} older` : '';
     return `<span><i class="dot ${s.status}"></i><a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a> <span class="dim">${s.market} · ${label}${kept}</span></span>`;
   }).join('');
