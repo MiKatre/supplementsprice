@@ -17,9 +17,10 @@ import sys
 import unicodedata
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import unquote, urljoin, urlsplit
+from urllib.parse import unquote, urlsplit
 
 from .http import Fetcher
+from .netsec import is_http_url, safe_urljoin
 from .normalize import TESTED
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -260,9 +261,11 @@ def norm_brand(name: str | None) -> str:
     return s
 
 
-def _safe_registry_url(url: str, program: str) -> str | None:
+def _safe_registry_url(url: str | None, program: str) -> str | None:
+    if not url or not is_http_url(url):
+        return None
     parsed = urlsplit(url)
-    if parsed.scheme != "https":
+    if parsed.scheme.lower() != "https":
         return None
     allowed = _EXPECTED_HOSTS.get(program)
     if allowed and parsed.netloc.lower() not in allowed:
@@ -334,7 +337,7 @@ def parse_cologne_list(payload: dict) -> list[dict]:
         rel_link = (item.get("product_link") or "").strip()
         if not prod or not company or not rel_link:
             continue
-        url = _safe_registry_url(urljoin(COLOGNE_LIST_BASE, rel_link), "Cologne List")
+        url = _safe_registry_url(safe_urljoin(COLOGNE_LIST_BASE, rel_link), "Cologne List")
         if not url or url in seen:
             continue
         seen.add(url)

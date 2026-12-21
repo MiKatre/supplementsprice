@@ -1,6 +1,8 @@
 """WooCommerce Store API (/wp-json/wc/store/v1): public catalogue with per-variation prices."""
 
+from ..http import Blocked
 from ..model import Offer, Variant, group_variants
+from ..netsec import UnsafeURLError, host_matches
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -11,6 +13,7 @@ from ..normalize import (
     is_native,
     parse_grams,
     protein_per_100g,
+    safe_http_url,
     whey_type,
 )
 
@@ -59,6 +62,9 @@ def collect(src: dict, fetch, now: str) -> list[Offer]:
 
 
 def _product(src, api, fetch, p, now) -> list[Offer]:
+    url = safe_http_url(p.get("permalink"))
+    if not url or (src.get("base") and not host_matches(url, src["base"])):
+        return []
     title = clean(p["name"])
     cats = " ".join(c.get("name", "") for c in p.get("categories", []))
     kind = classify(title, cats)
@@ -68,9 +74,14 @@ def _product(src, api, fetch, p, now) -> list[Offer]:
     variants = []
     if p.get("type") == "variable" and p.get("variations"):
         for var in p["variations"][:30]:
+            vid = var.get("id")
+            if isinstance(vid, bool) or not isinstance(vid, int) or vid <= 0:
+                continue
             label = " ".join(a.get("value", "") for a in var.get("attributes", []))
             try:
-                d = fetch.json(f"{api}/{var['id']}")
+                d = fetch.json(f"{api}/{vid}")
+            except (Blocked, UnsafeURLError):
+                raise
             except Exception:
                 continue
             variants.append(
@@ -100,7 +111,7 @@ def _product(src, api, fetch, p, now) -> list[Offer]:
                 market=src["market"],
                 kind=kind,
                 product=title,
-                url=p["permalink"],
+                url=url,
                 grams=grams,
                 price=s["price"],
                 list_price=s["list_price"],

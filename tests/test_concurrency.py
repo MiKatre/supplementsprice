@@ -158,7 +158,8 @@ def test_parallel_http_pool_and_dedicated_browser_lane_speedup(tmp_path, monkeyp
     assert rep_file["offers"] == 8 and set(rep_file["sources"]) == {s["id"] for s in sources}
 
 
-def test_fetcher_per_host_serialization_and_cross_host_concurrency():
+def test_fetcher_per_host_serialization_and_cross_host_concurrency(monkeypatch):
+    monkeypatch.setattr("supps.http.validate_url", lambda url, **kw: url)
     state = {
         "in_flight": 0,
         "max_in_flight": 0,
@@ -265,6 +266,7 @@ def test_enrich_cache_thread_safety(tmp_path):
 
 
 def test_isolated_per_source_deadlines_and_prior_offer_retention(tmp_path, monkeypatch):
+    monkeypatch.setattr("supps.http.validate_url", lambda url, **kw: url)
     # Ensure signal.SIGALRM is no longer used in supps.collect
     assert not hasattr(collect, "Watchdog")
     assert not hasattr(collect, "_alarm")
@@ -473,6 +475,7 @@ def test_browser_deadline_enforcement(monkeypatch):
     import playwright.sync_api as pw_sync
 
     monkeypatch.setattr(pw_sync, "sync_playwright", fake_sync_pw)
+    monkeypatch.setattr(browser_mod, "validate_url", lambda url, **kw: url)
 
     stub_robots = SimpleNamespace(allowed=lambda url, deadline=None: True, close=lambda: None)
     b = browser_mod.Browser(delay=0, robots=stub_robots)

@@ -2,7 +2,8 @@ import tracemalloc
 
 import pytest
 
-from supps.adapters import jsonld, shopify, woo
+from supps.adapters import decathlon, jsonld, shopify, woo
+from supps.normalize import safe_http_url
 
 NOW = "2026-12-17T04:00:00+00:00"
 
@@ -194,3 +195,50 @@ def test_jsonld_product_parses_product_group(monkeypatch):
     assert row["protein_100g"] == 90.0
     assert row["eur_kg_protein"] == 40.0
     assert row["available"] is True
+
+
+def test_safe_http_url_and_adapters_reject_non_http_schemes():
+    assert safe_http_url("https://shop.example/p") == "https://shop.example/p"
+    assert safe_http_url(" http://shop.example/p ") == "http://shop.example/p"
+    for bad in (
+        "javascript:alert(1)",
+        "data:text/html,hi",
+        "vbscript:msgbox(1)",
+        "https://user:pass@shop.example/p",
+        "https://evil.com\\.shop.example/p",
+        "/relative",
+        "",
+        None,
+    ):
+        assert safe_http_url(bad) is None
+
+    src_woo = {"id": "woo-fr", "market": "FR", "base": "https://woo.example"}
+    bad_woo_product = {
+        "id": 100,
+        "name": "Creatine Monohydrate 500 g",
+        "permalink": "javascript:alert(1)",
+        "type": "simple",
+        "categories": [{"name": "Creatine"}],
+        "description": "",
+        "short_description": "",
+        "prices": {"price": "1500", "regular_price": "", "currency_minor_unit": 2},
+        "is_in_stock": True,
+    }
+    assert woo._product(src_woo, "https://woo.example/wp-json/wc/store/v1/products", None, bad_woo_product, NOW) == []
+
+    off_origin_woo = {**bad_woo_product, "permalink": "https://evilwoo.example/p/creatine"}
+    assert woo._product(src_woo, "https://woo.example/wp-json/wc/store/v1/products", None, off_origin_woo, NOW) == []
+
+    src_dec = {"id": "decathlon-es", "market": "ES"}
+    bad_card = {
+        "brand": "Domyos",
+        "title": "Creatina Monohidrato 500 g",
+        "href": "javascript:alert(1)",
+        "text": "Creatina Monohidrato 500 g\n15,99 €",
+    }
+    assert decathlon._card(src_dec, bad_card, NOW) is None
+
+    good_card = {**bad_card, "href": "https://www.decathlon.es/es/p/creatina/_/R-p-123?mc=1"}
+    offer = decathlon._card(src_dec, good_card, NOW)
+    assert offer is not None
+    assert offer.url == "https://www.decathlon.es/es/p/creatina/_/R-p-123"

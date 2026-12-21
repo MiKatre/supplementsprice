@@ -5,6 +5,7 @@ import re
 from ..cache import ENRICH
 from ..http import Blocked
 from ..model import Offer, Variant, group_variants
+from ..netsec import host_matches, safe_http_url
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -76,7 +77,10 @@ def _product(src: dict, base: str, p: dict, now: str, fetch=None, enrich_state: 
                 available=v.get("available"),
             )
         )
-    url = f"{src.get('product_base', base)}/products/{p['handle']}"
+    product_base = src.get("product_base", base)
+    url = safe_http_url(f"{product_base}/products/{p['handle']}")
+    if not url or not host_matches(url, [base, product_base]):
+        return []
     needs_size = any(v.grams is None for v in variants) and len(variants) <= 3
     protein = protein_per_100g(body) if kind == "whey" else None
     tested = bool(TESTED.search(f"{title} {body}"))

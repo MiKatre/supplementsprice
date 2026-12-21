@@ -5,6 +5,7 @@ import re
 
 from ..cache import ENRICH, enrich_whey_browser
 from ..model import Offer
+from ..netsec import host_matches, is_http_url
 from ..normalize import (
     FLAVOURLESS,
     SWEETENER_FREE,
@@ -13,6 +14,7 @@ from ..normalize import (
     is_creapure,
     is_native,
     parse_grams,
+    safe_http_url,
     whey_type,
 )
 
@@ -35,6 +37,7 @@ def _eur(s: str) -> float:
 
 
 def collect(src: dict, browser, now: str) -> list[Offer]:
+    allowed_hosts = [h for h in (src.get("base"), src.get("url"), *src["categories"]) if h]
     seen, offers = set(), []
     for cat in src["categories"]:
         for start in range(0, src.get("max_results", 160), 40):
@@ -43,9 +46,12 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
             if not cards:
                 break
             for c in cards:
-                if c["href"] in seen:
+                href = (c.get("href") or "").split("#")[0].split("?")[0]
+                if not is_http_url(href) or not host_matches(href, allowed_hosts):
                     continue
-                seen.add(c["href"])
+                if href in seen:
+                    continue
+                seen.add(href)
                 o = _card(src, c, now)
                 if o:
                     offers.append(o)
@@ -58,6 +64,12 @@ def collect(src: dict, browser, now: str) -> list[Offer]:
 
 
 def _card(src, c, now) -> Offer | None:
+    url = safe_http_url((c.get("href") or "").split("#")[0].split("?")[0])
+    if not url:
+        return None
+    allowed_hosts = [h for h in (src.get("base"), src.get("url"), *(src.get("categories") or ())) if h]
+    if allowed_hosts and not host_matches(url, allowed_hosts):
+        return None
     title = " ".join(c["title"].split())
     brand = c["brand"].replace(" picture", "").strip()
     name = title[len(brand):].strip(" -") if brand and title.upper().startswith(brand.upper()) else title
@@ -77,7 +89,7 @@ def _card(src, c, now) -> Offer | None:
         market=src["market"],
         kind=kind,
         product=name or title,
-        url=c["href"].split("?")[0],
+        url=url,
         grams=grams,
         price=price,
         list_price=_eur(lst.group(1)) if lst and _eur(lst.group(1)) > price else None,

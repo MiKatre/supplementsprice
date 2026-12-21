@@ -12,6 +12,22 @@ import time
 from urllib.parse import urlsplit
 
 from .http import Blocked, Fetcher
+from .netsec import UnsafeURLError, validate_url
+
+_FETCH_JS = """async ([u, ms]) => {
+    const opts = {credentials: 'include'};
+    if (ms != null && typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
+        opts.signal = AbortSignal.timeout(ms);
+    }
+    const r = await fetch(u, opts);
+    return [r.status, await r.text(), r.url || ''];
+}"""
+
+
+def _validate_page_urls(resp, page):
+    for candidate in (getattr(resp, "url", None), getattr(page, "url", None)):
+        if isinstance(candidate, str) and candidate and candidate != "about:blank":
+            validate_url(candidate)
 
 CHALLENGE = re.compile(
     r"attention required|access denied|robot check|are you a robot|captcha|"
@@ -59,6 +75,18 @@ class Browser:
         self._canonical: dict[str, str] = {}
         self.deadline = float("inf")  # set per source by the collector
 
+    def _handle_route(self, route):
+        req_url = route.request.url
+        if isinstance(req_url, str) and req_url.startswith(("blob:", "data:")):
+            route.continue_()
+            return
+        try:
+            validate_url(req_url)
+        except UnsafeURLError:
+            route.abort()
+            return
+        route.continue_()
+
     def _new_context(self):
         context = self.browser.new_context(
             locale="es-ES",
@@ -67,6 +95,7 @@ class Browser:
         )
         context.set_default_timeout(30000)
         context.set_default_navigation_timeout(45000)
+        context.route("**/*", self._handle_route)
         return context
 
     def _remaining_ms(self, cap_ms: int) -> int:
@@ -113,6 +142,7 @@ class Browser:
             return self.robots.allowed(url)
 
     def goto(self, url: str, wait: str = "domcontentloaded", settle: float = 1.0):
+        validate_url(url)
         if time.monotonic() > self.deadline:
             raise Blocked("time budget for this source exhausted")
         if not self._robots_allowed(url):
@@ -128,9 +158,11 @@ class Browser:
             if time.monotonic() >= self.deadline:
                 raise Blocked("time budget for this source exhausted") from None
             raise
+        _validate_page_urls(resp, self.page)
         self._last = time.monotonic()
         if settle:
             self.page.wait_for_timeout(self._remaining_ms(int(settle * 1000)))
+        _validate_page_urls(None, self.page)
         status = resp.status if resp else 0
         title = self.page.title()
         is_challenge = bool(CHALLENGE.search(title))
@@ -163,6 +195,7 @@ class Browser:
                     break
         if status in (401, 403, 429, 503) or CHALLENGE.search(title) or INTERSTITIAL.search(title):
             raise Blocked(f"HTTP {status} / '{title[:60]}' for {url}")
+        _validate_page_urls(None, self.page)
         head = self.page.evaluate("document.body ? document.body.innerText.slice(0, 600) : ''")
         if (CHALLENGE.search(head) or INTERSTITIAL.search(head)) and len(head) < 600:
             raise Blocked(f"challenge page at {url}: {head[:80]!r}")
@@ -178,42 +211,44 @@ class Browser:
     def _fetch(self, url: str) -> str:
         """GET from inside the page (real Chrome, same cookies). Opens the shop's home page first so any
         interstitial check runs once, like a person landing on the site."""
+        validate_url(url)
         origin = "{0.scheme}://{0.netloc}".format(urlsplit(url))
         if origin not in self._origins:
             self.goto(origin + "/", settle=1.5)
             self._origins.add(origin)
             landed = self.page.evaluate("location.origin")
-            if landed != origin:  # e.g. inshape-nutrition.com → www.inshape-nutrition.com
+            # e.g. inshape-nutrition.com -> www.inshape-nutrition.com
+            if landed and landed != "null" and landed != origin:
+                validate_url(landed)
                 self._canonical[origin] = landed
         if origin in self._canonical:
             url = self._canonical[origin] + url[len(origin):]
         elif self.page.evaluate("location.origin") != origin:
             self.goto(origin + "/", settle=1.0)
+        validate_url(url)
         if time.monotonic() > self.deadline:
             raise Blocked("time budget for this source exhausted")
         if not self._robots_allowed(url):
             raise Blocked(f"robots.txt disallows {url}")
+        if self.pages >= self.max_pages:
+            raise Blocked("page budget for this run exhausted")
         self._sleep_gap()
         self.pages += 1
         timeout_ms = self._remaining_ms(45000) if math.isfinite(self.deadline) else None
         try:
-            r = self.page.evaluate(
-                """async ([u, ms]) => {
-                    const opts = {credentials: 'include'};
-                    if (ms != null && typeof AbortSignal !== 'undefined' && AbortSignal.timeout) {
-                        opts.signal = AbortSignal.timeout(ms);
-                    }
-                    const r = await fetch(u, opts);
-                    return [r.status, await r.text()];
-                }""",
-                [url, timeout_ms],
-            )
+            res = self.page.evaluate(_FETCH_JS, [url, timeout_ms])
         except Exception:
             if time.monotonic() >= self.deadline:
                 raise Blocked("time budget for this source exhausted") from None
             raise
         self._last = time.monotonic()
-        status, body = r
+        if len(res) == 2:
+            status, body = res
+            final_url = ""
+        else:
+            status, body, final_url = res
+        if isinstance(final_url, str) and final_url:
+            validate_url(final_url)
         if status in (401, 403, 429):
             raise Blocked(f"HTTP {status} (in-browser) for {url}")
         if status >= 400:

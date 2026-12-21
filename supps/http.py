@@ -10,6 +10,11 @@ from urllib.parse import urlsplit
 import httpx
 from protego import Protego
 
+from .netsec import UnsafeURLError, is_http_url, safe_urljoin, validate_url
+
+MAX_REDIRECTS = 5
+REDIRECT_STATUSES = (301, 302, 303, 307, 308)
+
 USER_AGENT = "SupplementsPrice/0.1 (+https://github.com/MiKatre/supplementsprice)"
 ROBOTS_AGENT = "SupplementsPrice"
 
@@ -81,7 +86,7 @@ class Fetcher:
         self.client = httpx.Client(
             headers={"User-Agent": USER_AGENT, "Accept-Language": "es-ES,es;q=0.9,fr;q=0.8,en;q=0.5"},
             timeout=timeout,
-            follow_redirects=True,
+            follow_redirects=False,
         )
         self.delay = delay
         self.timeout = timeout
@@ -124,8 +129,41 @@ class Fetcher:
             out["timeout"] = min(base, remaining)
         return out
 
+    def _get_with_redirects(
+        self,
+        url: str,
+        *,
+        max_bytes: int | None = None,
+        deadline: float | None = None,
+        **kw,
+    ) -> httpx.Response:
+        eff_deadline = self.deadline if deadline is None else deadline
+        kw.pop("follow_redirects", None)
+        current_url = url
+        validate_url(current_url)
+        for hop in range(MAX_REDIRECTS + 1):
+            call_kw = self._effective_timeout(eff_deadline, kw)
+            r = self._stream_get(current_url, max_bytes=max_bytes, **call_kw)
+            if r.status_code in REDIRECT_STATUSES:
+                location = (r.headers.get("location") or "").strip()
+                if not location:
+                    return r
+                if hop >= MAX_REDIRECTS:
+                    raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+                next_url = safe_urljoin(current_url, location)
+                if not next_url:
+                    raise UnsafeURLError(f"Malformed redirect Location {location!r} from {current_url}")
+                validate_url(next_url)
+                current_url = next_url
+                continue
+            return r
+        raise httpx.TooManyRedirects(f"Exceeded {MAX_REDIRECTS} redirects for {url}")
+
     def _stream_get(self, url: str, *, max_bytes: int | None, **kw) -> httpx.Response:
         with self.client.stream("GET", url, **kw) as r:
+            if r.status_code in REDIRECT_STATUSES:
+                r._content = b""
+                return r
             if max_bytes is not None:
                 raw_len = r.headers.get("content-length")
                 if raw_len is not None:
@@ -167,20 +205,27 @@ class Fetcher:
             r._content = b"".join(chunks)
             return r
 
+    def _origin_base(self, url: str) -> str:
+        if not is_http_url(url):
+            raise UnsafeURLError(f"Disallowed or malformed URL: {url!r}")
+        parts = urlsplit(url)
+        return f"{parts.scheme}://{parts.netloc}"
+
     def robots(self, url: str, *, deadline: float | None = None) -> Protego | None:
         eff_deadline = self.deadline if deadline is None else deadline
-        parts = urlsplit(url)
-        base = f"{parts.scheme}://{parts.netloc}"
+        base = self._origin_base(url)
+        netloc = urlsplit(base).netloc
         with self._lock:
             if base in self._robots:
                 return self._robots[base]
-        with self._host_lock(parts.netloc):
+        with self._host_lock(netloc):
             with self._lock:
                 if base in self._robots:
                     return self._robots[base]
-            call_kw = self._effective_timeout(eff_deadline, {})
+            robots_url = base + "/robots.txt"
+            validate_url(robots_url)
             try:
-                r = self._stream_get(base + "/robots.txt", max_bytes=self.robots_max_bytes, **call_kw)
+                r = self._get_with_redirects(robots_url, max_bytes=self.robots_max_bytes, deadline=eff_deadline)
                 rp = Protego.parse(r.text) if r.status_code == 200 else None
             except httpx.TimeoutException:
                 if time.monotonic() >= eff_deadline:
@@ -193,8 +238,7 @@ class Fetcher:
             return rp
 
     def sitemaps(self, url: str, *, deadline: float | None = None) -> list[str]:
-        parts = urlsplit(url)
-        base = f"{parts.scheme}://{parts.netloc}"
+        base = self._origin_base(url)
         with self._lock:
             cached = self._sitemaps.get(base)
             if cached is not None:
@@ -247,6 +291,7 @@ class Fetcher:
         max_bytes: int | None = None,
         **kw,
     ) -> httpx.Response:
+        validate_url(url)
         eff_deadline = self.deadline if deadline is None else deadline
         if time.monotonic() > eff_deadline:
             raise Blocked("time budget for this source exhausted")
@@ -262,9 +307,8 @@ class Fetcher:
                     if self.requests >= self.max_requests:
                         raise Blocked("request budget for this run exhausted")
                     self.requests += 1
-                call_kw = self._effective_timeout(eff_deadline, kw)
                 try:
-                    r = self._stream_get(url, max_bytes=limit, **call_kw)
+                    r = self._get_with_redirects(url, max_bytes=limit, deadline=eff_deadline, **kw)
                 except httpx.TimeoutException:
                     if time.monotonic() >= eff_deadline:
                         raise Blocked("time budget for this source exhausted") from None

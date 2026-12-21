@@ -8,6 +8,8 @@ import re
 import unicodedata
 from html.parser import HTMLParser
 
+from .netsec import safe_http_url as safe_http_url
+
 CREATINE = re.compile(r"cr[eé]atin", re.I)
 # Creatine products that aren't plain powder, or blends where creatine isn't the point.
 CREATINE_EXCLUDE = re.compile(
