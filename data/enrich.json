@@ -1002,6 +1002,10 @@
 "checked": "2026-12-22",
 "protein": 72.0
 },
+"https://www.bulevip.com/suplementacion-deportiva/goldnutrition/total-iso-whey-450-gr": {
+"checked": "2026-12-23",
+"protein": null
+},
 "https://www.bulevip.com/suplementacion-deportiva/infisport/iso-whey-articular-leucina-1-kg": {
 "checked": "2026-12-22",
 "protein": null
@@ -1242,6 +1246,10 @@
 },
 "https://www.docmorris.fr/fr/equilibre-attitude-ea-fit-pure-whey-choco-nois-750g/p-366798": {
 "checked": "2026-12-22",
+"protein": null
+},
+"https://www.docmorris.fr/fr/equilibre-attitude-ea-fit-pure-whey-dbl-choco-750g/p-366799": {
+"checked": "2026-12-23",
 "protein": null
 },
 "https://www.docmorris.fr/fr/equilibre-attitude-ea-fit-pure-whey-fraise-750g/p-366800": {
@@ -2960,6 +2968,11 @@
 "net": null,
 "protein": 73.0
 },
+"https://www.planetahuerto.es/products/whey-100-2-kg-chocolate-con-leche": {
+"checked": "2026-12-23",
+"net": null,
+"protein": 73.0
+},
 "https://www.planetahuerto.es/products/whey-fit-2kg-chocolate-blanco-con-fresa-aumenta-la-masa-muscular-masmusculo": {
 "checked": "2026-12-22",
 "net": null,
@@ -3141,6 +3154,10 @@
 "https://www.promofarma.com/es/pure-gold-protein-compact-whey-vanille-500g/p-753033": {
 "checked": "2026-12-22",
 "protein": null
+},
+"https://www.promofarma.com/es/raab-vitalfood-suero-de-leche-dulce-natural-polvo-450g/p-514466": {
+"checked": "2026-12-23",
+"protein": 75.0
 },
 "https://www.promofarma.com/es/ultimate-whey-gold-100-banana-750-g/p-396465": {
 "checked": "2026-12-22",
