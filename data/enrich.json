@@ -399,6 +399,22 @@
 "protein": null,
 "tested": false
 },
+"https://www.amazon.es/dp/B000GISU1M": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.amazon.es/dp/B002DYIZH6": {
+"checked": "2026-12-24",
+"protein": 93.0
+},
+"https://www.amazon.es/dp/B004U4WUFU": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.amazon.es/dp/B00HF630Z4": {
+"checked": "2026-12-24",
+"protein": null
+},
 "https://www.amazon.es/dp/B00HJVWRB8": {
 "checked": "2026-12-21",
 "protein": 92.0
@@ -407,12 +423,32 @@
 "checked": "2026-12-21",
 "protein": null
 },
+"https://www.amazon.es/dp/B01MQHM59V": {
+"checked": "2026-12-24",
+"protein": 80.0
+},
+"https://www.amazon.es/dp/B06ZZ3PJQD": {
+"checked": "2026-12-24",
+"protein": 73.2
+},
 "https://www.amazon.es/dp/B074K3V51C": {
 "checked": "2026-12-21",
 "protein": null
 },
+"https://www.amazon.es/dp/B07BF77V2S": {
+"checked": "2026-12-24",
+"protein": 93.0
+},
 "https://www.amazon.es/dp/B07V4L31NT": {
 "checked": "2026-12-21",
+"protein": null
+},
+"https://www.amazon.es/dp/B07W424KQQ": {
+"checked": "2026-12-24",
+"protein": 92.0
+},
+"https://www.amazon.es/dp/B08241H2K6": {
+"checked": "2026-12-24",
 "protein": null
 },
 "https://www.amazon.es/dp/B087JGQX5S": {
@@ -423,9 +459,53 @@
 "checked": "2026-12-21",
 "protein": null
 },
+"https://www.amazon.es/dp/B08L75XNXP": {
+"checked": "2026-12-24",
+"protein": 76.7
+},
+"https://www.amazon.es/dp/B09N3KK8KH": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.amazon.es/dp/B09T6X28XY": {
+"checked": "2026-12-24",
+"protein": 80.0
+},
+"https://www.amazon.es/dp/B0BPCC9TQV": {
+"checked": "2026-12-24",
+"protein": 93.0
+},
+"https://www.amazon.es/dp/B0C6MTR5Y5": {
+"checked": "2026-12-24",
+"protein": 80.0
+},
+"https://www.amazon.es/dp/B0CV59P2WD": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.amazon.es/dp/B0CZTZ9D7F": {
+"checked": "2026-12-24",
+"protein": 80.0
+},
+"https://www.amazon.es/dp/B0FY6NR93C": {
+"checked": "2026-12-24",
+"protein": 80.0
+},
 "https://www.amazon.es/dp/B0H42P8W3H": {
 "checked": "2026-12-21",
 "protein": 80.0
+},
+"https://www.amazon.es/dp/B0HCPHTBLY": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.amazon.es/dp/B0HJGS2KSH": {
+"checked": "2026-12-24",
+"protein": 50.0
+},
+"https://www.amazon.es/dp/B0HNWZVWQW": {
+"checked": "2026-12-24",
+"protein": null
 },
 "https://www.amazon.fr/dp/B00HJVWRB8": {
 "checked": "2026-12-22",
@@ -463,8 +543,52 @@
 "checked": "2026-12-22",
 "protein": null
 },
+"https://www.atida.com/es-es/drasanvi-sport-live-whey-protein-aislado-doble-chocolate-2-2-kg": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/drasanvi-sport-live-whey-protein-aislado-doble-chocolate-800-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/drasanvi-sport-live-whey-protein-aislado-neutro-800-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/drasanvi-sport-live-whey-protein-aislado-vainilla-2-2-kg": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/drasanvi-sport-live-whey-protein-concentrada-doble-chocolate-2-kg": {
+"checked": "2026-12-24",
+"protein": null
+},
 "https://www.atida.com/es-es/finisher-whey-protein-500-gramos": {
 "checked": "2026-12-22",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-iso-whey-chocolate-300-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-iso-whey-fresa-300-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-iso-whey-vainilla-300-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-whey-chocolate-900-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-whey-fresa-900-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/goldnutrition-total-hydro-whey-vainilla-900-gr": {
+"checked": "2026-12-24",
 "protein": null
 },
 "https://www.atida.com/es-es/goldnutrition-total-iso-whey-chocolate-450-gr": {
@@ -495,6 +619,14 @@
 "checked": "2026-12-22",
 "protein": null
 },
+"https://www.atida.com/es-es/hsn-100-pure-whey-protein-concentrate-sin-sabor-500-gr": {
+"checked": "2026-12-24",
+"protein": 83.3
+},
+"https://www.atida.com/es-es/hsn-100-pure-whey-protein-isolate-sin-sabor-500-gr": {
+"checked": "2026-12-24",
+"protein": 93.3
+},
 "https://www.atida.com/es-es/hsn-100-whey-protein-concentrate-sin-sabor-2-kg": {
 "checked": "2026-12-22",
 "protein": 84.0
@@ -502,6 +634,26 @@
 "https://www.atida.com/es-es/hsn-100-whey-protein-isolate-sin-sabor-2-kg": {
 "checked": "2026-12-22",
 "protein": null
+},
+"https://www.atida.com/es-es/hsn-evobasic-whey-capuchino-italiano-2-kilos": {
+"checked": "2026-12-24",
+"protein": 71.0
+},
+"https://www.atida.com/es-es/hsn-evobasic-whey-capuchino-italiano-500-gr": {
+"checked": "2026-12-24",
+"protein": 71.0
+},
+"https://www.atida.com/es-es/hsn-evobasic-whey-chocolate-500-gr": {
+"checked": "2026-12-24",
+"protein": 71.0
+},
+"https://www.atida.com/es-es/hsn-evowhey-protein-chocolate-500-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/hsn-evowhey-protein-chocolate-blanco-500-gr": {
+"checked": "2026-12-24",
+"protein": 80.0
 },
 "https://www.atida.com/es-es/hsn-evowhey-protein-vainilla-2-kg": {
 "checked": "2026-12-22",
@@ -518,6 +670,18 @@
 "https://www.atida.com/es-es/kobho-proteina-whey-aislada-vainilla-525-gr": {
 "checked": "2026-12-22",
 "protein": 90.0
+},
+"https://www.atida.com/es-es/kuik-whey-protein-con-cacao-300-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/kuik-whey-protein-con-curcuma-300-gr": {
+"checked": "2026-12-24",
+"protein": 75.0
+},
+"https://www.atida.com/es-es/kuik-whey-protein-con-matcha-300-gr": {
+"checked": "2026-12-24",
+"protein": 75.7
 },
 "https://www.atida.com/es-es/mega-plus-isolat-competition-chocolate-1-kg": {
 "checked": "2026-12-22",
@@ -630,6 +794,22 @@
 "https://www.atida.com/es-es/sanon-sport-proteina-whey-80-tiramisu-500-gr": {
 "checked": "2026-12-22",
 "protein": 80.0
+},
+"https://www.atida.com/es-es/scientiffic-nutrition-isolat-2-0-whey-protein-isolac-chocolate-908-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/scientiffic-nutrition-isolat-2-0-whey-protein-isolac-fresa-908-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/scientiffic-nutrition-isolat-2-0-whey-protein-isolac-vainilla-908-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
+"https://www.atida.com/es-es/the-green-athlete-whey-protein-concentrada-sin-sabor-900-gr": {
+"checked": "2026-12-24",
+"protein": null
 },
 "https://www.atida.com/es-es/weider-proteinas-gold-whey-sabor-vainilla-500-gr": {
 "checked": "2026-12-22",
@@ -1006,6 +1186,10 @@
 "checked": "2026-12-23",
 "protein": null
 },
+"https://www.bulevip.com/suplementacion-deportiva/goldnutrition/total-whey-260-gr": {
+"checked": "2026-12-24",
+"protein": null
+},
 "https://www.bulevip.com/suplementacion-deportiva/infisport/iso-whey-articular-leucina-1-kg": {
 "checked": "2026-12-22",
 "protein": null
@@ -1073,6 +1257,10 @@
 "https://www.bulevip.com/suplementacion-deportiva/scitec-nutrition/100-whey-protein-professional-5-kg": {
 "checked": "2026-12-22",
 "protein": 73.3
+},
+"https://www.bulevip.com/suplementacion-deportiva/vitobest/isolate-cfm-zero-2-kg": {
+"checked": "2026-12-24",
+"protein": 83.0
 },
 "https://www.bulevip.com/suplementacion-deportiva/weider/gold-whey-500-gr": {
 "checked": "2026-12-22",
@@ -1219,6 +1407,10 @@
 "checked": "2026-12-19",
 "protein": 68.0,
 "tested": true
+},
+"https://www.docmorris.fr/fr/artesania-agricola-lindaren-whey-500g/p-485110": {
+"checked": "2026-12-24",
+"protein": null
 },
 "https://www.docmorris.fr/fr/artesania-agricola-lindaren-whey-chocolat-500g/p-486249": {
 "checked": "2026-12-22",
@@ -2988,8 +3180,33 @@
 "net": null,
 "protein": 73.0
 },
+"https://www.planetahuerto.es/products/whey-protein-1kg-fresa-proteina-de-suero-whey-lifepro": {
+"checked": "2026-12-24",
+"net": null,
+"protein": 73.0
+},
+"https://www.planetahuerto.es/products/whey-protein-1kg-stracciatella-proteina-de-suero-whey-lifepro": {
+"checked": "2026-12-24",
+"net": null,
+"protein": 73.0
+},
+"https://www.planetahuerto.es/products/whey-protein-1kg-vainilla-con-canela-proteina-de-suero-whey-lifepro": {
+"checked": "2026-12-24",
+"net": null,
+"protein": 73.0
+},
+"https://www.planetahuerto.es/products/whey-protein-2kg-chocolate-belga-proteina-de-suero-whey-lifepro": {
+"checked": "2026-12-24",
+"net": null,
+"protein": 73.0
+},
 "https://www.planetahuerto.es/products/whey-protein-2kg-chocolate-blanco-proteina-de-suero-whey-lifepro": {
 "checked": "2026-12-22",
+"net": null,
+"protein": 73.0
+},
+"https://www.planetahuerto.es/products/whey-protein-2kg-vainilla-con-canela-proteina-de-suero-whey-lifepro": {
+"checked": "2026-12-24",
 "net": null,
 "protein": 73.0
 },
@@ -3077,6 +3294,10 @@
 },
 "https://www.promofarma.com/es/mega-plus-isolate-concept-chocolate-2-kg/p-483148": {
 "checked": "2026-12-22",
+"protein": null
+},
+"https://www.promofarma.com/es/mega-plus-isolate-concept-chocolate-y-platano-1000-g/p-572629": {
+"checked": "2026-12-24",
 "protein": null
 },
 "https://www.promofarma.com/es/menufitness-the-only-whey-sabor-banana-1000-g/p-648497": {
