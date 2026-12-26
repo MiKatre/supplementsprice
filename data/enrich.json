@@ -196,10 +196,9 @@
 "tested": false
 },
 "https://novoma.com/products/creatine": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": 180.0,
-"protein": null,
-"tested": true
+"protein": null
 },
 "https://novoma.com/products/isolat-whey-native": {
 "checked": "2026-12-19",
@@ -268,10 +267,9 @@
 "tested": false
 },
 "https://nutri9.es/products/gold-standard-100-whey": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 76.0
 },
 "https://nutri9.es/products/hydro-whey-zero-1816g-biotechusa": {
 "checked": "2026-12-19",
@@ -298,10 +296,9 @@
 "tested": true
 },
 "https://nutri9.es/products/iso-whey-100-932g": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 79.0
 },
 "https://nutri9.es/products/iso-whey-platinum-22-5-g-biotechusa": {
 "checked": "2026-12-19",
@@ -322,16 +319,14 @@
 "tested": false
 },
 "https://nutri9.es/products/iso-xp-applied-nutrition": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 89.2
 },
 "https://nutri9.es/products/mars-hi-protein-chocolate-caramelo-455g-875g": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 60.0
 },
 "https://nutri9.es/products/platinum-hydro-whey-optimum-nutrition-1-6-kg": {
 "checked": "2026-12-19",
@@ -340,40 +335,34 @@
 "tested": false
 },
 "https://nutri9.es/products/snickers-hi-protein-em-po-875g": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 59.6
 },
 "https://nutri9.es/products/snickers-hi-protein-em-po-875g-copia": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 59.6
 },
 "https://nutri9.es/products/twix-hi-protein-whey-chocolate-caramelo": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 59.0
 },
 "https://quamtrax.com/products/creatina-200mesh": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": 500.0,
-"protein": null,
-"tested": false
+"protein": null
 },
 "https://quamtrax.com/products/whey-isolate": {
-"checked": "2026-12-19",
-"net": 700.0,
-"protein": null,
-"tested": false
+"checked": "2026-12-26",
+"net": null,
+"protein": null
 },
 "https://quamtrax.com/products/whey-protein-sca_clone_freegift": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": null
 },
 "https://www.226ers.com/products/hydrazero-creatine-9g": {
 "checked": "2026-11-22",
@@ -388,16 +377,14 @@
 "tested": false
 },
 "https://www.226ers.com/products/isolate-protein-grass-fed-1kg-batido-proteico": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": null
 },
 "https://www.226ers.com/products/whey-protein-batido-de-proteinas-1000g": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": 1000.0,
-"protein": null,
-"tested": false
+"protein": null
 },
 "https://www.amazon.es/dp/B000GISU1M": {
 "checked": "2026-12-24",
@@ -511,9 +498,17 @@
 "checked": "2026-12-22",
 "protein": 81.0
 },
+"https://www.amazon.fr/dp/B07BSPL7ZN": {
+"checked": "2026-12-26",
+"protein": 94.0
+},
 "https://www.amazon.fr/dp/B07ZBFCQ2X": {
 "checked": "2026-12-21",
 "protein": 90.0
+},
+"https://www.amazon.fr/dp/B0BJ7SYSXM": {
+"checked": "2026-12-26",
+"protein": null
 },
 "https://www.amazon.fr/dp/B0BJ7VJ2C4": {
 "checked": "2026-12-21",
@@ -522,6 +517,14 @@
 "https://www.amazon.fr/dp/B0CDRB5MNV": {
 "checked": "2026-12-21",
 "protein": 94.0
+},
+"https://www.amazon.fr/dp/B0CK5X7CDV": {
+"checked": "2026-12-26",
+"protein": 89.0
+},
+"https://www.amazon.fr/dp/B0CNN2ND3K": {
+"checked": "2026-12-26",
+"protein": null
 },
 "https://www.amazon.fr/dp/B0D45QFNRT": {
 "checked": "2026-12-21",
@@ -2419,10 +2422,9 @@
 "tested": false
 },
 "https://www.inshape-nutrition.com/products/whey-protein-shake": {
-"checked": "2026-12-19",
+"checked": "2026-12-26",
 "net": null,
-"protein": null,
-"tested": false
+"protein": null
 },
 "https://www.masmusculo.com/es/amix-nutrition/clear-iso-whey-86246.html": {
 "checked": "2026-10-18",
