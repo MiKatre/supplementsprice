@@ -527,11 +527,11 @@
 "protein": null
 },
 "https://www.amazon.fr/dp/B0D45QFNRT": {
-"checked": "2026-12-21",
+"checked": "2026-12-27",
 "protein": null
 },
 "https://www.amazon.fr/dp/B0D93F3T2M": {
-"checked": "2026-12-21",
+"checked": "2026-12-27",
 "protein": null
 },
 "https://www.atida.com/es-es/226ers-whey-protein-chocolate-1000-gr": {
@@ -2173,7 +2173,7 @@
 "tested": false
 },
 "https://www.fitadium.com/6297-iso-whey-zero-advanced-900g.html": {
-"checked": "2026-12-21",
+"checked": "2026-12-27",
 "protein": null
 },
 "https://www.fitadium.com/674-100-whey-protein-5-scitec.html": {
@@ -2736,14 +2736,12 @@
 "tested": true
 },
 "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-elite/11243021/": {
-"checked": "2026-10-18",
-"protein": 70.0,
-"tested": true
+"checked": "2026-12-27",
+"protein": 73.0
 },
 "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-chupa-chups/18051985/": {
-"checked": "2026-11-26",
-"protein": 69.0,
-"tested": true
+"checked": "2026-12-27",
+"protein": 69.0
 },
 "https://www.myprotein.es/p/nutricion-deportiva/impact-whey-protein-milkshake-krispy-kreme/17765948/": {
 "checked": "2026-12-19",
@@ -3602,16 +3600,14 @@
 "tested": false
 },
 "https://www.toutelanutrition.com/products/100-whey-gold-standard": {
-"checked": "2026-12-21",
+"checked": "2026-12-27",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 77.4
 },
 "https://www.toutelanutrition.com/products/clear-protein": {
-"checked": "2026-12-21",
+"checked": "2026-12-27",
 "net": null,
-"protein": null,
-"tested": false
+"protein": 83.3
 },
 "https://www.toutelanutrition.com/products/clear-whey-ht": {
 "checked": "2026-12-19",
