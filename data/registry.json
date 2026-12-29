@@ -1,22 +1,22 @@
 {
- "fetched_at": "2026-12-21T13:08:08+00:00",
+ "fetched_at": "2026-12-29T11:38:49+00:00",
  "programs": {
   "Informed Sport": {
    "status": "ok",
-   "count": 2691,
-   "checked_at": "2026-12-21T13:08:08+00:00",
+   "count": 2700,
+   "checked_at": "2026-12-29T11:38:49+00:00",
    "url": "https://sport.wetestyoutrust.com/sitemap.xml"
   },
   "Informed Choice": {
    "status": "ok",
-   "count": 1102,
-   "checked_at": "2026-12-21T13:08:08+00:00",
+   "count": 1103,
+   "checked_at": "2026-12-29T11:38:49+00:00",
    "url": "https://choice.wetestyoutrust.com/sitemap.xml"
   },
   "Cologne List": {
    "status": "ok",
-   "count": 2088,
-   "checked_at": "2026-12-21T13:08:08+00:00",
+   "count": 2103,
+   "checked_at": "2026-12-29T11:38:49+00:00",
    "url": "https://www.koelnerliste.com/en/product-database?type=1578915678"
   }
  },
@@ -1414,7 +1414,7 @@
    "product": "Beet It Regen Cherry Shot",
    "url": "https://sport.wetestyoutrust.com/supplement-search/beet-it/beet-it-regen-cherry-shot",
    "lot": null,
-   "updated_at": "2025-09-17"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Sport",
@@ -4672,7 +4672,7 @@
    "product": "Beet It Energy Gel Top 100",
    "url": "https://sport.wetestyoutrust.com/supplement-search/beet-it/beet-it-energy-gel-top-100",
    "lot": null,
-   "updated_at": "2025-09-10"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Sport",
@@ -13325,6 +13325,78 @@
   },
   {
    "program": "Informed Sport",
+   "brand": "Sap Good Energy",
+   "brand_norm": "sap good energy",
+   "product": "Sap Drink Mix",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/sap-good-energy/sap-drink-mix",
+   "lot": null,
+   "updated_at": "2026-12-21"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Raw Sport",
+   "brand_norm": "raw",
+   "product": "Pro Whey Perform",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/raw-sport/pro-whey-perform",
+   "lot": null,
+   "updated_at": "2026-12-21"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Fixx Nutrition",
+   "brand_norm": "fixx",
+   "product": "Tri Carb Advanced Endurance Fuel Hbcd",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/fixx-nutrition/tri-carb-advanced-endurance-fuel-hbcd",
+   "lot": null,
+   "updated_at": "2026-12-21"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Nutriburst",
+   "brand_norm": "nutriburst",
+   "product": "Magnesium Glycinate 1100mg",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/nutriburst/magnesium-glycinate-1100mg",
+   "lot": null,
+   "updated_at": "2026-12-21"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Nuzestpro",
+   "brand_norm": "nuzestpro",
+   "product": "Clp Pro Global Excl Ukeu",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/nuzestpro/clp-pro-global-excl-ukeu",
+   "lot": null,
+   "updated_at": "2026-12-22"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Optimum Efx",
+   "brand_norm": "optimum efx",
+   "product": "Neuron 0",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/optimum-efx/neuron-0",
+   "lot": null,
+   "updated_at": "2026-12-22"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Optimum Efx",
+   "brand_norm": "optimum efx",
+   "product": "Neuron Sf 0",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/optimum-efx/neuron-sf-0",
+   "lot": null,
+   "updated_at": "2026-12-23"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Fourfive",
+   "brand_norm": "fourfive",
+   "product": "Longevity Complex",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/fourfive/longevity-complex",
+   "lot": null,
+   "updated_at": "2026-12-23"
+  },
+  {
+   "program": "Informed Sport",
    "brand": "Maxinutrition",
    "brand_norm": "maxinutrition",
    "product": "Promax",
@@ -14578,10 +14650,10 @@
    "program": "Informed Sport",
    "brand": "Pas",
    "brand_norm": "pas",
-   "product": "Immune Support Factor",
-   "url": "https://sport.wetestyoutrust.com/supplement-search/pas/immune-support-factor",
+   "product": "Immune Support",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/pas/immune-support",
    "lot": null,
-   "updated_at": "2023-09-27"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Sport",
@@ -15949,7 +16021,7 @@
    "product": "Beet It Sport Nitrate 400 Concentrated Beetroot Shot",
    "url": "https://sport.wetestyoutrust.com/supplement-search/beet-it/beet-it-sport-nitrate-400-concentrated-beetroot-shot",
    "lot": null,
-   "updated_at": "2025-09-17"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Sport",
@@ -15958,7 +16030,7 @@
    "product": "Beet It Sport Nitrate 3000",
    "url": "https://sport.wetestyoutrust.com/supplement-search/beet-it/beet-it-sport-nitrate-3000",
    "lot": null,
-   "updated_at": "2025-09-10"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Sport",
@@ -20070,6 +20142,15 @@
    "brand_norm": "brand",
    "product": "Neuro Balance",
    "url": "https://sport.wetestyoutrust.com/supplement-search/brand/neuro-balance",
+   "lot": null,
+   "updated_at": "2026-12-21"
+  },
+  {
+   "program": "Informed Sport",
+   "brand": "Brand",
+   "brand_norm": "brand",
+   "product": "Fixx Nutrition",
+   "url": "https://sport.wetestyoutrust.com/supplement-search/brand/fixx-nutrition",
    "lot": null,
    "updated_at": "2026-12-21"
   },
@@ -29602,7 +29683,7 @@
    "product": "Pickle Shot",
    "url": "https://choice.wetestyoutrust.com/supplement-search/pickle-it/pickle-shot",
    "lot": null,
-   "updated_at": "2026-10-09"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Choice",
@@ -30044,6 +30125,15 @@
    "url": "https://choice.wetestyoutrust.com/supplement-search/myprotein/micronised-creatine-powder-pol",
    "lot": null,
    "updated_at": "2026-12-18"
+  },
+  {
+   "program": "Informed Choice",
+   "brand": "Pvl",
+   "brand_norm": "pvl",
+   "product": "Clinical Series Leuvatetm D3",
+   "url": "https://choice.wetestyoutrust.com/supplement-search/pvl/clinical-series-leuvatetm-d3",
+   "lot": null,
+   "updated_at": "2026-12-21"
   },
   {
    "program": "Informed Choice",
@@ -32752,7 +32842,7 @@
    "product": "Nerunoda",
    "url": "https://choice.wetestyoutrust.com/supplement-search/brand/nerunoda",
    "lot": null,
-   "updated_at": "2020-12-11"
+   "updated_at": "2026-12-23"
   },
   {
    "program": "Informed Choice",
@@ -34161,7 +34251,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "100% Beta-Alanine",
    "url": "https://www.koelnerliste.com/en/product/100-beta-alanine-neutral",
    "lot": null,
@@ -34179,7 +34269,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "100% L-Glutamine",
    "url": "https://www.koelnerliste.com/en/product/100-l-glutamine-neutral-1",
    "lot": null,
@@ -34449,7 +34539,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Advanced sleep",
    "url": "https://www.koelnerliste.com/en/product/advanced-sleep-neutral-1",
    "lot": null,
@@ -34868,6 +34958,78 @@
    "url": "https://www.koelnerliste.com/en/product/alphamax-ultra-endurance-drink-lemon",
    "lot": null,
    "category": "Carbohydrates"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare - NexCollagen™ Berry",
+   "url": "https://www.koelnerliste.com/en/product/amare-nexcollagentm-berry",
+   "lot": null,
+   "category": "Protein-hydrolysates and amino acids"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare EDGE+™ Mango",
+   "url": "https://www.koelnerliste.com/en/product/amare-edge-tm-mango",
+   "lot": null,
+   "category": "Crop extracts and secondary plant compounds"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare EDGE+™ Watermelon",
+   "url": "https://www.koelnerliste.com/en/product/amare-edge-tm-watermelon",
+   "lot": null,
+   "category": "Crop extracts and secondary plant compounds"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare Energy+ Dragon Fruit",
+   "url": "https://www.koelnerliste.com/en/product/amare-energy-dragon-fruit-dragon-fruit",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare Mentabiotics",
+   "url": "https://www.koelnerliste.com/en/product/amare-mentabiotics-neutral",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare ON Raspberry Grapefruit",
+   "url": "https://www.koelnerliste.com/en/product/amare-on-raspberry-grapefruit",
+   "lot": null,
+   "category": "Multivitamin-multimineral-compound"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare Sunrise",
+   "url": "https://www.koelnerliste.com/en/product/amare-sunrise-neutral",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "Amare Sunset",
+   "url": "https://www.koelnerliste.com/en/product/amare-sunset-neutral",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
   },
   {
    "program": "Cologne List",
@@ -36924,7 +37086,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Carb + Electrolytes Lemonade",
    "url": "https://www.koelnerliste.com/en/product/carb-electrolytes-lemonade",
    "lot": null,
@@ -37347,7 +37509,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Collagen+ Unflavoured",
    "url": "https://www.koelnerliste.com/en/product/collagen-unflavoured",
    "lot": null,
@@ -37572,7 +37734,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Creatine Monohydrate Unflavoured",
    "url": "https://www.koelnerliste.com/en/product/creatine-monohydrate-unflavoured",
    "lot": null,
@@ -38949,7 +39111,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Endurance Fuel Gel30 Unflavoured",
    "url": "https://www.koelnerliste.com/en/product/endurance-fuel-gel30-neutral",
    "lot": null,
@@ -38958,7 +39120,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Endurance Fuel Gel30 Caffeine Mixed Berry",
    "url": "https://www.koelnerliste.com/en/product/endurance-fuel-gel30-caffeine-mixed-berry",
    "lot": null,
@@ -38999,6 +39161,15 @@
    "url": "https://www.koelnerliste.com/en/product/energy-gel-cola-caffeine",
    "lot": null,
    "category": "Carbohydrates"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Champ Division GmbH",
+   "brand_norm": "champ division",
+   "product": "Energy Gel (Reeboost 360) Orange",
+   "url": "https://www.koelnerliste.com/en/product/energy-gel-reeboost-360-orange",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
   },
   {
    "program": "Cologne List",
@@ -41576,6 +41747,15 @@
   },
   {
    "program": "Cologne List",
+   "brand": "Amare Europe B.V.",
+   "brand_norm": "amare",
+   "product": "HL5 Peach",
+   "url": "https://www.koelnerliste.com/en/product/hl5-1-1",
+   "lot": null,
+   "category": "Protein-hydrolysates and amino acids"
+  },
+  {
+   "program": "Cologne List",
    "brand": "Atom Sports Kft.",
    "brand_norm": "atom",
    "product": "HYDRA 500 Peach",
@@ -41760,6 +41940,24 @@
    "brand_norm": "braingood swiss",
    "product": "IMMUN+",
    "url": "https://www.koelnerliste.com/en/product/immun-neutral",
+   "lot": null,
+   "category": "Multivitamin-multimineral-compound"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "FormMed HealthCare GmbH",
+   "brand_norm": "formmed healthcare",
+   "product": "Immun-in-form® direkt (Zink-Lutschtablette) Orange-Mango",
+   "url": "https://www.koelnerliste.com/en/product/immun-in-form-direkt-zink-lutschtablette-orange-mango",
+   "lot": null,
+   "category": "Multivitamin-multimineral-compound"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "FormMed HealthCare GmbH",
+   "brand_norm": "formmed healthcare",
+   "product": "Immun-in-form® forte",
+   "url": "https://www.koelnerliste.com/en/product/immun-in-form-forte-neutral",
    "lot": null,
    "category": "Multivitamin-multimineral-compound"
   },
@@ -42179,15 +42377,6 @@
   },
   {
    "program": "Cologne List",
-   "brand": "Active Nutrition International GmbH / PowerBar",
-   "brand_norm": "powerbar",
-   "product": "ISOLITE ISOTONIC DRINK Grapefruit-Lemon",
-   "url": "https://www.koelnerliste.com/en/product/isolite-isotonic-drink-grapefruit-lemon",
-   "lot": null,
-   "category": "Carbohydrates"
-  },
-  {
-   "program": "Cologne List",
    "brand": "Kräuterhaus Sanct Bernhard KG / Sanct-Bernhard-Sport",
    "brand_norm": "krauterhaus sanct bernhard sanct bernhard",
    "product": "ISOTON-Energiedrink Pfirsich-Maracuja",
@@ -42374,6 +42563,15 @@
    "url": "https://www.koelnerliste.com/en/product/kalium-magnesium-komplex-21-neutral",
    "lot": null,
    "category": "Mineral nutrients and trace elements"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Kaneka Nutrients Europe",
+   "brand_norm": "kaneka nutrients",
+   "product": "Kaneka Ubiquinol™",
+   "url": "https://www.koelnerliste.com/en/product/kaneka-ubiquinoltm-neutral",
+   "lot": null,
+   "category": "Other (miscellaneous) products"
   },
   {
    "program": "Cologne List",
@@ -43272,6 +43470,15 @@
    "brand_norm": "sunday natural",
    "product": "Magnesium Glycinat Depot Kapseln 150mg",
    "url": "https://www.koelnerliste.com/en/product/magnesium-glycinat-depot-kapseln-150mg-neutral",
+   "lot": null,
+   "category": "Mineral nutrients and trace elements"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "NutriTac AS",
+   "brand_norm": "nutritac",
+   "product": "Magnesium Glycinate",
+   "url": "https://www.koelnerliste.com/en/product/magnesium-glycinate-neutral",
    "lot": null,
    "category": "Mineral nutrients and trace elements"
   },
@@ -45851,15 +46058,6 @@
   },
   {
    "program": "Cologne List",
-   "brand": "TLL The Longevity Labs GmbH",
-   "brand_norm": "tll the longevity",
-   "product": "nadLIFE® Energy+",
-   "url": "https://www.koelnerliste.com/en/product/nadlife-energy-neutral",
-   "lot": null,
-   "category": "Vitamins"
-  },
-  {
-   "program": "Cologne List",
    "brand": "Sunday Natural Products GmbH",
    "brand_norm": "sunday natural",
    "product": "Natriumselenit 200µg Kapseln",
@@ -46357,15 +46555,6 @@
    "program": "Cologne List",
    "brand": "NATURALTEIN LNG PVT LTD",
    "brand_norm": "naturaltein lng pvt",
-   "product": "NATURALTEIN PLANT PROTEIN MANGO",
-   "url": "https://www.koelnerliste.com/en/product/naturaltein-plant-protein-mango",
-   "lot": null,
-   "category": "Protein-hydrolysates and amino acids"
-  },
-  {
-   "program": "Cologne List",
-   "brand": "NATURALTEIN LNG PVT LTD",
-   "brand_norm": "naturaltein lng pvt",
    "product": "NATURALTEIN PLANT PROTEIN PISTA",
    "url": "https://www.koelnerliste.com/en/product/naturaltein-plant-protein-pista",
    "lot": null,
@@ -46402,24 +46591,6 @@
    "program": "Cologne List",
    "brand": "NATURALTEIN LNG PVT LTD",
    "brand_norm": "naturaltein lng pvt",
-   "product": "NATURALTEIN WHEY PROTEIN ISO BOOST VIETNAMI COFFEE",
-   "url": "https://www.koelnerliste.com/en/product/naturaltein-whey-protein-iso-boost-vietnami-coffee",
-   "lot": null,
-   "category": "Protein-hydrolysates and amino acids"
-  },
-  {
-   "program": "Cologne List",
-   "brand": "NATURALTEIN LNG PVT LTD",
-   "brand_norm": "naturaltein lng pvt",
-   "product": "NATURALTEIN WHEY PROTEIN ISO BOOST UNFLAVOURED",
-   "url": "https://www.koelnerliste.com/en/product/naturaltein-whey-protein-iso-boost-unflavoured",
-   "lot": null,
-   "category": "Protein-hydrolysates and amino acids"
-  },
-  {
-   "program": "Cologne List",
-   "brand": "NATURALTEIN LNG PVT LTD",
-   "brand_norm": "naturaltein lng pvt",
    "product": "NATURALTEIN WHEY PROTEIN ISOLATE CHOCOLATE",
    "url": "https://www.koelnerliste.com/en/product/naturaltein-whey-protein-isolate-chocolate",
    "lot": null,
@@ -46429,8 +46600,8 @@
    "program": "Cologne List",
    "brand": "NATURALTEIN LNG PVT LTD",
    "brand_norm": "naturaltein lng pvt",
-   "product": "NATURALTEIN WHEY PROTEIN ISOLATE PISTA KULFI",
-   "url": "https://www.koelnerliste.com/en/product/naturaltein-whey-protein-isolate-pista-kulfi",
+   "product": "NATURALTEIN YES PROTEIN AAMRAS",
+   "url": "https://www.koelnerliste.com/en/product/naturaltein-yes-protein-aamras",
    "lot": null,
    "category": "Protein-hydrolysates and amino acids"
   },
@@ -46438,8 +46609,26 @@
    "program": "Cologne List",
    "brand": "NATURALTEIN LNG PVT LTD",
    "brand_norm": "naturaltein lng pvt",
-   "product": "NATURALTEIN WHEY PROTEIN ISOLATE UNFLAVOURED",
-   "url": "https://www.koelnerliste.com/en/product/naturaltein-whey-protein-isolate-unflavoured",
+   "product": "NATURALTEIN YES PROTEIN THANDAI",
+   "url": "https://www.koelnerliste.com/en/product/naturaltein-yes-protein-thandai",
+   "lot": null,
+   "category": "Protein-hydrolysates and amino acids"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "NATURALTEIN LNG PVT LTD",
+   "brand_norm": "naturaltein lng pvt",
+   "product": "NATURALTEIN YES PROTEIN RICH COFFEE",
+   "url": "https://www.koelnerliste.com/en/product/naturaltein-yes-protein-rich-coffee",
+   "lot": null,
+   "category": "Protein-hydrolysates and amino acids"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "NATURALTEIN LNG PVT LTD",
+   "brand_norm": "naturaltein lng pvt",
+   "product": "NATURALTEIN YES PROTEIN CHOCOLATE FANTASY",
+   "url": "https://www.koelnerliste.com/en/product/naturaltein-yes-protein-chocolate-fantasy",
    "lot": null,
    "category": "Protein-hydrolysates and amino acids"
   },
@@ -47193,7 +47382,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Omega 3",
    "url": "https://www.koelnerliste.com/en/product/omega-3-neutral-3",
    "lot": null,
@@ -48354,7 +48543,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Performance Hydration Sour Watermelon",
    "url": "https://www.koelnerliste.com/en/product/performance-hydration-sour-watermelon",
    "lot": null,
@@ -48363,7 +48552,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Performance Hydration Salty Lemon & Lime",
    "url": "https://www.koelnerliste.com/en/product/performance-hydration-salty-lemon-lime",
    "lot": null,
@@ -48372,7 +48561,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Performance Hydration Apple & Blackcurrant",
    "url": "https://www.koelnerliste.com/en/product/performance-hydration-apple-blackcurrant",
    "lot": null,
@@ -49048,6 +49237,15 @@
    "program": "Cologne List",
    "brand": "Active Nutrition International GmbH / PowerBar",
    "brand_norm": "powerbar",
+   "product": "Powerbar Isolite Isotonic Drink Grapefruit-Lemon",
+   "url": "https://www.koelnerliste.com/en/product/powerbar-isolite-isotonic-drink-grapefruit-lemon",
+   "lot": null,
+   "category": "Carbohydrates"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Active Nutrition International GmbH / PowerBar",
+   "brand_norm": "powerbar",
    "product": "Powerbar L-Carnitin Liquid",
    "url": "https://www.koelnerliste.com/en/product/powerbar-l-carnitin-liquid-neutral",
    "lot": null,
@@ -49347,6 +49545,15 @@
    "brand_norm": "powerbar",
    "product": "PowerGel Hydro Mojito",
    "url": "https://www.koelnerliste.com/en/product/powergel-hydro-mojito",
+   "lot": null,
+   "category": "Carbohydrates"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Active Nutrition International GmbH / PowerBar",
+   "brand_norm": "powerbar",
+   "product": "PowerGel Hydro Energy Drink",
+   "url": "https://www.koelnerliste.com/en/product/powergel-hydro-energy-drink",
    "lot": null,
    "category": "Carbohydrates"
   },
@@ -49979,6 +50186,15 @@
    "url": "https://www.koelnerliste.com/en/product/pulse-instant-coffee-neutral",
    "lot": null,
    "category": "Other (miscellaneous) products"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "Pumpy, B2A Supplements",
+   "brand_norm": "pumpy b2a",
+   "product": "PUMPY gummies creatine Appel flavour",
+   "url": "https://www.koelnerliste.com/en/product/pumpy-gummies-creatine-appel-flavour",
+   "lot": null,
+   "category": "Creatine"
   },
   {
    "program": "Cologne List",
@@ -51323,15 +51539,6 @@
   },
   {
    "program": "Cologne List",
-   "brand": "TLL The Longevity Labs GmbH",
-   "brand_norm": "tll the longevity",
-   "product": "spermidineLIFE® Original 365+",
-   "url": "https://www.koelnerliste.com/en/product/spermidinelifer",
-   "lot": null,
-   "category": "Crop extracts and secondary plant compounds"
-  },
-  {
-   "program": "Cologne List",
    "brand": "ROHKRAFT green GmbH",
    "brand_norm": "rohkraft green",
    "product": "SPIRULIX Spirulina Pulver 100 g",
@@ -51710,6 +51917,15 @@
   },
   {
    "program": "Cologne List",
+   "brand": "FormMed HealthCare GmbH",
+   "brand_norm": "formmed healthcare",
+   "product": "Tendo-in-form®",
+   "url": "https://www.koelnerliste.com/en/product/tendo-in-form-neutral",
+   "lot": null,
+   "category": "Multivitamin-multimineral-compound"
+  },
+  {
+   "program": "Cologne List",
    "brand": "TRB Chemedica (Austria) GmbH",
    "brand_norm": "trb chemedica",
    "product": "TENDOACTIVE",
@@ -51738,7 +51954,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Tri-Biotic",
    "url": "https://www.koelnerliste.com/en/product/tri-biotic-neutral",
    "lot": null,
@@ -52386,7 +52602,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "VITAMIN D3 & K2 Spray",
    "url": "https://www.koelnerliste.com/en/product/vitamin-d3-k2-spray-neutral",
    "lot": null,
@@ -52638,7 +52854,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Whey Protein Vanilla",
    "url": "https://www.koelnerliste.com/en/product/whey-protein-vanilla",
    "lot": null,
@@ -52647,7 +52863,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Whey Protein Chocolate",
    "url": "https://www.koelnerliste.com/en/product/whey-protein-chocolate",
    "lot": null,
@@ -52674,7 +52890,7 @@
   {
    "program": "Cologne List",
    "brand": "MARCHON™ Supplements",
-   "brand_norm": "marchontm",
+   "brand_norm": "marchon",
    "product": "Women's Formula 2.0 Orange & Mango",
    "url": "https://www.koelnerliste.com/en/product/womens-formula-20-orange-mango",
    "lot": null,
@@ -52938,6 +53154,15 @@
    "brand_norm": "vetain",
    "product": "Zink-Tabletten",
    "url": "https://www.koelnerliste.com/en/product/zink-tabletten-neutral",
+   "lot": null,
+   "category": "Mineral nutrients and trace elements"
+  },
+  {
+   "program": "Cologne List",
+   "brand": "FormMed HealthCare GmbH",
+   "brand_norm": "formmed healthcare",
+   "product": "Zinkform 15 C+",
+   "url": "https://www.koelnerliste.com/en/product/zinkform-15-c-neutral",
    "lot": null,
    "category": "Mineral nutrients and trace elements"
   },
