@@ -235,10 +235,9 @@
 "protein": 73.0
 },
 "https://nutri9.es/products/animal-whey-universal-nutrition-2-3kg": {
-"checked": "2026-12-01",
+"checked": "2027-01-01",
 "net": null,
-"protein": 80.6,
-"tested": false
+"protein": 80.6
 },
 "https://nutri9.es/products/creatine-chews-lima-applied-nutrition-90-gomas": {
 "checked": "2026-12-06",
@@ -2430,7 +2429,7 @@
 "tested": false
 },
 "https://www.inshape-nutrition.com/products/whey-protein-shake": {
-"checked": "2026-12-26",
+"checked": "2027-01-01",
 "net": null,
 "protein": null
 },
@@ -3105,6 +3104,11 @@
 "net": null,
 "protein": 73.0
 },
+"https://www.planetahuerto.es/products/clear-whey-isolate-zero-750g-manzana-verde-aumenta-la-masa-muscular-masmusculo": {
+"checked": "2027-01-01",
+"net": null,
+"protein": 73.0
+},
 "https://www.planetahuerto.es/products/high-protein-shake-12-x-500-gr-chocolate": {
 "checked": "2026-12-29",
 "net": null,
@@ -3139,6 +3143,11 @@
 "checked": "2026-12-22",
 "net": null,
 "protein": 73.0
+},
+"https://www.planetahuerto.es/products/llavero-contenedor-portatil-de-suplementos-whey-gold": {
+"checked": "2027-01-01",
+"net": null,
+"protein": null
 },
 "https://www.planetahuerto.es/products/only-whey-1-kg-white-choco": {
 "checked": "2026-12-22",
@@ -3177,6 +3186,11 @@
 },
 "https://www.planetahuerto.es/products/whey-fit-2kg-neutro-aumenta-la-masa-muscular-masmusculo": {
 "checked": "2026-12-22",
+"net": null,
+"protein": 73.0
+},
+"https://www.planetahuerto.es/products/whey-fit-2kg-sniker-chocolate-cacahuete-caramelo-aumenta-la-masa-muscular-masmusculo": {
+"checked": "2027-01-01",
 "net": null,
 "protein": 73.0
 },
