@@ -504,7 +504,7 @@
 "protein": 90.0
 },
 "https://www.amazon.fr/dp/B0BJ7SYSXM": {
-"checked": "2026-12-26",
+"checked": "2027-01-02",
 "protein": null
 },
 "https://www.amazon.fr/dp/B0BJ7V6TMC": {
@@ -528,15 +528,19 @@
 "protein": 89.0
 },
 "https://www.amazon.fr/dp/B0CNN2ND3K": {
-"checked": "2026-12-26",
+"checked": "2027-01-02",
 "protein": null
 },
 "https://www.amazon.fr/dp/B0D45QFNRT": {
-"checked": "2026-12-27",
+"checked": "2027-01-02",
 "protein": null
 },
 "https://www.amazon.fr/dp/B0D93F3T2M": {
-"checked": "2026-12-27",
+"checked": "2027-01-02",
+"protein": null
+},
+"https://www.amazon.fr/dp/B0FKZWMHYR": {
+"checked": "2027-01-02",
 "protein": null
 },
 "https://www.atida.com/es-es/226ers-whey-protein-chocolate-1000-gr": {
@@ -2115,9 +2119,8 @@
 "protein": 74.7
 },
 "https://www.fitadium.com/5803-whey-optimax-protein-1500g.html": {
-"checked": "2026-12-02",
-"protein": 74.7,
-"tested": false
+"checked": "2027-01-02",
+"protein": 74.7
 },
 "https://www.fitadium.com/5872-native-whey-protimuscle-500g.html": {
 "checked": "2026-12-19",
@@ -2175,7 +2178,7 @@
 "tested": false
 },
 "https://www.fitadium.com/6297-iso-whey-zero-advanced-900g.html": {
-"checked": "2026-12-27",
+"checked": "2027-01-02",
 "protein": null
 },
 "https://www.fitadium.com/674-100-whey-protein-5-scitec.html": {
